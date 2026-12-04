@@ -215,6 +215,7 @@
 .mailform input[type=email]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;outline:0}
 .mailform input[type=email]:focus{border-color:rgba(124,245,198,.55)}
 .namerow{display:flex;gap:10px}.namerow input{flex:1;min-width:0}
+.about{margin-top:28px;padding:18px 18px 6px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);text-align:right}.about h2{font-size:18px;margin:0 0 8px}.about p{color:var(--ink2,#a1a1aa);font-size:14px;line-height:1.9;margin:0 0 12px}.about a{color:#7cf5c6;text-decoration:underline}
 </style>
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://dyuhpapzvwoelzlnjddn.supabase.co https://bebo-learn.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -332,6 +333,11 @@ function renderSignup(err) {
     ${web ? "" : `<input type="text" id="nameInput" class="big" placeholder="اكتب اسمك" maxlength="40" autocomplete="off"><button class="btn btn-solid" id="go">كمّل</button>`}
     <p class="err" id="err">${err ? esc(err) : ""}</p>
     <p class="muted" style="margin-top:12px;font-size:13px">بنحفظ اسمك وتقدمك بس، وكلمة السر بتتخزن مشفّرة.</p>
+    <section class="about" aria-label="عن Nexora">
+      <h2>إيه هو Nexora؟</h2>
+      <p>Nexora موقع مجاني بيعلّم البرمجة للمبتدئين من الصفر، بالعربي المصري. بتختار مجالك (تطوير الويب، تطبيقات الموبايل، الأنظمة، الألعاب)، وتتعلم لغاته في دروس صغيرة، وبعد كل درس اختبار قصير، وفي آخر كل لغة امتحان نهائي. فيه كمان مساعد ذكاء اصطناعي يجاوب على أسئلتك.</p>
+      <p>بنستخدم تسجيل الدخول (إيميل أو Google أو GitHub) عشان نحفظ اسمك وتقدمك في التعلّم بس. تفاصيل أكتر في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+    </section>
   </div></div>`;
   const oauth = async (provider) => {
     const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + location.pathname } });
