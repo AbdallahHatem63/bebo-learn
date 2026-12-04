@@ -212,6 +212,8 @@
 .or{display:flex;align-items:center;gap:12px;margin:16px 0 4px;color:#71717a;font-size:14px}
 .or:before,.or:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
 .site-foot{text-align:center;padding:34px 16px 40px;color:#71717a;font-size:14px;letter-spacing:.2px;border-top:1px solid rgba(255,255,255,.06);margin-top:40px}
+.mailform input[type=email]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;outline:0}
+.mailform input[type=email]:focus{border-color:rgba(124,245,198,.55)}
 </style>
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://dyuhpapzvwoelzlnjddn.supabase.co https://bebo-learn.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -298,6 +300,15 @@ function nav() {
 }
 let ctx = "";
 
+async function afterAuth() {
+  const { data } = await sb.auth.getSession();
+  user = data.session ? data.session.user : null;
+  if (!user) return;
+  await loadP();
+  location.hash = "#/";
+  route();
+}
+
 /* ---------- تسجيل الدخول ---------- */
 function renderSignup(err) {
   ctx = "";
@@ -351,10 +362,11 @@ function renderSignup(err) {
         const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { full_name: name }, emailRedirectTo: location.origin + location.pathname } });
         if (error) throw error;
         if (!data.session) { er.style.color = "#6ee7b7"; er.textContent = "اتبعتلك إيميل تأكيد، افتحه وبعدين ادخل."; }
-        else { er.style.color = ""; }
+        else { er.style.color = ""; await afterAuth(); }
       } else {
         const { error } = await sb.auth.signInWithPassword({ email, password: pass });
         if (error) throw error;
+        await afterAuth();
       }
     } catch (x) {
       er.style.color = "";
