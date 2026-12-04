@@ -1,6 +1,6 @@
 // Gemini proxy: the API key stays in the GEMINI_API_KEY environment variable.
 const ALLOWED = ["https://abdallahhatem63.github.io"];
-const MODEL = "gemini-flash-latest";
+const MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"];
 const WINDOW_MS = 60 * 1000;
 const MAX_PER_WINDOW = 12;
 const hits = new Map();
@@ -46,19 +46,23 @@ export default async function handler(req, res) {
   const system = String((body && body.system) || "").slice(0, 1500);
 
   try {
-    const r = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: system }] },
-          contents: clean,
-          generationConfig: { maxOutputTokens: 1200 }
-        })
-      }
-    );
-    const data = await r.json();
+    let r, data;
+    for (const model of MODELS) {
+      r = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: system }] },
+            contents: clean,
+            generationConfig: { maxOutputTokens: 1200 }
+          })
+        }
+      );
+      data = await r.json();
+      if (r.ok || (r.status !== 503 && r.status !== 429 && r.status !== 404)) break;
+    }
     if (!r.ok) return res.status(502).json({ error: { message: "المساعد مش متاح دلوقتي، جرّب بعد شوية.", detail: String((data.error && data.error.message) || r.status).slice(0, 200) } });
     const text = data.candidates && data.candidates[0] && data.candidates[0].content &&
       data.candidates[0].content.parts.map((p) => p.text || "").join("");
