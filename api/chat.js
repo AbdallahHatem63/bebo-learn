@@ -1,6 +1,6 @@
 // Gemini proxy: the API key stays in the GEMINI_API_KEY environment variable.
 const ALLOWED = ["https://abdallahhatem63.github.io"];
-const MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"];
+const MODELS = ["gemini-2.5-flash-lite", "gemini-2.5-flash"];
 const WINDOW_MS = 60 * 1000;
 const MAX_PER_WINDOW = 12;
 const hits = new Map();
@@ -48,20 +48,23 @@ export default async function handler(req, res) {
   try {
     let r, data;
     for (const model of MODELS) {
-      r = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: system }] },
-            contents: clean,
-            generationConfig: { maxOutputTokens: 1200 }
-          })
-        }
-      );
-      data = await r.json();
-      if (r.ok || (r.status !== 503 && r.status !== 429 && r.status !== 404)) break;
+      try {
+        r = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
+          {
+            method: "POST",
+            signal: AbortSignal.timeout(6500),
+            headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: system }] },
+              contents: clean,
+              generationConfig: { maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } }
+            })
+          }
+        );
+        data = await r.json();
+      } catch (e) { r = { ok: false, status: 504 }; data = {}; continue; }
+      if (r.ok || (r.status !== 503 && r.status !== 429 && r.status !== 404 && r.status !== 500)) break;
     }
     if (!r.ok) return res.status(502).json({ error: { message: "المساعد مش متاح دلوقتي، جرّب بعد شوية.", detail: String((data.error && data.error.message) || r.status).slice(0, 200) } });
     const text = data.candidates && data.candidates[0] && data.candidates[0].content &&
