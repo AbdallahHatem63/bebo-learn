@@ -1,6 +1,6 @@
 // Gemini proxy: the API key stays in the GEMINI_API_KEY environment variable.
 const ALLOWED = ["https://abdallahhatem63.github.io"];
-const MODELS = ["gemini-2.5-flash-lite", "gemini-2.5-flash"];
+const MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest"];
 const WINDOW_MS = 60 * 1000;
 const MAX_PER_WINDOW = 12;
 const hits = new Map();
@@ -58,7 +58,7 @@ export default async function handler(req, res) {
             body: JSON.stringify({
               system_instruction: { parts: [{ text: system }] },
               contents: clean,
-              generationConfig: { maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } }
+              generationConfig: { maxOutputTokens: 700 }
             })
           }
         );
