@@ -497,7 +497,7 @@ function confirmChange() {
     P.history.push({ id: f.id, name: f.name, done: d, total: t, exams: fieldExams(f), at: Date.now() });
     P.lessons = {}; P.quizzes = {}; P.exams = {}; P.field = null; save();
     flash = `كنت خلّصت <b>${d}</b> من <b>${t}</b> درس في مجال <b>${f.name}</b>. اختار مجالك الجديد وابدأ من الأول.`;
-    m.remove(); location.hash = "#/"; route();
+    m.remove(); location.hash = "#/";
   });
 }
 
