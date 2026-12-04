@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تعلم البرمجة للمبتدئين مجانًا | Learn Code من بيبو تك</title>
+<title>تعلم البرمجة للمبتدئين مجانًا | Nexora من بيبو تك</title>
 <meta name="description" content="تعلم البرمجة من الصفر مجانًا بالعربي المصري: تعلم HTML وCSS وJavaScript وPython وغيرهم، دروس صغيرة وسؤال بعد كل درس وامتحان شامل، مع مساعد ذكي. برمجة للمبتدئين من بيبو تك.">
 <meta name="keywords" content="تعلم البرمجة, بيبو تك, تعلم HTML, برمجة للمبتدئين, Bebo Tech, تعلم برمجة بالعربي, كورس برمجة مجاني">
 <meta name="author" content="Bebo Tech">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://abdallahhatem63.github.io/bebo-learn/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Learn Code | بيبو تك">
+<meta property="og:site_name" content="Nexora | بيبو تك">
 <meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="تعلم البرمجة للمبتدئين مجانًا | Learn Code">
+<meta property="og:title" content="تعلم البرمجة للمبتدئين مجانًا | Nexora">
 <meta property="og:description" content="تعلم HTML وبرمجة للمبتدئين من الصفر بالعربي المصري، دروس صغيرة وأسئلة وامتحان شامل ومساعد ذكي. من بيبو تك.">
 <meta property="og:url" content="https://abdallahhatem63.github.io/bebo-learn/">
 <meta property="og:image" content="https://abdallahhatem63.github.io/bebo-learn/icon.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="تعلم البرمجة للمبتدئين مجانًا | Learn Code">
+<meta name="twitter:title" content="تعلم البرمجة للمبتدئين مجانًا | Nexora">
 <meta name="twitter:description" content="تعلم HTML وبرمجة للمبتدئين من الصفر بالعربي المصري. من بيبو تك.">
 <meta name="twitter:image" content="https://abdallahhatem63.github.io/bebo-learn/icon.png">
 <meta name="theme-color" content="#000000">
@@ -296,7 +296,7 @@ const avatar = () => { const m = (user && user.user_metadata) || {}; const u = S
 function nav() {
   const f = fieldOf(P.field), d = f ? fieldDone(f) : 0, t = f ? fieldLessons(f) : 0;
   const av = avatar();
-  return `<div class="nav"><a class="logo" href="#/"><i></i>Learn Code</a>
+  return `<div class="nav"><a class="logo" href="#/"><i></i>Nexora</a>
     <a class="pill me" href="#/profile">${av ? `<img src="${esc(av)}" alt="">` : `<span class="ini">${esc((P.name || "?").trim().charAt(0))}</span>`}<span>${esc(P.name)}${f ? ` · <b>${d}</b>/${t}` : ""}</span></a></div>`;
 }
 let ctx = "";
@@ -315,7 +315,7 @@ function renderSignup(err) {
   ctx = "";
   const web = !!sb;
   app.innerHTML = `<div class="center"><div class="signup">
-    <a class="logo" href="#/"><i></i>Learn Code</a>
+    <a class="logo" href="#/"><i></i>Nexora</a>
     <span class="badge">مجاني بالكامل</span>
     <h1>أهلًا بيك!<br><em>سجّل دخولك</em></h1>
     <p class="sub">${web ? "ادخل بحسابك عشان تقدمك يتحفظ على السيرفر وتكمل من أي جهاز." : "افتح الموقع من الرابط الأونلاين عشان تسجل بحسابك. دلوقتي تقدر تكمل على جهازك بس."}</p>
