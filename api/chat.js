@@ -59,7 +59,7 @@ export default async function handler(req, res) {
       }
     );
     const data = await r.json();
-    if (!r.ok) return res.status(502).json({ error: { message: "المساعد مش متاح دلوقتي، جرّب بعد شوية." } });
+    if (!r.ok) return res.status(502).json({ error: { message: "المساعد مش متاح دلوقتي، جرّب بعد شوية.", detail: String((data.error && data.error.message) || r.status).slice(0, 200) } });
     const text = data.candidates && data.candidates[0] && data.candidates[0].content &&
       data.candidates[0].content.parts.map((p) => p.text || "").join("");
     return res.status(200).json({ text: text || "" });
