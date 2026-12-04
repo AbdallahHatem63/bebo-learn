@@ -195,6 +195,7 @@
 .mailform .big{margin:0}
 .or{display:flex;align-items:center;gap:12px;margin:16px 0 4px;color:#71717a;font-size:14px}
 .or:before,.or:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+.site-foot{text-align:center;padding:34px 16px 40px;color:#71717a;font-size:14px;letter-spacing:.2px;border-top:1px solid rgba(255,255,255,.06);margin-top:40px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -636,6 +637,14 @@ async function init() {
   route();
 }
 init();
+
+/* footer */
+(function () {
+  const f = document.createElement("footer");
+  f.className = "site-foot";
+  f.textContent = "Bebo Tech - جميع الحقوق محفوظة";
+  document.body.appendChild(f);
+})();
 
 </script>
 </body>
