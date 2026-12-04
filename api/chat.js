@@ -1,0 +1,69 @@
+// Gemini proxy: the API key stays in the GEMINI_API_KEY environment variable.
+const ALLOWED = ["https://abdallahhatem63.github.io"];
+const MODEL = "gemini-flash-latest";
+const WINDOW_MS = 60 * 1000;
+const MAX_PER_WINDOW = 12;
+const hits = new Map();
+
+function limited(ip) {
+  const now = Date.now();
+  const arr = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
+  arr.push(now);
+  hits.set(ip, arr);
+  if (hits.size > 5000) hits.clear();
+  return arr.length > MAX_PER_WINDOW;
+}
+
+export default async function handler(req, res) {
+  const origin = req.headers.origin || "";
+  const ok = ALLOWED.includes(origin);
+  if (ok) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  }
+  if (req.method === "OPTIONS") return res.status(ok ? 204 : 403).end();
+  if (!ok) return res.status(403).json({ error: { message: "Origin not allowed" } });
+  if (req.method !== "POST") return res.status(405).json({ error: { message: "POST only" } });
+
+  const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
+  if (limited(ip)) return res.status(429).json({ error: { message: "كتير أوي، استنى دقيقة وجرّب تاني." } });
+
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return res.status(500).json({ error: { message: "Server is not configured" } });
+
+  let body = req.body;
+  if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = null; } }
+  const contents = body && Array.isArray(body.contents) ? body.contents.slice(-12) : null;
+  if (!contents || !contents.length || JSON.stringify(contents).length > 12000) {
+    return res.status(400).json({ error: { message: "Bad request" } });
+  }
+  const clean = contents.map((c) => ({
+    role: c.role === "model" ? "model" : "user",
+    parts: [{ text: String((c.parts && c.parts[0] && c.parts[0].text) || "").slice(0, 3000) }]
+  }));
+  const system = String((body && body.system) || "").slice(0, 1500);
+
+  try {
+    const r = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: system }] },
+          contents: clean,
+          generationConfig: { maxOutputTokens: 1200 }
+        })
+      }
+    );
+    const data = await r.json();
+    if (!r.ok) return res.status(502).json({ error: { message: "المساعد مش متاح دلوقتي، جرّب بعد شوية." } });
+    const text = data.candidates && data.candidates[0] && data.candidates[0].content &&
+      data.candidates[0].content.parts.map((p) => p.text || "").join("");
+    return res.status(200).json({ text: text || "" });
+  } catch (e) {
+    return res.status(502).json({ error: { message: "في مشكلة في الاتصال." } });
+  }
+}
