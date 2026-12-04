@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdallahhatem63.github.io/bebo-learn/sitemap.xml
