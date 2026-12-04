@@ -214,6 +214,7 @@
 .site-foot{text-align:center;padding:34px 16px 40px;color:#71717a;font-size:14px;letter-spacing:.2px;border-top:1px solid rgba(255,255,255,.06);margin-top:40px}
 .mailform input[type=email]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;outline:0}
 .mailform input[type=email]:focus{border-color:rgba(124,245,198,.55)}
+.namerow{display:flex;gap:10px}.namerow input{flex:1;min-width:0}
 </style>
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://dyuhpapzvwoelzlnjddn.supabase.co https://bebo-learn.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -320,7 +321,7 @@ function renderSignup(err) {
     <p class="sub">${web ? "ادخل بحسابك عشان تقدمك يتحفظ على السيرفر وتكمل من أي جهاز." : "افتح الموقع من الرابط الأونلاين عشان تسجل بحسابك. دلوقتي تقدر تكمل على جهازك بس."}</p>
     ${web ? `<div class="tabs"><button class="tab on" id="tabIn">تسجيل الدخول</button><button class="tab" id="tabUp">إنشاء حساب</button></div>
     <form id="mailForm" class="mailform" novalidate>
-      <input type="text" id="mName" class="big" placeholder="اسمك" maxlength="40" autocomplete="name" style="display:none">
+      <div id="mNames" class="namerow" style="display:none"><input type="text" id="mFirst" class="big" placeholder="الاسم الأول" maxlength="30" autocomplete="given-name"><input type="text" id="mLast" class="big" placeholder="الاسم الثاني" maxlength="30" autocomplete="family-name"></div>
       <input type="email" id="mMail" class="big" placeholder="الإيميل" autocomplete="email" dir="ltr">
       <input type="password" id="mPass" class="big" placeholder="كلمة السر (٦ حروف على الأقل)" autocomplete="current-password" dir="ltr">
       <button class="btn btn-solid" id="mGo" type="submit">دخول</button>
@@ -342,7 +343,7 @@ function renderSignup(err) {
     const up = m === "up";
     document.getElementById("tabIn").classList.toggle("on", !up);
     document.getElementById("tabUp").classList.toggle("on", up);
-    document.getElementById("mName").style.display = up ? "" : "none";
+    document.getElementById("mNames").style.display = up ? "" : "none";
     document.getElementById("mPass").autocomplete = up ? "new-password" : "current-password";
     document.getElementById("mGo").textContent = up ? "إنشاء حساب" : "دخول";
     document.getElementById("err").textContent = "";
@@ -352,14 +353,14 @@ function renderSignup(err) {
   if (mf) mf.addEventListener("submit", async (e) => {
     e.preventDefault();
     const er = document.getElementById("err"), btn = document.getElementById("mGo");
-    const email = document.getElementById("mMail").value.trim(), pass = document.getElementById("mPass").value, name = document.getElementById("mName").value.trim();
+    const email = document.getElementById("mMail").value.trim(), pass = document.getElementById("mPass").value, first = document.getElementById("mFirst").value.trim().slice(0, 30), last = document.getElementById("mLast").value.trim().slice(0, 30), name = (first + " " + last).trim();
     if (!/^\S+@\S+\.\S+$/.test(email)) { er.textContent = "اكتب إيميل صح."; return; }
     if (pass.length < 6) { er.textContent = "كلمة السر لازم ٦ حروف على الأقل."; return; }
-    if (mode === "up" && !name) { er.textContent = "اكتب اسمك."; return; }
+    if (mode === "up" && (!first || !last)) { er.textContent = "اكتب الاسم الأول والاسم الثاني."; return; }
     btn.disabled = true; er.textContent = "";
     try {
       if (mode === "up") {
-        const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { full_name: name }, emailRedirectTo: location.origin + location.pathname } });
+        const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { full_name: name, first_name: first, last_name: last }, emailRedirectTo: location.origin + location.pathname } });
         if (error) throw error;
         if (!data.session) { er.style.color = "#6ee7b7"; er.textContent = "اتبعتلك إيميل تأكيد، افتحه وبعدين ادخل."; }
         else { er.style.color = ""; await afterAuth(); }
