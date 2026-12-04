@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Learn Code | اتعلم برمجة خطوة خطوة</title>
-  <link rel="icon" type="image/png" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -155,6 +155,40 @@
   @media(max-width:560px){.nav2 .askbtn{order:3;width:100%}.nav2 .btn-solid{flex:1}}
 </style>
 
+<style id="x2">
+ .btn.oauth{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:15px;margin:12px 0 0;font-size:17px;border-radius:16px;background:#fff;color:#000;border:0;font-weight:800}
+ .btn.oauth:hover{filter:brightness(.92)}
+ .err{color:#f87171;font-size:14px;min-height:20px;margin-top:12px}
+ .pill.me{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);padding:4px 14px 4px 6px}
+ .pill.me img,.ini{width:26px;height:26px;border-radius:50%;object-fit:cover}
+ .ini{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7cf5c6,#38bdf8);color:#000;font-weight:800;font-size:13px}
+ .ini.big{width:72px;height:72px;font-size:30px}
+ .pav img{width:72px;height:72px;border-radius:50%}
+ .prof{display:flex;gap:18px;align-items:center;margin:8px 0 24px}
+ .card{border:1px solid var(--line);background:var(--glass);border-radius:18px;padding:20px;margin-bottom:12px}
+ .card .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ .card .k{color:var(--ac,var(--accent));font-size:13px;font-weight:700}
+ .card.hist{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ .notice{border:1px solid color-mix(in srgb,#fbbf24 50%,transparent);background:rgba(251,191,36,.08);border-radius:14px;padding:14px 18px;margin:0 0 22px;color:#fde68a}
+ .quiz{border:1px solid var(--line);background:var(--glass);border-radius:20px;padding:24px;margin-bottom:22px}
+ .qtext{font-size:21px;font-weight:700;margin-bottom:18px}
+ .opts{display:grid;gap:10px}
+ .opt{text-align:right;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:17px;font-family:inherit;cursor:pointer;transition:.2s}
+ .opt:hover:not(:disabled){border-color:var(--ac);transform:translateX(-3px)}
+ .opt.ok{background:rgba(74,222,128,.16);border-color:#4ade80}
+ .opt.bad{background:rgba(248,113,113,.14);border-color:#f87171}
+ .opt:disabled{cursor:default}
+ .fb{margin-top:14px;min-height:24px;font-weight:700}.fb.good{color:#4ade80}.fb.bad{color:#f87171}
+ .rm.locked{opacity:.55}
+ .rm.exam{border-style:dashed}
+ .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+ .mbox{max-width:440px;width:100%;background:#0b0b0d;border:1px solid var(--line);border-radius:22px;padding:26px}
+ .mbox h2{margin-bottom:10px}.mbox p{color:var(--ink2);margin-bottom:20px}
+ .mrow{display:grid;gap:10px}
+ .btn.danger{background:rgba(248,113,113,.14);border-color:#f87171;color:#fecaca}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
@@ -162,7 +196,6 @@
 <button class="fab" id="fab" aria-label="المساعد الذكي"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></button>
 <div class="panel" id="panel">
   <div class="ph"><div>المساعد الذكي<small>شغال بـ Gemini</small></div><button id="pclose" aria-label="إغلاق">×</button></div>
-  <div class="pk" id="keyArea"></div>
   <div class="chat-msgs" id="chatMsgs"></div>
   <div class="chat-row"><input type="text" id="chatInput" placeholder="اكتب سؤالك..."><button class="btn btn-solid" id="chatSend">ابعت</button></div>
 </div>
@@ -170,14 +203,14 @@
 const LANGS = {"html": {"name": "HTML", "lessons": [["يعني إيه HTML", "HTML هي اللغة اللي بتقول للمتصفح الصفحة فيها إيه: عنوان، فقرة، صورة. بتكتب علامات (tags) بين < >، ومعظمها ليها فتح وقفل.", "<h1>أهلًا بيك<\/h1>\n<p>ده أول سطر ليا في الويب<\/p>", "احفظ الكود في ملف اسمه index.html وافتحه بالمتصفح. غيّر الكلام وشوف النتيجة."], ["هيكل الصفحة", "أي صفحة ليها هيكل ثابت: html بتلم كل حاجة، head فيها معلومات الصفحة، body فيها اللي بيظهر للمستخدم.", "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>صفحتي<\/title>\n<\/head>\n<body>\n  <h1>أهلًا<\/h1>\n<\/body>\n<\/html>", "غيّر الـ title وشوف الاسم بيتغير فين في تاب المتصفح."], ["العناوين والفقرات", "h1 لأكبر عنوان لحد h6 لأصغر. p للفقرة. strong بتخلي الكلمة بولد.", "<h1>اسمي أحمد<\/h1>\n<h2>أنا بتعلم برمجة<\/h2>\n<p>أنا <strong>بحب<\/strong> الويب.<\/p>", "اكتب صفحة تعريف عن نفسك: عنوان وفقرتين."], ["اللينكات والصور", "a بتعمل لينك، وعلامة href فيها العنوان. img بتعرض صورة، وalt وصف الصورة. img مالهاش قفل.", "<a href=\"https://google.com\">روح جوجل<\/a>\n<img src=\"photo.jpg\" alt=\"صورتي\">", "حط لينك لموقعك المفضل، وصورة من عندك جنب الملف."], ["القوائم", "ul قائمة نقط، ol قائمة مرقمة، وكل عنصر جواها بـ li.", "<ul>\n  <li>HTML<\/li>\n  <li>CSS<\/li>\n<\/ul>\n<ol>\n  <li>افتح الملف<\/li>\n  <li>اكتب كود<\/li>\n<\/ol>", "اعمل قائمة بأهدافك في تعلم البرمجة."], ["الفورمات", "form بتاخد بيانات من المستخدم: input للكتابة وbutton للإرسال، وlabel للوصف.", "<form>\n  <label>اسمك<\/label>\n  <input type=\"text\" name=\"name\">\n  <button>ابعت<\/button>\n<\/form>", "اعمل فورم تسجيل فيه اسم وإيميل وزرار."]]}, "css": {"name": "CSS", "lessons": [["إيه هو CSS وإزاي تربطه", "CSS هي اللي بتظبط شكل الصفحة. بتختار عنصر (selector) وتكتب جواه خصائص: اسم الخاصية ثم قيمتها.", "<style>\n  h1 {\n    color: tomato;\n  }\n<\/style>\n<h1>عنوان ملوّن<\/h1>", "حط الكود في صفحة HTML عندك وغيّر اللون."], ["الألوان والخطوط", "color للون الكلام، background للخلفية، font-size لحجم الخط، font-weight للتخانة.", "body {\n  background: #111;\n  color: white;\n  font-size: 18px;\n}\nh1 { font-weight: 900; }", "اعمل صفحتك بخلفية غامقة وكلام فاتح."], ["البوكس موديل", "كل عنصر هو صندوق: padding مسافة جوه، border الحدود، margin مسافة بره.", ".box {\n  padding: 20px;\n  border: 2px solid white;\n  margin: 16px;\n  border-radius: 12px;\n}", "اعمل كارت بحدود دايرية ومسافات مظبوطة."], ["Flexbox", "display:flex بيرتب العناصر جنب بعض بسهولة. justify-content للتوزيع، align-items للمحاذاة، gap للمسافة.", "<div class=\"row\">...<\/div>\n\n.row {\n  display: flex;\n  gap: 12px;\n  justify-content: center;\n}", "رتّب 3 كروت جنب بعض في صف واحد."], ["الموبايل (Responsive)", "أغلب الناس بتفتح من الموبايل. @media بتغيّر التنسيق حسب عرض الشاشة. ولازم meta viewport في الـ head.", "@media (max-width: 600px) {\n  .row {\n    flex-direction: column;\n  }\n}", "صغّر نافذة المتصفح وشوف الكروت بتتحول لعمود."]]}, "js": {"name": "JavaScript", "lessons": [["المتغيرات", "المتغير صندوق بتحط فيه قيمة وتديله اسم. let لقيمة بتتغير، const لقيمة ثابتة. console.log بتطبع في الكونسول.", "let age = 20;\nconst name = \"أحمد\";\nconsole.log(name, age);", "افتح الكونسول في المتصفح (F12) والصق الكود."], ["أنواع البيانات", "النص (string) بين علامات تنصيص، الرقم (number)، والصح والغلط (boolean). Template literal بتدمج متغير جوه نص.", "const n = 5;\nconst ok = true;\nconst msg = `عندي ${n} كتب`;\nconsole.log(msg);", "اطبع جملة فيها اسمك وسنك من متغيرات."], ["الشروط if/else", "الكود بياخد قرار: لو الشرط صح ينفذ حاجة، وغير كده ينفذ حاجة تانية.", "const age = 17;\nif (age >= 18) {\n  console.log(\"تقدر تسوق\");\n} else {\n  console.log(\"لسه\");\n}", "غيّر السن وشوف النتيجة."], ["اللوبس", "الـ loop بيكرر كود عدد مرات من غير ما تكتبه كل مرة.", "for (let i = 1; i <= 5; i++) {\n  console.log(\"رقم \" + i);\n}", "اطبع جدول ضرب 3 من 1 لـ 10."], ["الدوال", "الدالة (function) كود متسمّي تقدر تنده عليه كل ما تحتاجه، وتديله مدخلات وترجّع نتيجة.", "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3)); // 5", "اكتب دالة بتضاعف رقم."], ["التعامل مع الصفحة", "JavaScript بتغيّر الصفحة: بتختار عنصر بـ querySelector وتسمع للضغطة بـ addEventListener.", "<button id=\"b\">اضغط<\/button>\n<p id=\"t\"><\/p>\n<script>\n  document.querySelector(\"#b\")\n    .addEventListener(\"click\", () => {\n      document.querySelector(\"#t\").textContent = \"اتضغط!\";\n    });\n<\/script>", "اعمل عداد: كل ضغطة تزوّد الرقم واحد."]]}, "react": {"name": "React", "lessons": [["يعني إيه React", "React مكتبة JavaScript بتبني الواجهة من قطع صغيرة اسمها Components، كل قطعة ليها شكل ومنطق. محتاج تكون فاهم JavaScript الأول.", "npm create vite@latest my-app -- --template react\ncd my-app\nnpm install\nnpm run dev", "اعمل المشروع وافتح الرابط اللي بيظهر في الترمنال."], ["الكومبوننت و JSX", "الكومبوننت دالة بترجّع شكل مكتوب بـ JSX، وهو HTML جوه JavaScript.", "function Hello() {\n  return <h1>أهلًا من React<\/h1>;\n}\nexport default Hello;", "غيّر الكلام في App.jsx وشوف الصفحة بتتحدث لوحدها."], ["الـ Props", "الـ props طريقة تبعت بيها بيانات من كومبوننت لكومبوننت تاني، زي مدخلات الدالة.", "function Card({ title }) {\n  return <div>{title}<\/div>;\n}\n<Card title=\"درس 1\" />", "اعمل Card وادّيله اسم ووصف."], ["الـ State", "الـ state ذاكرة الكومبوننت. لما تتغير، React بترسم الشاشة من جديد. useState بتديك القيمة ودالة تغييرها.", "import { useState } from \"react\";\nfunction Counter() {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN(n + 1)}>{n}<\/button>;\n}", "اعمل عدّاد فيه زرار زيادة وزرار تصفير."]]}, "sql": {"name": "SQL", "lessons": [["إيه هي قاعدة البيانات", "قاعدة البيانات بتخزن بيانات منظمة في جداول: الصف يمثل سجل واحد، والعمود يمثل خاصية. SQL هي لغة الكلام معاها.", "CREATE TABLE users (\n  id INTEGER PRIMARY KEY,\n  name TEXT,\n  age INTEGER\n);", "جرّب أي موقع SQL أونلاين زي sqliteonline.com والصق الكود."], ["إضافة وقراءة", "INSERT بتضيف صف، SELECT بتقرأ.", "INSERT INTO users (name, age) VALUES ('أحمد', 20);\nSELECT * FROM users;", "ضيف 3 مستخدمين واقرأهم."], ["الفلترة بـ WHERE", "WHERE بتجيب الصفوف اللي بتحقق شرط بس. ORDER BY بترتب.", "SELECT name FROM users\nWHERE age >= 18\nORDER BY name;", "هات المستخدمين اللي سنهم أكبر من 18 مرتبين."], ["التعديل والمسح", "UPDATE بتعدّل، DELETE بتمسح. دايمًا حط WHERE وإلا هتعدّل أو تمسح كل الجدول.", "UPDATE users SET age = 21 WHERE name = 'أحمد';\nDELETE FROM users WHERE id = 3;", "عدّل سن واحد ومسح واحد وراجع النتيجة."], ["ربط الجداول JOIN", "JOIN بتربط جدولين بعمود مشترك، زي المستخدمين وطلباتهم.", "SELECT users.name, orders.total\nFROM users\nJOIN orders ON orders.user_id = users.id;", "اعمل جدول orders واربطه بـ users."]]}, "node": {"name": "Node.js", "lessons": [["تشغيل JavaScript برّه المتصفح", "Node.js بتشغّل JavaScript على جهازك مش جوه المتصفح، وده اللي بيخليك تبني الباك إند. نزّلها من nodejs.org.", "// ملف hello.js\nconsole.log(\"أهلًا من Node\");\n\n// في الترمنال:\nnode hello.js", "اعمل الملف وشغّله من الترمنال."], ["الحزم npm", "npm مخزن فيه ملايين الحزم الجاهزة. npm init بيعمل مشروع، وnpm install بينزل حزمة.", "npm init -y\nnpm install express", "اعمل مشروع جديد ونزّل express."], ["أول سيرفر", "سيرفر بسيط بيستقبل طلب من المتصفح ويرد عليه.", "const http = require(\"http\");\nhttp.createServer((req, res) => {\n  res.end(\"أهلًا\");\n}).listen(3000);", "شغّله وافتح localhost:3000."], ["Express", "Express بتسهّل بناء السيرفر: بتحدد مسارات (routes) وبتردّ على كل واحد.", "const express = require(\"express\");\nconst app = express();\napp.get(\"/\", (req, res) => res.send(\"الرئيسية\"));\napp.get(\"/api\", (req, res) => res.json({ ok: true }));\napp.listen(3000);", "ضيف مسار /about يرد بنص."]]}, "python": {"name": "Python", "lessons": [["أول برنامج", "Python لغة سهلة القراءة وقريبة من الإنجليزي. print بتطبع، والمتغير بتعمله من غير كلمة خاصة.", "name = \"أحمد\"\nprint(\"أهلًا\", name)", "نزّل Python من python.org وشغّل الملف بالأمر: python hello.py"], ["الشروط", "if وelif وelse، والمسافة (indentation) هي اللي بتحدد الكود اللي جوه الشرط.", "age = 17\nif age >= 18:\n    print(\"كبير\")\nelse:\n    print(\"صغير\")", "غيّر السن وجرّب."], ["القوائم واللوبس", "القايمة (list) بتخزن حاجات كتير. for بتلف عليها.", "fruits = [\"تفاح\", \"موز\", \"عنب\"]\nfor f in fruits:\n    print(f)", "ضيف فاكهة للقايمة بـ append واطبعها."], ["الدوال", "def بتعرّف دالة. المسافة بعدها مهمة.", "def square(n):\n    return n * n\n\nprint(square(4))  # 16", "اكتب دالة بتحسب مساحة مستطيل."], ["إدخال المستخدم", "input بتاخد كلام من المستخدم وبترجعه نص، وint بتحوّله لرقم.", "name = input(\"اسمك؟ \")\nage = int(input(\"سنك؟ \"))\nprint(name, \"عنده\", age + 1, \"السنة الجاية\")", "اعمل برنامج حاسبة بسيط."]]}, "dart": {"name": "Dart", "lessons": [["المتغيرات", "Dart لغة مكتوبة بأنواع (typed) وسهلة. var بتفهم النوع لوحدها، final للقيمة اللي متتغيرش.", "void main() {\n  var name = 'أحمد';\n  final age = 20;\n  print('$name $age');\n}", "جرّب الكود في dartpad.dev (من المتصفح، من غير تنزيل)."], ["الدوال", "الدالة بتحدد نوع الرجوع، والسهم => لدوال قصيرة.", "int add(int a, int b) => a + b;\nvoid main() {\n  print(add(2, 3));\n}", "اكتب دالة بتضرب رقمين."], ["القوائم والشروط", "List بتخزن عناصر، وfor-in بتلف عليها، وif للشروط.", "void main() {\n  var nums = [1, 2, 3];\n  for (var n in nums) {\n    if (n > 1) print(n);\n  }\n}", "اطبع الأرقام الزوجية بس من قايمة."], ["الكلاسات", "الكلاس قالب لكائنات ليها خصائص وأفعال، وده أساس Flutter.", "class User {\n  String name;\n  User(this.name);\n  void hi() => print('أهلًا $name');\n}\nvoid main() => User('سارة').hi();", "اعمل كلاس Car فيه لون وسرعة."]]}, "flutter": {"name": "Flutter", "lessons": [["التنزيل وأول تطبيق", "Flutter بتبني تطبيق أندرويد وآيفون بكود واحد. نزّلها من flutter.dev، وبعدين:", "flutter create my_app\ncd my_app\nflutter run", "شغّل التطبيق على المحاكي أو موبايلك."], ["الـ Widgets", "كل حاجة في Flutter اسمها Widget: نص، زرار، صورة. بتركّبها جوه بعض.", "Scaffold(\n  appBar: AppBar(title: Text('تطبيقي')),\n  body: Center(child: Text('أهلًا')),\n)", "غيّر النص والعنوان وشوف التحديث الفوري (hot reload)."], ["Column وRow", "Column بترتب عمودي وRow أفقي. وعندهم محاذاة ومسافات.", "Column(\n  children: [\n    Text('واحد'),\n    Text('اتنين'),\n    ElevatedButton(onPressed: () {}, child: Text('اضغط')),\n  ],\n)", "اعمل صفحة فيها صورة وعنوان وزرار."], ["الحالة (State)", "StatefulWidget بتحتفظ بقيمة وبتحدّث الشاشة لما تتغير بـ setState.", "int n = 0;\nElevatedButton(\n  onPressed: () => setState(() => n++),\n  child: Text('$n'),\n)", "اعمل عدّاد."]]}, "kotlin": {"name": "Kotlin", "lessons": [["المتغيرات", "val لقيمة ثابتة وvar لقيمة بتتغير. جرّب الكود على play.kotlinlang.org.", "fun main() {\n    val name = \"أحمد\"\n    var age = 20\n    println(\"$name $age\")\n}", "غيّر القيم واطبعها."], ["الدوال", "fun بتعرّف دالة، والنوع بعد النقطتين.", "fun add(a: Int, b: Int): Int = a + b\nfun main() = println(add(2, 3))", "اكتب دالة ترجّع أكبر رقم من اتنين."], ["الأمان من null", "Kotlin بتمنعك من أخطاء null. علامة ? تعني ممكن تكون فاضية.", "var name: String? = null\nprintln(name?.length ?: 0)", "جرّب تحط قيمة وتشوف الفرق."], ["الكلاسات وأندرويد", "الكلاس بيجمع بيانات وأفعال. وبعد كده تنزّل Android Studio وتبني أول تطبيق.", "class User(val name: String) {\n    fun hi() = println(\"أهلًا $name\")\n}", "نزّل Android Studio واعمل مشروع Empty Activity."]]}, "swift": {"name": "Swift", "lessons": [["المتغيرات", "let ثابت، var متغير. شغّل Swift على جهاز ماك في Xcode أو على swiftfiddle.com.", "let name = \"سارة\"\nvar age = 22\nprint(\"\\(name) \\(age)\")", "غيّر القيم واطبعها."], ["الـ Optionals", "القيمة ممكن تكون موجودة أو nil. علامة ? تعني optional، وif let بتفكّها بأمان.", "var nick: String? = nil\nif let n = nick {\n    print(n)\n} else {\n    print(\"مفيش\")\n}", "جرّب تحط قيمة للمتغير."], ["الدوال", "func بتعرّف دالة، والأسهم -> للنوع الراجع.", "func add(_ a: Int, _ b: Int) -> Int {\n    return a + b\n}\nprint(add(2, 3))", "اكتب دالة بتجمع 3 أرقام."], ["SwiftUI", "SwiftUI بتبني واجهة آيفون بكود قصير.", "struct ContentView: View {\n    var body: some View {\n        Text(\"أهلًا\")\n            .font(.largeTitle)\n    }\n}", "في Xcode اعمل مشروع iOS App وغيّر النص."]]}, "c": {"name": "C", "lessons": [["أول برنامج", "C لغة قريبة من الجهاز، وأساس أنظمة التشغيل. كل برنامج بيبدأ من main. محتاج مترجم (compiler) زي gcc.", "#include <stdio.h>\n\nint main() {\n    printf(\"Hello\\n\");\n    return 0;\n}", "اكتب الملف hello.c وشغّل: gcc hello.c -o hello ثم ./hello"], ["المتغيرات والأنواع", "لازم تحدد نوع المتغير: int للأعداد الصحيحة، float للكسور، char للحرف.", "int age = 20;\nfloat h = 1.75;\nchar c = 'A';\nprintf(\"%d %.2f %c\\n\", age, h, c);", "اطبع بياناتك بالأنواع المناسبة."], ["الإدخال والشروط", "scanf بتقرأ من المستخدم، وif بتاخد قرار.", "int n;\nscanf(\"%d\", &n);\nif (n % 2 == 0) printf(\"زوجي\\n\");\nelse printf(\"فردي\\n\");", "اعمل برنامج يقول الرقم زوجي ولا فردي."], ["اللوبس والدوال", "for وwhile بتكرر، والدالة بتجمّع كود تنده عليه.", "int square(int x) { return x * x; }\n\nfor (int i = 1; i <= 5; i++) {\n    printf(\"%d\\n\", square(i));\n}", "اطبع مربعات الأرقام من 1 لـ 10."], ["المؤشرات (Pointers)", "المؤشر متغير بيخزن عنوان متغير تاني في الذاكرة. & بتجيب العنوان، * بتوصل للقيمة. ده أهم جزء في C.", "int x = 5;\nint *p = &x;\n*p = 9;\nprintf(\"%d\\n\", x);  // 9", "غيّر قيمة x من خلال المؤشر وافهم ليه اتغيّرت."]]}, "cpp": {"name": "C++", "lessons": [["أول برنامج", "C++ هي C مع إضافات كتير وكائنات. بتتشغّل بـ g++.", "#include <iostream>\nint main() {\n    std::cout << \"Hello\" << std::endl;\n}", "g++ main.cpp -o main ثم ./main"], ["المتغيرات والـ vector", "vector قايمة بتكبر وتصغر لوحدها، أحسن من المصفوفة العادية.", "#include <vector>\nstd::vector<int> v = {1, 2, 3};\nv.push_back(4);\nfor (int x : v) std::cout << x << \" \";", "ضيف أرقام واطبع مجموعها."], ["الكلاسات", "الكلاس بيجمع بيانات وأفعال في وحدة واحدة.", "class Player {\npublic:\n    int hp = 100;\n    void hit(int d) { hp -= d; }\n};", "اعمل كلاس Player وخليه يتضرب."], ["المراجع والمؤشرات", "& في الدوال بتخليها تعدّل القيمة الأصلية بدل نسخة. ده بيوفر أداء كمان.", "void inc(int &x) { x++; }\nint a = 1;\ninc(a); // a = 2", "اكتب دالة swap بتبدّل رقمين."]]}, "rust": {"name": "Rust", "lessons": [["التنزيل وأول مشروع", "Rust لغة سريعة وآمنة. نزّلها من rustup.rs وبعدين cargo بيعمل المشروع.", "cargo new hello\ncd hello\ncargo run", "شغّل المشروع واطبع اسمك."], ["المتغيرات", "المتغير ثابت افتراضيًا. لو عايزه يتغير حط mut.", "let x = 5;\nlet mut y = 1;\ny += x;\nprintln!(\"{}\", y);", "جرّب تغيّر x من غير mut وشوف الخطأ."], ["الملكية (Ownership)", "في Rust كل قيمة ليها مالك واحد. لما تنقلها لمتغير تاني الأول بيتلغي. ده اللي بيمنع أخطاء الذاكرة.", "let a = String::from(\"hi\");\nlet b = a;\n// println!(\"{}\", a); // خطأ\nprintln!(\"{}\", b);", "فك الكومنت وافهم رسالة الخطأ."], ["الدوال وmatch", "fn بتعرّف دالة، وmatch بتتفرع حسب القيمة.", "fn grade(n: i32) -> &'static str {\n    match n {\n        90..=100 => \"ممتاز\",\n        50..=89 => \"نجاح\",\n        _ => \"رسوب\",\n    }\n}", "اضف حالة جديدة."]]}, "csharp": {"name": "C#", "lessons": [["أول برنامج", "C# لغة من مايكروسوفت للتطبيقات والألعاب. نزّل .NET SDK من dot.net.", "Console.WriteLine(\"أهلًا\");\n\n// في الترمنال:\n// dotnet new console -o hello\n// dotnet run", "شغّل المشروع."], ["المتغيرات", "لازم تحدد النوع، أو تستخدم var.", "string name = \"أحمد\";\nint age = 20;\nvar ok = true;\nConsole.WriteLine($\"{name} {age}\");", "اطبع بياناتك."], ["الدوال", "الدالة بتحدد النوع الراجع واسمها ومدخلاتها.", "static int Add(int a, int b) => a + b;\nConsole.WriteLine(Add(2, 3));", "اكتب دالة بترجّع مربع رقم."], ["الكلاسات", "الكلاس بيجمع بيانات وأفعال. وده أساس Unity.", "class Player {\n    public int Hp = 100;\n    public void Hit(int d) { Hp -= d; }\n}", "اعمل كلاس Enemy."]]}, "unity": {"name": "Unity", "lessons": [["التنزيل وأول مشروع", "Unity محرك ألعاب مجاني. نزّل Unity Hub من unity.com واعمل مشروع 2D.", "// Unity Hub → New project → 2D Core", "افتح المشروع وشوف النوافذ: Scene وGame وInspector."], ["الأوبجكتس والمكونات", "كل حاجة في اللعبة GameObject، وبتضيف له مكونات (Components) زي الشكل والفيزيا.", "// Hierarchy → Create → 2D Object → Sprite\n// Inspector → Add Component → Rigidbody 2D", "اعمل لاعب ومنصة وخلّي اللاعب يقع عليها بالجاذبية."], ["أول سكريبت: الحركة", "سكريبت C# بيتحكم في الأوبجكت. Update بتتنده كل فريم.", "using UnityEngine;\npublic class Move : MonoBehaviour {\n    public float speed = 5f;\n    void Update() {\n        float x = Input.GetAxis(\"Horizontal\");\n        transform.Translate(x * speed * Time.deltaTime, 0, 0);\n    }\n}", "اربط السكريبت باللاعب وحركه بالأسهم."], ["جمع العملات", "OnTriggerEnter2D بتتنده لما أوبجكت يلمس تاني. بنستخدمها لجمع العملات.", "void OnTriggerEnter2D(Collider2D c) {\n    if (c.CompareTag(\"Coin\")) {\n        Destroy(c.gameObject);\n    }\n}", "اعمل 5 عملات ودخل عدّاد للنقاط."]]}, "gdscript": {"name": "GDScript", "lessons": [["التنزيل والنودز", "Godot محرك ألعاب مجاني وخفيف، نزّله من godotengine.org. كل حاجة فيه Node.", "# Scene → New Scene → 2D Scene\n# Add Node → Sprite2D", "اعمل مشهد فيه صورة."], ["المتغيرات والدوال", "GDScript قريبة جدًا من Python.", "var speed = 200\n\nfunc _ready():\n    print(\"اللعبة بدأت\")", "شغّل المشهد وشوف الطباعة في Output."], ["حرّك اللاعب", "_physics_process بتتنده كل فريم. Input بيقرأ الأزرار.", "extends CharacterBody2D\nvar speed = 300\n\nfunc _physics_process(delta):\n    var dir = Input.get_axis(\"ui_left\", \"ui_right\")\n    velocity.x = dir * speed\n    move_and_slide()", "حرّك اللاعب بالأسهم."], ["الإشارات (Signals)", "الإشارة طريقة تقول بيها لنود إن حاجة حصلت، زي لمس عملة.", "func _on_area_2d_body_entered(body):\n    queue_free()", "اعمل عملة بتختفي لما اللاعب يلمسها."]]}};
 const FIELDS = [{"id": "web", "name": "تطوير الويب", "tag": "مواقع ومتاجر أونلاين", "c": "#38bdf8", "intro": "الويب يعني مواقع وتطبيقات بتفتح من المتصفح: متاجر، صفحات تعريفية، لوحات تحكم. هو أكتر مجال فيه شغل للمبتدئين.", "first": "اعمل صفحة HTML بسيطة عن نفسك، وبعدين زوّدها بـ CSS.", "langs": [["html", "هيكل أي صفحة: العناوين والصور واللينكات."], ["css", "الشكل والألوان والتنسيق وظبط الصفحة على الموبايل."], ["js", "لغة المتصفح: حركة وأزرار ومنطق. أهم لغة في الويب."], ["react", "مكتبة بتسهّل بناء واجهات كبيرة، ومطلوبة في شغل كتير."], ["sql", "تخزين المستخدمين والطلبات والمنتجات."], ["node", "الباك إند: المنطق اللي ورا الموقع. (ممكن تختار Python بدلها)"]]}, {"id": "mobile", "name": "تطبيقات الموبايل", "tag": "أندرويد وآيفون", "c": "#a78bfa", "intro": "تطبيقات الموبايل يعني اللي بينزل على أندرويد وآيفون. تقدر تعمل الاتنين بكود واحد، أو تتخصص في واحد.", "first": "نزّل Flutter واعمل تطبيق صفحة واحدة فيها زرار ونص.", "langs": [["dart", "لغة سهلة وقريبة من JavaScript، وهي لغة Flutter."], ["flutter", "بكود واحد تعمل تطبيق أندرويد وآيفون. بداية مناسبة لأي مبتدئ."], ["kotlin", "لغة أندرويد الرسمية. اختارها لو عايز أندرويد بس."], ["swift", "لغة الآيفون. محتاجة جهاز ماك."]]}, {"id": "systems", "name": "الأنظمة التقيلة", "tag": "برامج الكمبيوتر والأنظمة", "c": "#fb923c", "intro": "برامج الكمبيوتر نفسها وأنظمة التشغيل والأدوات. مجال أصعب شوية لكنه بيفهمك الجهاز بجد.", "first": "ابدأ بـ C: برنامج صغير يطبع نص ويقرأ إدخال من المستخدم.", "langs": [["c", "أم اللغات: بتفهمك الذاكرة والجهاز، وأساس أنظمة التشغيل."], ["cpp", "برامج قوية وسريعة: أنظمة ومتصفحات ومحركات ألعاب."], ["rust", "لغة أنظمة حديثة بتركز على الأمان."], ["csharp", "لغة عملية لبرامج ويندوز."], ["python", "للسكريبتات والأدوات المساعدة."]]}, {"id": "games", "name": "الألعاب", "tag": "جيمز موبايل وكمبيوتر", "c": "#4ade80", "intro": "من لعبة موبايل بسيطة للعبة كمبيوتر ضخمة. اللغة هنا مرتبطة بمحرك اللعبة اللي هتختاره.", "first": "نزّل Unity واعمل لعبة بسيطة: كورة بتلمّ عملات.", "langs": [["csharp", "لغة Unity، من أشهر محركات الألعاب للمبتدئين."], ["unity", "محرك ألعاب مجاني: اعمل بيه لعبة وانشرها."], ["cpp", "لغة Unreal Engine للألعاب الضخمة."], ["gdscript", "لغة Godot، محرك مجاني وخفيف لأول لعبة."]]}];
 
-const MODEL = "gemini-flash-latest";
-// بروكسي مجاني بيخبي المفتاح. لو الملف اتفتح محليًا بيرجع لمفتاحك الشخصي.
+const QUIZ = {"html": [[["HTML بتقول للمتصفح إيه؟", ["شكل الصفحة وألوانها", "الصفحة فيها إيه من عناصر", "بتخزن البيانات"], 1], ["العلامات (tags) بتتكتب بين إيه؟", ["< >", "{ }", "( )"], 0]], [["أنهي جزء فيه اللي بيظهر للمستخدم؟", ["head", "body", "title"], 1], ["الـ title بيظهر فين؟", ["في تاب المتصفح", "في وسط الصفحة", "مش بيظهر خالص"], 0]], [["أكبر عنوان بيتكتب بـ؟", ["h6", "h1", "p"], 1], ["العلامة اللي بتخلي الكلمة بولد؟", ["strong", "em", "br"], 0]], [["علامة href بتحط فيها إيه؟", ["وصف الصورة", "عنوان اللينك", "لون اللينك"], 1], ["العلامة اللي مالهاش قفل؟", ["a", "p", "img"], 2]], [["القائمة المرقمة بتتعمل بـ؟", ["ul", "ol", "li"], 1], ["كل عنصر جوه القائمة بيتكتب بـ؟", ["li", "td", "tr"], 0]], [["العلامة اللي بتاخد كتابة من المستخدم؟", ["label", "input", "form"], 1], ["label بتعمل إيه؟", ["ترسل البيانات", "بتوصف الحقل", "بتلون الحقل"], 1]]], "css": [[["CSS بتتحكم في إيه؟", ["شكل الصفحة", "اتصال السيرفر", "قاعدة البيانات"], 0], ["الـ selector ده؟", ["اللي بتختار بيه العنصر", "لون", "صورة"], 0]], [["خاصية لون الكلام؟", ["background", "color", "font-size"], 1], ["خاصية تخانة الخط؟", ["font-weight", "margin", "border"], 0]], [["المسافة جوه العنصر اسمها؟", ["margin", "padding", "gap"], 1], ["المسافة بره العنصر اسمها؟", ["padding", "border", "margin"], 2]], [["أمر flexbox الأساسي؟", ["display:flex", "position:flex", "flex:none"], 0], ["خاصية المسافة بين عناصر flex؟", ["gap", "color", "float"], 0]], [["اللي بيغير التنسيق حسب عرض الشاشة؟", ["@media", "@import", "@font"], 0], ["meta viewport بتتحط فين؟", ["في head", "في آخر body", "في ملف CSS"], 0]]], "js": [[["متغير بيتغير بنعرفه بـ؟", ["const", "let", "print"], 1], ["console.log بتعمل إيه؟", ["بتطبع في الكونسول", "بتمسح الصفحة", "بتحفظ ملف"], 0]], [["النص (string) بيتكتب إزاي؟", ["بين علامات تنصيص", "من غير حاجة", "بين < >"], 0], ["true و false نوعهم؟", ["number", "string", "boolean"], 2]], [["if بتستخدم لـ؟", ["اتخاذ قرار", "تكرار", "طباعة"], 0], ["else بتتنفذ امتى؟", ["لو الشرط صح", "لو الشرط غلط", "دايمًا"], 1]], [["اللوب بيعمل إيه؟", ["بيكرر كود", "بيمسح كود", "بيخبي كود"], 0], ["أنهي دي لوب؟", ["for", "let", "if"], 0]], [["الدالة بتتعرف بكلمة؟", ["function", "loop", "var2"], 0], ["الدالة ترجّع نتيجة بـ؟", ["return", "print", "break"], 0]], [["اختيار عنصر من الصفحة بـ؟", ["querySelector", "console", "return"], 0], ["السماع للضغطة بـ؟", ["addEventListener", "fetch", "let"], 0]]], "react": [[["React بتبني الواجهة من؟", ["Components", "جداول", "ملفات صوت"], 0], ["محتاج تفهم إيه قبل React؟", ["JavaScript", "C", "SQL فقط"], 0]], [["JSX هو؟", ["HTML جوه JavaScript", "لغة قواعد بيانات", "مكتبة صور"], 0], ["الكومبوننت هو؟", ["دالة بترجّع شكل", "ملف صور", "متصفح"], 0]], [["الـ props بتبعت؟", ["بيانات لكومبوننت تاني", "صور للسيرفر", "أخطاء"], 0], ["الـ props شبه إيه؟", ["مدخلات الدالة", "حلقة تكرار", "متغير عام"], 0]], [["الـ state هو؟", ["ذاكرة الكومبوننت", "لون", "جدول"], 0], ["الحاجة اللي بتديك القيمة ودالة تغييرها؟", ["useState", "useless", "setup"], 0]]], "sql": [[["الصف في الجدول بيمثل؟", ["سجل واحد", "خاصية", "قاعدة بيانات"], 0], ["العمود بيمثل؟", ["خاصية", "سجل", "جدول"], 0]], [["INSERT بتعمل إيه؟", ["بتضيف صف", "بتقرأ", "بتمسح"], 0], ["القراءة بتتعمل بـ؟", ["SELECT", "UPDATE", "DROP"], 0]], [["WHERE بتعمل إيه؟", ["بتفلتر الصفوف", "بتمسح", "بتربط"], 0], ["الترتيب بـ؟", ["ORDER BY", "GROUP", "SORT UP"], 0]], [["لو نسيت WHERE في DELETE؟", ["هيمسح كل الجدول", "مفيش حاجة", "هيمسح صف واحد"], 0], ["التعديل بـ؟", ["UPDATE", "MODIFY", "CHANGE"], 0]], [["JOIN بتعمل إيه؟", ["بتربط جدولين", "بتمسح جدول", "بتعمل نسخة"], 0], ["الربط بيكون بعمود؟", ["مشترك", "فاضي", "عشوائي"], 0]]], "node": [[["Node.js بتشغّل JavaScript فين؟", ["برّه المتصفح", "في الكاميرا", "في الطابعة"], 0], ["بتنزّلها من؟", ["nodejs.org", "google.com", "github.io"], 0]], [["npm هو؟", ["مخزن حزم", "محرر نصوص", "متصفح"], 0], ["أمر تنزيل حزمة؟", ["npm install", "npm run off", "npm add new"], 0]], [["السيرفر البسيط بيستقبل؟", ["طلب ويرد عليه", "صور بس", "أكواد بس"], 0], ["اللي بيستخدمه المتصفح عشان يكلم السيرفر؟", ["طلب (request)", "كابل", "قرص"], 0]], [["Express بتسهّل؟", ["بناء السيرفر", "رسم الصور", "تعديل الصوت"], 0], ["المسار في Express اسمه؟", ["route", "root", "rope"], 0]]], "python": [[["print بتعمل إيه؟", ["بتطبع", "بتحفظ", "بتمسح"], 0], ["Python بتتميز بـ؟", ["سهلة القراءة", "مفيهاش متغيرات", "بتتكتب بالعربي"], 0]], [["اللي بيحدد الكود جوه الشرط؟", ["المسافة", "الأقواس", "الفاصلة"], 0], ["else if في Python بتكتب؟", ["elif", "elseif", "else-if"], 0]], [["القايمة اسمها؟", ["list", "dict", "tuple فقط"], 0], ["اللف على القايمة بـ؟", ["for", "def", "input"], 0]], [["الدالة بتتعرف بـ؟", ["def", "fun", "func"], 0], ["لو نسيت المسافة بعد def؟", ["هيحصل خطأ", "هيشتغل عادي", "هيتحذف الكود"], 0]], [["input بترجع؟", ["نص", "رقم", "قايمة"], 0], ["لتحويل نص لرقم؟", ["int", "str", "list"], 0]]], "dart": [[["var في Dart؟", ["بتفهم النوع لوحدها", "بتمنع التغيير", "للدوال"], 0], ["القيمة اللي متتغيرش؟", ["final", "var", "dynamic"], 0]], [["الدالة القصيرة بسهم؟", ["=>", "->", "::"], 0], ["بتحدد في الدالة؟", ["نوع الرجوع", "لون", "صوت"], 0]], [["اللف على عناصر قايمة؟", ["for-in", "switch", "goto"], 0], ["List بتخزن؟", ["عناصر", "صور بس", "شروط"], 0]], [["الكلاس هو؟", ["قالب للكائنات", "دالة", "ملف صوت"], 0], ["الكلاسات أساس إيه؟", ["Flutter", "الطباعة", "الشبكة"], 0]]], "flutter": [[["Flutter بتعمل تطبيقات؟", ["أندرويد وآيفون بكود واحد", "ويندوز بس", "مواقع بس"], 0], ["بتنزّلها من؟", ["flutter.dev", "apple.com", "python.org"], 0]], [["كل حاجة في Flutter اسمها؟", ["Widget", "Block", "Tag"], 0], ["الـ Widgets بتتركب؟", ["جوه بعض", "منفصلة", "بالصوت"], 0]], [["الترتيب العمودي؟", ["Column", "Row", "Stack"], 0], ["الترتيب الأفقي؟", ["Row", "Column", "Grid"], 0]], [["اللي بيحدّث الشاشة؟", ["setState", "print", "main"], 0], ["الـ Widget اللي بيحتفظ بقيمة؟", ["StatefulWidget", "Text", "Icon"], 0]]], "kotlin": [[["قيمة ثابتة في Kotlin؟", ["val", "var", "let"], 0], ["قيمة بتتغير؟", ["var", "val", "const only"], 0]], [["الدالة بتتعرف بـ؟", ["fun", "def", "function"], 0], ["النوع بيتكتب بعد؟", ["النقطتين", "الفاصلة", "السهم"], 0]], [["علامة ? معناها؟", ["ممكن تكون null", "ممنوع null", "رقم"], 0], ["Kotlin بتمنع أخطاء؟", ["null", "الطباعة", "الألوان"], 0]], [["برنامج أندرويد بتنزّله؟", ["Android Studio", "Xcode", "Unity"], 0], ["الكلاس بيجمع؟", ["بيانات وأفعال", "صور", "ملفات"], 0]]], "swift": [[["ثابت في Swift؟", ["let", "var", "const"], 0], ["متغير؟", ["var", "let", "mut"], 0]], [["nil معناها؟", ["مفيش قيمة", "صفر", "نص فاضي"], 0], ["if let بتعمل؟", ["بتفك optional بأمان", "بتمسح", "بتكرر"], 0]], [["الدالة بتتعرف بـ؟", ["func", "fun", "def"], 0], ["السهم -> للنوع؟", ["الراجع", "الداخل", "الثابت"], 0]], [["SwiftUI بتبني؟", ["واجهة آيفون", "سيرفر", "قاعدة بيانات"], 0], ["Swift بتشتغل على؟", ["أجهزة أبل", "ويندوز بس", "لينكس بس"], 0]]], "c": [[["كل برنامج C يبدأ من؟", ["main", "start", "begin"], 0], ["المترجم اسمه؟", ["compiler", "editor", "browser"], 0]], [["الأعداد الصحيحة؟", ["int", "float", "char"], 0], ["الحرف الواحد؟", ["char", "int", "text"], 0]], [["القراءة من المستخدم؟", ["scanf", "printf", "main"], 0], ["القرار بـ؟", ["if", "for", "int"], 0]], [["التكرار بـ؟", ["for و while", "if", "int"], 0], ["الدالة بتجمّع؟", ["كود تنده عليه", "صور", "ملفات"], 0]], [["المؤشر بيخزن؟", ["عنوان في الذاكرة", "نص", "رقم صحيح بس"], 0], ["& بتجيب؟", ["العنوان", "القيمة", "الحجم"], 0]]], "cpp": [[["C++ هي؟", ["C مع إضافات وكائنات", "لغة ويب", "لغة قواعد بيانات"], 0], ["بتتشغّل بـ؟", ["g++", "npm", "pip"], 0]], [["vector هو؟", ["قايمة بتكبر وتصغر", "رقم", "حرف"], 0], ["أحسن من؟", ["المصفوفة العادية", "الدالة", "الكلاس"], 0]], [["الكلاس بيجمع؟", ["بيانات وأفعال", "صور", "ملفات"], 0], ["الكلاس أساس؟", ["الكائنات", "الشبكة", "الصوت"], 0]], [["& في الدالة بتخليها؟", ["تعدّل الأصل", "تنسخ", "تمسح"], 0], ["ده بيوفر؟", ["أداء", "ألوان", "صور"], 0]]], "rust": [[["نزّل Rust من؟", ["rustup.rs", "rust.com", "python.org"], 0], ["cargo بيعمل؟", ["المشروع", "صورة", "ملف صوت"], 0]], [["المتغير افتراضيًا؟", ["ثابت", "بيتغير", "فاضي"], 0], ["عشان يتغير؟", ["mut", "let2", "var"], 0]], [["في Rust كل قيمة ليها؟", ["مالك واحد", "مالكين كتير", "مفيش مالك"], 0], ["Ownership بيمنع؟", ["أخطاء الذاكرة", "الطباعة", "الألوان"], 0]], [["الدالة بـ؟", ["fn", "def", "fun"], 0], ["التفرع حسب القيمة؟", ["match", "for", "let"], 0]]], "csharp": [[["C# من؟", ["مايكروسوفت", "أبل", "جوجل"], 0], ["بتنزّل؟", [".NET SDK", "Flutter", "Xcode"], 0]], [["لازم تحدد؟", ["النوع أو var", "لون", "حجم"], 0], ["var معناها؟", ["النوع بيتفهم لوحده", "ثابت", "دالة"], 0]], [["الدالة بتحدد؟", ["النوع الراجع والاسم", "اللون", "الصوت"], 0], ["المدخلات بتتكتب؟", ["بين أقواس", "بين { }", "بين < >"], 0]], [["الكلاس بيجمع؟", ["بيانات وأفعال", "صور", "ملفات"], 0], ["الكلاس أساس؟", ["Unity", "SQL", "HTML"], 0]]], "unity": [[["Unity هي؟", ["محرك ألعاب", "متصفح", "قاعدة بيانات"], 0], ["بتنزّلها من؟", ["Unity Hub", "Xcode", "npm"], 0]], [["كل حاجة في اللعبة؟", ["GameObject", "Tag", "Block"], 0], ["بتضيف له؟", ["مكونات", "جداول", "ملفات SQL"], 0]], [["السكريبت بلغة؟", ["C#", "SQL", "HTML"], 0], ["Update بتتنده؟", ["كل فريم", "مرة واحدة", "كل ساعة"], 0]], [["OnTriggerEnter2D بتتنده لما؟", ["أوبجكت يلمس تاني", "اللعبة تقفل", "الصوت يشتغل"], 0], ["بنستخدمها لـ؟", ["جمع العملات", "الطباعة", "الحفظ"], 0]]], "gdscript": [[["Godot هو؟", ["محرك ألعاب مجاني", "متصفح", "لغة ويب"], 0], ["كل حاجة فيه؟", ["Node", "Block", "Tag"], 0]], [["GDScript قريبة من؟", ["Python", "C", "SQL"], 0], ["الدالة بتتعرف بـ؟", ["func", "def", "fn"], 0]], [["_physics_process بتتنده؟", ["كل فريم", "مرة", "مفيش"], 0], ["قراءة الأزرار بـ؟", ["Input", "Output", "Print"], 0]], [["الإشارة (Signal) بتقول؟", ["حاجة حصلت", "اللعبة وقفت", "الصوت علي"], 0], ["بتستخدمها لـ؟", ["لمس عملة", "الطباعة", "التنزيل"], 0]]]};
+
 const PROXY = "https://bebo-learn.vercel.app/api/chat";
-const useProxy = () => location.protocol.indexOf("http") === 0;
-const store = {
-  get(k, f) { try { const v = localStorage.getItem("bebo_learn_" + k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
-  set(k, v) { try { localStorage.setItem("bebo_learn_" + k, JSON.stringify(v)); } catch (e) {} }
-};
+const SB_URL = "https://dyuhpapzvwoelzlnjddn.supabase.co";
+const SB_KEY = "sb_publishable_bb4I6J59wpY8Xq0bFO2N9w_-s8IvZEV";
+const GOOGLE_ON = false;
+const PASS = 0.7;
+const isWeb = () => location.protocol.indexOf("http") === 0;
 const COLORS = { web: "#38bdf8", mobile: "#a78bfa", systems: "#fb923c", games: "#4ade80" };
 const ICONS = {
   web: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
@@ -188,79 +221,117 @@ const ICONS = {
 const icon = (id) => `<span class="ico"><svg viewBox="0 0 24 24">${ICONS[id]}</svg></span>`;
 const app = document.getElementById("app");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const getName = () => (store.get("name", "") || "").trim();
-const done = () => store.get("lessons", {});
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const lk = (lid, i) => lid + "/" + i;
-const langDone = (lid) => LANGS[lid].lessons.filter((_, i) => done()[lk(lid, i)]).length;
-const TOTAL_LESSONS = Object.values(LANGS).reduce((s, l) => s + l.lessons.length, 0);
-const totalDone = () => Object.values(done()).filter(Boolean).length;
-const arabicNum = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+const ghIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.200 1.8 1.200 1 1.800 2.800 1.300 3.400 1 .1-.8.4-1.300.8-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.8 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.4.8 1.100.8 2.200v3.200c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg>';
+const ggIcon = '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="#EA4335" d="M12 10.200v3.900h5.500c-.2 1.400-1.700 4-5.500 4a6.100 6.100 0 0 1 0-12.200c1.900 0 3.200.8 3.900 1.500l2.700-2.600A9.800 9.800 0 0 0 12 2a10 10 0 1 0 0 20c5.800 0 9.600-4 9.600-9.800 0-.7-.1-1.200-.2-1.700z"/></svg>';
+
+/* ---------- الحالة والسيرفر ---------- */
+let sb = null, user = null, flash = "";
+let P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] };
+const cacheKey = () => "bebo_p_" + (user ? user.id : "guest");
+function readLocal() { try { return JSON.parse(localStorage.getItem(cacheKey())) || null; } catch (e) { return null; } }
+function mergeP(r) {
+  P = { name: r.name || P.name || "", field: r.field || null, lessons: r.lessons || {}, quizzes: r.quizzes || {}, exams: r.exams || {}, history: r.history || [] };
+}
+let saveT = null;
+function save() {
+  try { localStorage.setItem(cacheKey(), JSON.stringify(P)); } catch (e) {}
+  if (!sb || !user) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(flush, 500);
+}
+async function flush() {
+  if (!sb || !user) return;
+  try {
+    await sb.from("progress").upsert({ user_id: user.id, name: P.name, field: P.field, lessons: P.lessons, quizzes: P.quizzes, exams: P.exams, history: P.history, updated_at: new Date().toISOString() });
+  } catch (e) {}
+}
+async function loadP() {
+  const meta = user.user_metadata || {};
+  const nm = meta.full_name || meta.name || meta.user_name || (user.email || "").split("@")[0] || "صاحبي";
+  const local = readLocal();
+  try {
+    const { data } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
+    if (data) { mergeP(data); if (!P.name) P.name = nm; return; }
+  } catch (e) {}
+  if (local) mergeP(local);
+  P.name = P.name || nm;
+  await flush();
+}
+const fieldOf = (fid) => FIELDS.find((x) => x.id === fid);
+const fieldLessons = (f) => f.langs.reduce((s, l) => s + LANGS[l[0]].lessons.length, 0);
+const langDone = (lid) => LANGS[lid].lessons.filter((_, i) => P.lessons[lk(lid, i)]).length;
+const fieldDone = (f) => f.langs.reduce((s, l) => s + langDone(l[0]), 0);
+const fieldExams = (f) => f.langs.filter((l) => P.exams[l[0]] && P.exams[l[0]].passed).length;
+const avatar = () => { const m = (user && user.user_metadata) || {}; return m.avatar_url || m.picture || ""; };
+
+function nav() {
+  const f = fieldOf(P.field), d = f ? fieldDone(f) : 0, t = f ? fieldLessons(f) : 0;
+  const av = avatar();
+  return `<div class="nav"><a class="logo" href="#/"><i></i>Learn Code</a>
+    <a class="pill me" href="#/profile">${av ? `<img src="${esc(av)}" alt="">` : `<span class="ini">${esc((P.name || "?").trim().charAt(0))}</span>`}<span>${esc(P.name)}${f ? ` · <b>${d}</b>/${t}` : ""}</span></a></div>`;
+}
 let ctx = "";
 
-function nav(showBack) {
-  return `<div class="nav"><a class="logo" href="#/fields"><i></i>Learn Code</a>
-    <span class="pill">${esc(getName())} · <b>${totalDone()}</b> من ${TOTAL_LESSONS} درس</span></div>`;
-}
-
-/* ---------- 1) التسجيل ---------- */
-function renderSignup() {
+/* ---------- تسجيل الدخول ---------- */
+function renderSignup(err) {
   ctx = "";
+  const web = !!sb;
   app.innerHTML = `<div class="center"><div class="signup">
-    <a class="logo" href="#/signup"><i></i>Learn Code</a>
+    <a class="logo" href="#/"><i></i>Learn Code</a>
     <span class="badge">مجاني بالكامل</span>
-    <h1>أهلًا بيك!<br><em>اسمك إيه؟</em></h1>
-    <p class="sub">سجّل اسمك الأول عشان نحفظ تقدمك في كل درس.</p>
-    <input type="text" id="nameInput" class="big" placeholder="اكتب اسمك هنا" value="${esc(getName())}" maxlength="40" autocomplete="off">
-    <button class="btn btn-solid" id="go">يلا نبدأ</button>
-    <p class="muted" style="margin-top:16px;font-size:13px">اسمك وتقدمك بيتحفظوا على جهازك بس.</p>
+    <h1>أهلًا بيك!<br><em>سجّل دخولك</em></h1>
+    <p class="sub">${web ? "ادخل بحسابك عشان تقدمك يتحفظ على السيرفر وتكمل من أي جهاز." : "افتح الموقع من الرابط الأونلاين عشان تسجل بحسابك. دلوقتي تقدر تكمل على جهازك بس."}</p>
+    ${web ? `<button class="btn oauth" id="gh">${ghIcon}<span>ادخل بحساب GitHub</span></button>` : ""}
+    ${web && GOOGLE_ON ? `<button class="btn oauth" id="gg">${ggIcon}<span>ادخل بحساب Google</span></button>` : ""}
+    ${web ? "" : `<input type="text" id="nameInput" class="big" placeholder="اكتب اسمك" maxlength="40" autocomplete="off"><button class="btn btn-solid" id="go">كمّل</button>`}
+    <p class="err" id="err">${err ? esc(err) : ""}</p>
+    <p class="muted" style="margin-top:12px;font-size:13px">بنستخدم اسمك وصورتك من الحساب بس. مفيش باسوردات.</p>
   </div></div>`;
-  const input = document.getElementById("nameInput");
-  const go = () => {
-    const v = input.value.trim();
-    if (!v) { input.focus(); input.style.borderColor = "#f87171"; return; }
-    store.set("name", v);
-    location.hash = "#/fields";
+  const oauth = async (provider) => {
+    const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + location.pathname } });
+    if (error) document.getElementById("err").textContent = "حصلت مشكلة في تسجيل الدخول، جرّب تاني.";
   };
-  document.getElementById("go").addEventListener("click", go);
-  input.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  const gh = document.getElementById("gh"); if (gh) gh.addEventListener("click", () => oauth("github"));
+  const gg = document.getElementById("gg"); if (gg) gg.addEventListener("click", () => oauth("google"));
+  const go = document.getElementById("go");
+  if (go) go.addEventListener("click", () => {
+    const v = document.getElementById("nameInput").value.trim();
+    if (!v) return;
+    P.name = v; save(); location.hash = "#/"; route();
+  });
 }
 
-/* ---------- 2) اختيار المجال ---------- */
+/* ---------- اختيار المجال (مرة واحدة) ---------- */
 function renderFields() {
   ctx = "";
+  const fl = flash; flash = "";
   app.innerHTML = `${nav()}
     <div class="hero">
-      <span class="badge">الخطوة 2 من 3 · اختار مجالك</span>
-      <h1>يا ${esc(getName())}، محتاج تدخل <em>مجال إيه؟</em></h1>
-      <p class="sub">كل مجال ليه لغاته. اختار الأول وهنوريك اللغات المهمة بالترتيب.</p>
-      <button class="link" id="chg" style="margin-top:12px">تغيير الاسم</button>
+      <span class="badge">اختار مجالك</span>
+      <h1>يا ${esc(P.name)}، محتاج تدخل <em>مجال إيه؟</em></h1>
+      <p class="sub">كل مجال ليه لغاته. لما تختار بيتثبت على حسابك، وتقدر تغيّره بعد كده من صفحة حسابك.</p>
     </div>
-    <div class="fields">${FIELDS.map((f) => {
-      const total = f.langs.reduce((s, l) => s + LANGS[l[0]].lessons.length, 0);
-      const d = f.langs.reduce((s, l) => s + langDone(l[0]), 0);
-      return `<a class="field" href="#/f/${f.id}" style="--ac:${f.c}">
+    ${fl ? `<div class="notice">${fl}</div>` : ""}
+    <div class="fields">${FIELDS.map((f) => `<a class="field" href="#/pick/${f.id}" style="--ac:${f.c}">
         ${icon(f.id)}<span class="name">${f.name}</span><span class="tag">${f.tag}</span>
         <span class="chips">${f.langs.slice(0, 4).map((l) => `<span class="chip">${esc(LANGS[l[0]].name)}</span>`).join("")}</span>
-        <span class="bar"><i style="width:${Math.round(d / total * 100)}%"></i></span>
-        <span class="bar-t"><span>${d} من ${total} درس</span><span class="go">ابدأ ←</span></span></a>`;
-    }).join("")}</div>
-    <footer>كله مجاني · البيانات على جهازك بس</footer>`;
-  document.getElementById("chg").addEventListener("click", () => (location.hash = "#/signup"));
+        <span class="bar-t"><span>${fieldLessons(f)} درس · ${f.langs.length} لغات</span><span class="go">اختار ←</span></span></a>`).join("")}</div>
+    <footer>كله مجاني · تقدمك محفوظ على حسابك</footer>`;
 }
 
-/* ---------- 3) صفحة المجال: اللغات ---------- */
+/* ---------- صفحة المجال: اللغات ---------- */
 function renderField(fid) {
-  const f = FIELDS.find((x) => x.id === fid);
-  if (!f) return (location.hash = "#/fields");
+  const f = fieldOf(fid);
   ctx = "المتعلم في مجال " + f.name;
   app.innerHTML = `${nav()}
-    <div class="crumbs"><a class="back" href="#/fields">→ المجالات</a></div>
     <div class="fhead" style="--ac:${f.c}">${icon(f.id)}<h1>${f.name}</h1><p class="sub">${f.intro}</p></div>
     <h2>اتعلم اللغات بالترتيب ده</h2>
     <div class="steps" style="--ac:${f.c}">${f.langs.map(([lid, why], i) => {
-      const n = LANGS[lid].lessons.length, d = langDone(lid);
-      return `<a class="rm ${d === n ? "is-done" : ""}" href="#/l/${fid}/${lid}" style="--ac:${f.c};animation-delay:${i * 70}ms">
-        <span class="order" style="${d === n ? "background:var(--ac);color:#000" : ""}">${d === n ? "✓" : i + 1}</span>
+      const n = LANGS[lid].lessons.length, d = langDone(lid), ex = P.exams[lid] && P.exams[lid].passed;
+      return `<a class="rm ${ex ? "is-done" : ""}" href="#/l/${fid}/${lid}" style="--ac:${f.c};animation-delay:${i * 70}ms">
+        <span class="order" style="${ex ? "background:var(--ac);color:#000" : ""}">${ex ? "✓" : i + 1}</span>
         <span class="info"><span class="lname">${esc(LANGS[lid].name)}</span><span class="why">${why}</span>
           <span class="bar"><i style="width:${Math.round(d / n * 100)}%"></i></span></span>
         <span class="go">${d}/${n}</span></a>`;
@@ -268,63 +339,166 @@ function renderField(fid) {
     <div class="tip" style="--ac:${f.c}"><span><b>أول خطوة:</b> ${f.first}</span></div>`;
 }
 
-/* ---------- 4) صفحة اللغة: الدروس ---------- */
+/* ---------- صفحة اللغة ---------- */
 function renderLang(fid, lid) {
-  const f = FIELDS.find((x) => x.id === fid), L = LANGS[lid];
-  if (!f || !L) return (location.hash = "#/fields");
+  const f = fieldOf(fid), L = LANGS[lid];
   ctx = "المتعلم في صفحة لغة " + L.name;
-  const d = done();
-  let next = L.lessons.findIndex((_, i) => !d[lk(lid, i)]);
-  const allDone = next === -1;
+  let next = L.lessons.findIndex((_, i) => !P.lessons[lk(lid, i)]);
+  const allDone = next === -1, ex = P.exams[lid];
   app.innerHTML = `${nav()}
     <div class="crumbs" style="--ac:${f.c}"><a class="back" href="#/f/${fid}">→ ${f.name}</a></div>
     <div class="fhead" style="--ac:${f.c}"><h1 style="direction:ltr;text-align:right">${esc(L.name)}</h1>
-      <p class="sub">${L.lessons.length} دروس صغيرة. كل درس فيه شرح قصير ومثال وتمرين. خد درس واحد في المرة.</p></div>
+      <p class="sub">${L.lessons.length} دروس صغيرة. بعد كل درس سؤال سريع، وفي الآخر امتحان شامل.</p></div>
     <div style="--ac:${f.c}">
-    <a class="cta" href="#/l/${fid}/${lid}/${allDone ? 1 : next + 1}">${allDone ? "راجع من الأول" : (langDone(lid) ? "كمّل من درس " + (next + 1) : "ابدأ الدرس الأول")} ←</a>
+    <a class="cta" href="#/l/${fid}/${lid}/${allDone ? 1 : next + 1}">${allDone ? "راجع الدروس" : (langDone(lid) ? "كمّل من درس " + (next + 1) : "ابدأ الدرس الأول")} ←</a>
     <div class="steps">${L.lessons.map((l, i) => {
-      const on = !!d[lk(lid, i)];
+      const on = !!P.lessons[lk(lid, i)];
       return `<a class="rm ${on ? "is-done" : ""}" href="#/l/${fid}/${lid}/${i + 1}" style="--ac:${f.c};animation-delay:${i * 60}ms">
         <span class="order" style="${on ? "background:var(--ac);color:#000" : ""}">${on ? "✓" : i + 1}</span>
         <span class="info"><span class="lname" style="direction:rtl">${l[0]}</span></span><span class="go">${on ? "خلصته" : "افتح"}</span></a>`;
-    }).join("")}</div></div>`;
+    }).join("")}
+    <a class="rm exam ${ex && ex.passed ? "is-done" : ""} ${allDone ? "" : "locked"}" href="${allDone ? `#/exam/${fid}/${lid}` : "#/l/" + fid + "/" + lid}" style="--ac:${f.c}">
+      <span class="order" style="${ex && ex.passed ? "background:var(--ac);color:#000" : ""}">${ex && ex.passed ? "✓" : "★"}</span>
+      <span class="info"><span class="lname" style="direction:rtl">الامتحان الشامل في ${esc(L.name)}</span>
+        <span class="why">${allDone ? (ex ? `أحسن نتيجة: ${ex.score} من ${ex.total}` : `${L.lessons.length * 2} سؤال. النجاح من ${Math.round(PASS * 100)}%`) : "خلّص كل الدروس الأول"}</span></span>
+      <span class="go">${allDone ? (ex && ex.passed ? "نجحت" : "ابدأ") : "🔒"}</span></a>
+    </div></div>`;
 }
 
-/* ---------- 5) الدرس ---------- */
+/* ---------- الدرس ---------- */
 function renderLesson(fid, lid, n) {
-  const f = FIELDS.find((x) => x.id === fid), L = LANGS[lid];
-  if (!f || !L || n < 1 || n > L.lessons.length) return (location.hash = "#/fields");
-  const i = n - 1, [title, text, code, task] = L.lessons[i], d = done();
+  const f = fieldOf(fid), L = LANGS[lid];
+  const i = n - 1, [title, text, code, task] = L.lessons[i];
   ctx = `المتعلم دلوقتي في لغة ${L.name}، الدرس ${n}: ${title}. الشرح: ${text}`;
-  const last = n === L.lessons.length;
   app.innerHTML = `${nav()}<div style="--ac:${f.c}">
     <div class="crumbs"><a class="back" href="#/l/${fid}/${lid}">→ دروس ${esc(L.name)}</a></div>
     <div class="lesson-head"><span class="k">الدرس ${n} من ${L.lessons.length}</span><h1>${title}</h1></div>
-    <div class="dots">${L.lessons.map((_, j) => `<i class="${d[lk(lid, j)] ? "d" : j === i ? "cur" : ""}"></i>`).join("")}</div>
+    <div class="dots">${L.lessons.map((_, j) => `<i class="${P.lessons[lk(lid, j)] ? "d" : j === i ? "cur" : ""}"></i>`).join("")}</div>
     <p class="prose">${esc(text)}</p>
     <div class="code"><div class="bar2"><span>${esc(L.name)}</span><button class="cp" id="cp">نسخ</button></div><pre><code>${esc(code)}</code></pre></div>
     <div class="task"><b>جرّب بنفسك:</b> ${esc(task)}</div>
     <div class="nav2">
       <span>${n > 1 ? `<a class="btn" href="#/l/${fid}/${lid}/${n - 1}">→ السابق</a>` : ""}</span>
       <button class="askbtn" id="ask">مش فاهم؟ اسأل المساعد</button>
-      <button class="btn btn-solid" id="fin">${last ? "خلصت اللغة ✓" : "خلصت الدرس، التالي ←"}</button>
+      <a class="btn btn-solid" href="#/q/${fid}/${lid}/${n}">اختبر نفسك ←</a>
     </div></div>`;
   document.getElementById("cp").addEventListener("click", (e) => {
     try { navigator.clipboard.writeText(code); e.target.textContent = "اتنسخ ✓"; } catch (x) { e.target.textContent = "حدد وانسخ"; }
   });
   document.getElementById("ask").addEventListener("click", () => openPanel(`ما فهمتش الدرس "${title}"، ممكن تشرحه لي بشكل أبسط بمثال؟`));
-  document.getElementById("fin").addEventListener("click", () => {
-    const dd = done(); dd[lk(lid, i)] = true; store.set("lessons", dd);
-    if (last) renderWin(fid, lid); else location.hash = `#/l/${fid}/${lid}/${n + 1}`;
+}
+
+/* ---------- سؤال بعد الدرس ---------- */
+function mcq(box, item, onResult) {
+  const [q, opts, ans] = item;
+  const order = shuffle(opts.map((o, i) => i));
+  box.innerHTML = `<p class="qtext">${esc(q)}</p><div class="opts">${order.map((k) => `<button class="opt" data-k="${k}">${esc(opts[k])}</button>`).join("")}</div><p class="fb" id="fb"></p>`;
+  box.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => {
+    if (b.disabled) return;
+    const ok = +b.dataset.k === ans;
+    b.classList.add(ok ? "ok" : "bad");
+    if (ok) box.querySelectorAll(".opt").forEach((x) => (x.disabled = true));
+    else b.disabled = true;
+    onResult(ok, box.querySelector("#fb"));
+  }));
+}
+function renderQuiz(fid, lid, n) {
+  const f = fieldOf(fid), L = LANGS[lid], i = n - 1, last = n === L.lessons.length;
+  ctx = `المتعلم بيجاوب سؤال بعد درس ${L.lessons[i][0]} في ${L.name}`;
+  app.innerHTML = `${nav()}<div style="--ac:${f.c}">
+    <div class="crumbs"><a class="back" href="#/l/${fid}/${lid}/${n}">→ ارجع للدرس</a></div>
+    <div class="lesson-head"><span class="k">سؤال الدرس ${n} · ${esc(L.name)}</span><h1>${L.lessons[i][0]}</h1></div>
+    <div class="quiz" id="qbox"></div>
+    <div class="nav2"><span></span><span></span><button class="btn btn-solid" id="nx" style="visibility:hidden">${last ? "خلصت الدروس ✓" : "الدرس التالي ←"}</button></div></div>`;
+  let tries = 0;
+  mcq(document.getElementById("qbox"), QUIZ[lid][i][0], (ok, fb) => {
+    if (!ok) { tries++; fb.textContent = "مش دي، جرّب تاني أو ارجع للدرس."; fb.className = "fb bad"; return; }
+    fb.textContent = tries ? "تمام! جت صح." : "برافو، صح من أول مرة!"; fb.className = "fb good";
+    P.lessons[lk(lid, i)] = true; P.quizzes[lk(lid, i)] = true; save();
+    const nx = document.getElementById("nx"); nx.style.visibility = "visible";
+    nx.onclick = () => { location.hash = last ? `#/l/${fid}/${lid}` : `#/l/${fid}/${lid}/${n + 1}`; };
   });
 }
-function renderWin(fid, lid) {
-  const f = FIELDS.find((x) => x.id === fid), L = LANGS[lid];
-  const idx = f.langs.findIndex((l) => l[0] === lid), nx = f.langs[idx + 1];
-  app.innerHTML = `${nav()}<div class="win" style="--ac:${f.c}"><div class="big">🎉</div>
-    <h1>برافو يا ${esc(getName())}!</h1><p class="sub" style="margin:10px auto 24px">خلّصت كل دروس ${esc(L.name)}.</p>
-    ${nx ? `<a class="cta" href="#/l/${fid}/${nx[0]}">اللغة الجاية: ${esc(LANGS[nx[0]].name)} ←</a>` : `<a class="cta" href="#/fields">خلصت المجال، اختار مجال تاني ←</a>`}
-    <div><a class="btn" href="#/f/${fid}">ارجع لخريطة المجال</a></div></div>`;
+
+/* ---------- الامتحان الشامل ---------- */
+function renderExam(fid, lid) {
+  const f = fieldOf(fid), L = LANGS[lid];
+  ctx = "المتعلم بيمتحن في " + L.name;
+  const items = shuffle([].concat(...QUIZ[lid].map((p) => p)));
+  let idx = 0, right = 0;
+  const step = () => {
+    if (idx >= items.length) return result();
+    app.innerHTML = `${nav()}<div style="--ac:${f.c}">
+      <div class="crumbs"><a class="back" href="#/l/${fid}/${lid}">→ اطلع من الامتحان</a></div>
+      <div class="lesson-head"><span class="k">الامتحان الشامل · ${esc(L.name)}</span><h1>سؤال ${idx + 1} من ${items.length}</h1></div>
+      <div class="dots">${items.map((_, j) => `<i class="${j < idx ? "d" : j === idx ? "cur" : ""}"></i>`).join("")}</div>
+      <div class="quiz" id="qbox"></div>
+      <div class="nav2"><span></span><span></span><button class="btn btn-solid" id="nx" style="visibility:hidden">${idx + 1 === items.length ? "شوف النتيجة ←" : "السؤال التالي ←"}</button></div></div>`;
+    let first = true, answered = false;
+    mcq(document.getElementById("qbox"), items[idx], (ok, fb) => {
+      if (answered) return;
+      answered = true;
+      document.querySelectorAll(".opt").forEach((o) => (o.disabled = true));
+      if (ok) right++;
+      fb.textContent = ok ? "صح ✓" : "غلط. الإجابة الصح اتلونت بالأخضر."; fb.className = "fb " + (ok ? "good" : "bad");
+      if (!ok) { const k = items[idx][2]; const txt = items[idx][1][k]; document.querySelectorAll(".opt").forEach((o) => { if (o.textContent === txt) o.classList.add("ok"); }); }
+      const nx = document.getElementById("nx"); nx.style.visibility = "visible";
+      nx.onclick = () => { idx++; step(); };
+    });
+  };
+  const result = () => {
+    const total = items.length, pass = right / total >= PASS;
+    const prev = P.exams[lid];
+    if (!prev || right > prev.score || (pass && !prev.passed)) P.exams[lid] = { score: Math.max(right, prev ? prev.score : 0), total, passed: pass || (prev && prev.passed) || false, at: Date.now() };
+    save();
+    const idxL = f.langs.findIndex((l) => l[0] === lid), nx = f.langs[idxL + 1];
+    app.innerHTML = `${nav()}<div class="win" style="--ac:${f.c}"><div class="big">${pass ? "🎉" : "💪"}</div>
+      <h1>${pass ? "نجحت يا " + esc(P.name) + "!" : "قربت يا " + esc(P.name)}</h1>
+      <p class="sub" style="margin:10px auto 24px">نتيجتك ${right} من ${total} في ${esc(L.name)}.${pass ? "" : " محتاج " + Math.ceil(total * PASS) + " عشان تنجح. راجع الدروس وجرّب تاني."}</p>
+      ${pass ? (nx ? `<a class="cta" href="#/l/${fid}/${nx[0]}">اللغة الجاية: ${esc(LANGS[nx[0]].name)} ←</a>` : `<a class="cta" href="#/profile">خلصت كل لغات المجال! شوف حسابك ←</a>`) : `<a class="cta" href="#/exam/${fid}/${lid}" onclick="setTimeout(route,0)">جرّب الامتحان تاني ←</a>`}
+      <div><a class="btn" href="#/l/${fid}/${lid}">ارجع لدروس ${esc(L.name)}</a></div></div>`;
+  };
+  step();
+}
+
+/* ---------- الحساب وتغيير المجال ---------- */
+function renderProfile() {
+  ctx = "";
+  const f = fieldOf(P.field), av = avatar();
+  app.innerHTML = `${nav()}
+    <div class="crumbs"><a class="back" href="#/">→ الرئيسية</a></div>
+    <div class="prof"><div class="pav">${av ? `<img src="${esc(av)}" alt="">` : `<span class="ini big">${esc((P.name || "?").trim().charAt(0))}</span>`}</div>
+      <div><h1>${esc(P.name)}</h1><p class="muted">${user && user.email ? esc(user.email) : "حساب على جهازك"}</p></div></div>
+    ${f ? `<div class="card" style="--ac:${f.c}"><div class="row"><div><span class="k">مجالك الحالي</span><h2 style="margin:2px 0 0">${f.name}</h2></div>
+        <button class="btn" id="chgf">تغيير المجال</button></div>
+      <div class="bar" style="margin:14px 0 6px"><i style="width:${Math.round(fieldDone(f) / fieldLessons(f) * 100)}%"></i></div>
+      <p class="muted">خلّصت ${fieldDone(f)} من ${fieldLessons(f)} درس · ${fieldExams(f)} من ${f.langs.length} امتحانات شاملة</p>
+      <div class="steps" style="margin-top:14px">${f.langs.map(([lid]) => `<a class="rm" href="#/l/${f.id}/${lid}" style="--ac:${f.c};opacity:1;animation:none;padding:12px 16px"><span class="info"><span class="lname" style="font-size:16px">${esc(LANGS[lid].name)}</span></span><span class="go">${langDone(lid)}/${LANGS[lid].lessons.length}${P.exams[lid] && P.exams[lid].passed ? " ✓" : ""}</span></a>`).join("")}</div></div>`
+      : `<div class="card"><p>لسه ما اخترتش مجال.</p><a class="cta" href="#/">اختار مجالك ←</a></div>`}
+    ${P.history.length ? `<h2 style="margin-top:28px">مجالات سابقة</h2>${P.history.slice().reverse().map((h) => `<div class="card hist"><b>${esc(h.name)}</b><span class="muted">خلّصت ${h.done} من ${h.total} درس · ${h.exams} امتحانات</span></div>`).join("")}` : ""}
+    <div style="margin-top:30px"><button class="btn" id="out">${sb ? "تسجيل الخروج" : "مسح البيانات"}</button></div>`;
+  const chg = document.getElementById("chgf"); if (chg) chg.addEventListener("click", confirmChange);
+  document.getElementById("out").addEventListener("click", async () => {
+    if (sb) { await flush(); await sb.auth.signOut(); user = null; P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; }
+    else { P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; save(); }
+    location.hash = "#/"; route();
+  });
+}
+function confirmChange() {
+  const f = fieldOf(P.field), d = fieldDone(f), t = fieldLessons(f);
+  const m = document.createElement("div");
+  m.className = "modal";
+  m.innerHTML = `<div class="mbox"><h2>متأكد إنك عايز تغيّر مجالك؟</h2>
+    <p>إنت خلّصت <b>${d}</b> من <b>${t}</b> درس في مجال <b>${f.name}</b>.<br>لو غيّرت، هتبدأ المجال الجديد من الأول، وتقدمك القديم هيفضل مسجّل في حسابك.</p>
+    <div class="mrow"><button class="btn btn-solid" id="no">لا، كمّل في مجالي</button><button class="btn danger" id="yes">أيوه، غيّر وابدأ من جديد</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector("#no").addEventListener("click", () => m.remove());
+  m.querySelector("#yes").addEventListener("click", () => {
+    P.history.push({ id: f.id, name: f.name, done: d, total: t, exams: fieldExams(f), at: Date.now() });
+    P.lessons = {}; P.quizzes = {}; P.exams = {}; P.field = null; save();
+    flash = `كنت خلّصت <b>${d}</b> من <b>${t}</b> درس في مجال <b>${f.name}</b>. اختار مجالك الجديد وابدأ من الأول.`;
+    m.remove(); location.hash = "#/"; route();
+  });
 }
 
 /* ---------- المساعد العايم ---------- */
@@ -339,48 +513,31 @@ function addMsg(text, who, html) {
   if (html) div.innerHTML = fmt(text); else div.textContent = text;
   box.appendChild(div); box.scrollTop = box.scrollHeight; return div;
 }
-function renderKey() {
-  const a = document.getElementById("keyArea"), key = store.get("gemini_key", "");
-  if (useProxy()) { a.style.display = "none"; return; }
-  if (key) { a.innerHTML = `<span>المفتاح محفوظ ✅ <a href="#" id="kr">غيّره</a></span>`;
-    document.getElementById("kr").addEventListener("click", (e) => { e.preventDefault(); store.set("gemini_key", ""); renderKey(); }); }
-  else { a.innerHTML = `هات مفتاح Gemini مجاني من <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> وحطه هنا مرة واحدة (بيتحفظ على جهازك بس).<input type="password" id="keyInput" placeholder="مفتاح Gemini API"><button class="btn" id="ks">احفظ</button>`;
-    document.getElementById("ks").addEventListener("click", () => { const v = document.getElementById("keyInput").value.trim(); if (v) { store.set("gemini_key", v); renderKey(); } }); }
-}
 function openPanel(q) {
-  panel.classList.add("open"); renderKey();
+  panel.classList.add("open");
   if (q) { document.getElementById("chatInput").value = q; send(); } else setTimeout(() => document.getElementById("chatInput").focus(), 300);
 }
 fab.addEventListener("click", () => panel.classList.contains("open") ? panel.classList.remove("open") : openPanel());
 document.getElementById("pclose").addEventListener("click", () => panel.classList.remove("open"));
+let busy = false;
 async function send() {
   const input = document.getElementById("chatInput"), q = input.value.trim();
-  if (!q) return;
+  if (!q || busy) return;
   input.value = ""; addMsg(q, "user");
-  const key = store.get("gemini_key", "");
-  if (!useProxy() && !key) { addMsg("حط مفتاح Gemini الأول فوق، وبعدين اسأل براحتك.", "bot"); return; }
+  if (!isWeb()) { addMsg("المساعد بيشتغل من الرابط الأونلاين بس.", "bot"); return; }
+  busy = true;
   hist.push({ role: "user", parts: [{ text: q }] });
-  const wait = addMsg("بفكر...", "bot");
-  const system = "انت مساعد برمجة للمبتدئين، بتتكلم عربي مصري بسيط. اشرح بشكل قصير وواضح وبمثال صغير لو لزم. " + (ctx ? "سياق: " + ctx : "");
+  const wait = addMsg("ثانية واحدة...", "bot");
+  const system = "انت مساعد برمجة للمبتدئين، بتتكلم عربي مصري بسيط. جاوب في ٤ جمل بالكتير، ومثال صغير لو لزم. " + (ctx ? "سياق: " + ctx : "");
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
   try {
-    let t = "";
-    if (useProxy()) {
-      const res = await fetch(PROXY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system, contents: hist.slice(-12) }) });
-      const data = await res.json();
-      if (!res.ok) { wait.textContent = (data.error && data.error.message) || "المساعد مش متاح دلوقتي."; hist.pop(); return; }
-      t = data.text;
-    } else {
-      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent", {
-        method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({ system_instruction: { parts: [{ text: system }] }, contents: hist.slice(-12) })
-      });
-      const data = await res.json();
-      if (!res.ok) { wait.textContent = "في مشكلة: " + (data.error && data.error.message ? data.error.message : "اتأكد من المفتاح وجرّب تاني."); hist.pop(); return; }
-      t = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts.map((p) => p.text || "").join("");
-    }
-    wait.innerHTML = fmt(t || "مقدرتش أجاوب، جرّب صيغة تانية.");
-    hist.push({ role: "model", parts: [{ text: t || "" }] });
-  } catch (e) { wait.textContent = "مفيش نت أو في مشكلة في الاتصال. جرّب تاني."; hist.pop(); }
+    const res = await fetch(PROXY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal, body: JSON.stringify({ system, contents: hist.slice(-8) }) });
+    const data = await res.json();
+    if (!res.ok) { wait.textContent = (data.error && data.error.message) || "المساعد مش متاح دلوقتي."; hist.pop(); return; }
+    wait.innerHTML = fmt(data.text || "مقدرتش أجاوب، جرّب صيغة تانية.");
+    hist.push({ role: "model", parts: [{ text: data.text || "" }] });
+  } catch (e) { wait.textContent = e.name === "AbortError" ? "اتأخر الرد. جرّب تبعت السؤال تاني." : "مفيش نت أو في مشكلة في الاتصال. جرّب تاني."; hist.pop(); }
+  finally { clearTimeout(tm); busy = false; document.getElementById("chatMsgs").scrollTop = 1e9; }
 }
 document.getElementById("chatSend").addEventListener("click", send);
 document.getElementById("chatInput").addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
@@ -389,17 +546,44 @@ addMsg("أهلًا! أنا مساعدك. اسألني عن أي حاجة مش ف
 /* ---------- التنقل ---------- */
 function route() {
   const p = location.hash.replace(/^#\/?/, "").split("/");
-  const hasName = !!getName();
-  const signup = p[0] === "signup" || !hasName;
-  fab.style.display = panel.style.display = signup ? "none" : "";
-  if (signup) return renderSignup();
-  if (p[0] === "f") return renderField(p[1]);
-  if (p[0] === "l" && p[3]) return renderLesson(p[1], p[2], parseInt(p[3], 10));
-  if (p[0] === "l") return renderLang(p[1], p[2]);
-  renderFields();
+  const authed = !!(user || (!sb && P.name));
+  fab.style.display = panel.style.display = authed ? "" : "none";
+  if (!authed) return renderSignup();
+  const own = fieldOf(P.field);
+  if (p[0] === "profile") return renderProfile();
+  if (p[0] === "pick") { if (fieldOf(p[1]) && !own) { P.field = p[1]; save(); location.hash = "#/f/" + p[1]; return; } location.hash = "#/"; return; }
+  if (!own) return renderFields();
+  const fid = own.id;
+  if (p[0] === "l" && p[2] && LANGS[p[2]] && own.langs.some((l) => l[0] === p[2])) {
+    const lid = p[2], n = parseInt(p[3], 10);
+    if (p[3] && n >= 1 && n <= LANGS[lid].lessons.length) return renderLesson(fid, lid, n);
+    if (!p[3]) return renderLang(fid, lid);
+  }
+  if (p[0] === "q" && p[2] && LANGS[p[2]] && own.langs.some((l) => l[0] === p[2])) {
+    const n = parseInt(p[3], 10);
+    if (n >= 1 && n <= LANGS[p[2]].lessons.length) return renderQuiz(fid, p[2], n);
+  }
+  if (p[0] === "exam" && p[2] && LANGS[p[2]] && own.langs.some((l) => l[0] === p[2]) && langDone(p[2]) === LANGS[p[2]].lessons.length) return renderExam(fid, p[2]);
+  if (p[0] === "f" && p[1] === fid) return renderField(fid);
+  if (location.hash !== "#/f/" + fid) { location.hash = "#/f/" + fid; return; }
+  renderField(fid);
 }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
-route();
+async function init() {
+  app.innerHTML = '<div class="center"><p class="muted" style="text-align:center">جارِ التحميل...</p></div>';
+  if (isWeb() && window.supabase) {
+    try {
+      sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true } });
+      const { data } = await sb.auth.getSession();
+      user = data.session ? data.session.user : null;
+      if (user) await loadP();
+      if (location.search) history.replaceState(null, "", location.pathname + location.hash);
+    } catch (e) { sb = null; }
+  }
+  if (!sb) { const l = readLocal(); if (l) mergeP(l); }
+  route();
+}
+init();
 
 </script>
 </body>
