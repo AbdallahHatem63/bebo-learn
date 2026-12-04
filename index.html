@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختار مجالك واتعلم برمجة</title>
+<style>
+  /* ===== الألوان والأساسيات ===== */
+  :root {
+    --bg: #080c18;
+    --card: #101728;
+    --card2: #151f33;
+    --ink: #eef2f9;
+    --ink2: #9aa7bd;
+    --accent: #f5c542;
+    --teal: #4fd1a5;
+    --line: #1e2a42;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 80px; }
+  h1 { font-size: 26px; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin-bottom: 12px; }
+  .sub { color: var(--ink2); font-size: 14px; margin-bottom: 24px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  a { color: var(--teal); }
+  button { font: inherit; cursor: pointer; }
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card2);
+    color: var(--ink);
+    font: inherit;
+    margin-top: 6px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--teal);
+    background: transparent;
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .btn-solid { background: var(--teal); color: #06251c; font-weight: bold; border: none; }
+  .btn:disabled { opacity: .5; cursor: default; }
+
+  /* ===== بطاقات المجالات ===== */
+  .fields { display: grid; gap: 12px; }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .field:hover { border-color: var(--accent); }
+  .field .num {
+    flex: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--card2);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+  }
+  .field .name { font-weight: bold; }
+  .field .tag { color: var(--ink2); font-size: 13px; }
+
+  /* ===== اللغات ===== */
+  .lang {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: var(--card);
+  }
+  .lang .order {
+    flex: none;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--card2);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: bold;
+    margin-top: 2px;
+  }
+  .lang .info { flex: 1; }
+  .lang .lname { font-weight: bold; direction: ltr; display: inline-block; }
+  .lang .why { color: var(--ink2); font-size: 13px; }
+  .done-btn {
+    flex: none;
+    border: 1px solid var(--line);
+    background: var(--card2);
+    color: var(--ink2);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+  .done-btn.on { border-color: var(--teal); color: var(--teal); }
+
+  .tip {
+    background: var(--card2);
+    border-right: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .progress-line { color: var(--ink2); font-size: 13px; margin-bottom: 16px; }
+  .progress-line b { color: var(--teal); }
+
+  /* ===== المساعد ===== */
+  .chat-box { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .chat-msgs { max-height: 320px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--card2); }
+  .msg { padding: 10px 14px; border-radius: 12px; font-size: 14px; max-width: 90%; white-space: pre-wrap; }
+  .msg.user { background: #1d2c47; align-self: flex-start; }
+  .msg.bot { background: var(--card); border: 1px solid var(--line); align-self: flex-end; }
+  .chat-row { display: flex; gap: 8px; padding: 10px; background: var(--card); }
+  .chat-row input { margin-top: 0; flex: 1; }
+  .muted { color: var(--ink2); font-size: 13px; }
+
+  .back { display: inline-block; margin-bottom: 16px; font-size: 14px; }
+  footer { color: var(--ink2); font-size: 12px; text-align: center; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* =========================================================
+   الموقع كله ملف واحد، من غير سيرفر.
+   كل البيانات (الاسم + التقدم + مفتاح Gemini) بتتخزن
+   في المتصفح عن طريق localStorage.
+   ========================================================= */
+
+// موديل Gemini. تقدر تغيّره من هنا لو حبيت.
+const MODEL = "gemini-flash-latest";
+
+// ---------- التخزين في المتصفح ----------
+const store = {
+  get(key, fallback) {
+    try {
+      const v = localStorage.getItem("bebo_learn_" + key);
+      return v === null ? fallback : JSON.parse(v);
+    } catch (e) { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem("bebo_learn_" + key, JSON.stringify(value)); } catch (e) {}
+  }
+};
+
+// ---------- بيانات المجالات واللغات ----------
+const FIELDS = [
+  {
+    id: "web",
+    name: "تطوير الويب",
+    tag: "مواقع ومتاجر أونلاين",
+    intro: "الويب يعني مواقع وتطبيقات بتفتح من المتصفح: متاجر، صفحات تعريفية، لوحات تحكم. هو أكتر مجال فيه شغل للمبتدئين.",
+    langs: [
+      ["HTML", "هيكل أي صفحة: العناوين والصور واللينكات. من غيره مفيش صفحة."],
+      ["CSS", "الشكل والألوان والتنسيق، وتظبيط الصفحة على الموبايل."],
+      ["JavaScript", "لغة المتصفح: حركة وأزرار ومنطق. أهم لغة في الويب."],
+      ["React", "مكتبة JavaScript بتسهّل بناء واجهات كبيرة، ومطلوبة في شغل كتير."],
+      ["SQL", "لغة قواعد البيانات: تخزين المستخدمين والطلبات والمنتجات."],
+      ["Node.js أو Python", "للباك إند: المنطق اللي ورا الموقع، زي تسجيل الدخول والدفع."]
+    ],
+    first: "اعمل صفحة HTML بسيطة عن نفسك، وبعدين زوّدها بـ CSS."
+  },
+  {
+    id: "mobile",
+    name: "تطبيقات الموبايل",
+    tag: "أندرويد وآيفون",
+    intro: "تطبيقات الموبايل يعني اللي بينزل على أندرويد وآيفون. تقدر تعمل الاتنين بكود واحد، أو تتخصص في واحد منهم.",
+    langs: [
+      ["Dart", "لغة سهلة وقريبة من JavaScript، وهي لغة Flutter."],
+      ["Flutter", "بكود واحد تعمل تطبيق أندرويد وآيفون مع بعض. بداية مناسبة لأي مبتدئ."],
+      ["Kotlin", "لغة أندرويد الرسمية. اختارها لو عايز أندرويد بس."],
+      ["Swift", "لغة الآيفون. محتاجة جهاز ماك عشان التطوير."]
+    ],
+    first: "نزّل Flutter واعمل تطبيق صفحة واحدة فيها زرار ونص."
+  },
+  {
+    id: "systems",
+    name: "الأنظمة التقيلة",
+    tag: "برامج الكمبيوتر والأنظمة",
+    intro: "الأنظمة التقيلة يعني برامج الكمبيوتر نفسها، أنظمة التشغيل، والأدوات اللي شغالة على الجهاز. مجال أصعب شوية لكنه بيفهمك الجهاز بجد.",
+    langs: [
+      ["C", "أم اللغات: بتفهمك الجهاز والذاكرة بيشتغلوا إزاي، وهي أساس أنظمة التشغيل."],
+      ["C++", "برامج قوية وسريعة: أنظمة ومتصفحات ومحركات ألعاب."],
+      ["Rust", "لغة أنظمة حديثة بتركز على الأمان، وشركات كبيرة بدأت تعتمد عليها."],
+      ["C#", "لغة عملية لبرامج ويندوز والتطبيقات المكتبية."],
+      ["Python", "مش لغة أنظمة، لكن مفيدة جدًا للسكريبتات والأدوات المساعدة."]
+    ],
+    first: "ابدأ بـ C: برنامج صغير يطبع نص ويقرأ إدخال من المستخدم."
+  },
+  {
+    id: "games",
+    name: "الألعاب",
+    tag: "جيمز موبايل وكمبيوتر",
+    intro: "الألعاب من لعبة موبايل بسيطة للعبة كمبيوتر ضخمة. اللغة هنا مرتبطة بمحرك اللعبة اللي هتختاره.",
+    langs: [
+      ["C#", "لغة Unity، من أشهر محركات الألعاب للمبتدئين."],
+      ["Unity", "محرك ألعاب مجاني: اعمل بيه لعبة موبايل أو كمبيوتر وانشرها."],
+      ["C++", "لغة Unreal Engine للألعاب الضخمة والجرافيك العالي."],
+      ["GDScript", "لغة Godot، محرك مجاني وخفيف ومناسب لأول لعبة."]
+    ],
+    first: "نزّل Unity واعمل لعبة بسيطة: كورة بتلمّ عملات."
+  }
+];
+
+const TOTAL = FIELDS.reduce((s, f) => s + f.langs.length, 0);
+
+// ---------- أدوات مساعدة ----------
+const app = document.getElementById("app");
+const esc = (s) => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const getProgress = () => store.get("progress", {});
+const getName = () => store.get("name", "");
+
+function doneCount() {
+  const p = getProgress();
+  return Object.values(p).filter(Boolean).length;
+}
+
+// ---------- صفحة البداية ----------
+function renderHome() {
+  const name = getName();
+  const p = getProgress();
+  app.innerHTML = `
+    <h1>محتاج تدخل مجال إيه؟</h1>
+    <p class="sub">قبل ما تتعلم أي لغة برمجة، اختار المجال اللي عايز تشتغل فيه. كل مجال ليه لغاته، واختيارك من الأول يخليك متتعلمش لغات على الفاضي.</p>
+
+    <div class="card">
+      <h2>اسمك</h2>
+      <input type="text" id="nameInput" placeholder="اكتب اسمك" value="${esc(name)}">
+      <p class="muted" style="margin-top:8px">${name.trim() ? "أهلًا يا " + esc(name.trim()) + " 👋 " : ""}اسمك وتقدّمك بيتحفظوا على المتصفح ده بس.</p>
+      <p class="progress-line" style="margin-top:8px">خلّصت <b>${doneCount()}</b> من ${TOTAL} لغة</p>
+    </div>
+
+    <div class="fields">
+      ${FIELDS.map((f, i) => {
+        const fd = f.langs.filter((l) => p[f.id + "/" + l[0]]).length;
+        return `<a class="field" href="#/${f.id}">
+          <span class="num">${i + 1}</span>
+          <span><span class="name">${f.name}</span><br>
+          <span class="tag">${f.tag}${fd ? " · خلّصت " + fd + " من " + f.langs.length : ""}</span></span>
+        </a>`;
+      }).join("")}
+    </div>
+
+    ${assistantHtml()}
+    <footer>اتعمل يوم ٤ ديسمبر ٢٠٢٦ · كله مجاني · البيانات على جهازك بس</footer>
+  `;
+  document.getElementById("nameInput").addEventListener("input", (e) => {
+    store.set("name", e.target.value);
+  });
+  wireAssistant();
+}
+
+// ---------- صفحة مجال ----------
+function renderField(id) {
+  const f = FIELDS.find((x) => x.id === id);
+  if (!f) { location.hash = "#/"; return; }
+  const p = getProgress();
+  app.innerHTML = `
+    <a class="back" href="#/">→ ارجع لكل المجالات</a>
+    <h1>${f.name}</h1>
+    <p class="sub">${f.intro}</p>
+
+    <h2>اتعلم بالترتيب ده</h2>
+    ${f.langs.map((l, i) => {
+      const key = f.id + "/" + l[0];
+      const on = !!p[key];
+      return `<div class="lang">
+        <span class="order">${i + 1}</span>
+        <span class="info"><span class="lname">${esc(l[0])}</span><br><span class="why">${l[1]}</span></span>
+        <button class="done-btn ${on ? "on" : ""}" data-key="${key}">${on ? "خلّصتها ✓" : "علّمها"}</button>
+      </div>`;
+    }).join("")}
+
+    <div class="tip"><b>أول خطوة:</b> ${f.first}</div>
+
+    ${assistantHtml()}
+  `;
+  app.querySelectorAll(".done-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const prog = getProgress();
+      prog[btn.dataset.key] = !prog[btn.dataset.key];
+      store.set("progress", prog);
+      renderField(id); // إعادة رسم عشان العلامة تظهر
+    });
+  });
+  wireAssistant();
+}
+
+// ---------- مساعد Gemini ----------
+function assistantHtml() {
+  const hasKey = !!store.get("gemini_key", "");
+  return `
+    <div class="card" style="margin-top:24px">
+      <h2>مش فاهم حاجة؟ اسأل المساعد</h2>
+      <p class="muted" style="margin-bottom:12px">مساعد ذكاء اصطناعي شغال بـ Gemini وبيتكلم مصري. ${hasKey ? "" : "أول مرة هتحط مفتاح Gemini مجاني، وبعدين يتحفظ على جهازك."}</p>
+      <div id="keyArea"></div>
+      <div class="chat-box">
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="chat-row">
+          <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا...">
+          <button class="btn btn-solid" id="chatSend">ابعت</button>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:10px">أو اسأل فينكس على تليجرام: <a href="https://t.me/phinx_ai_bot" target="_blank" rel="noopener">t.me/phinx_ai_bot</a></p>
+    </div>
+  `;
+}
+
+function renderKeyArea() {
+  const area = document.getElementById("keyArea");
+  if (!area) return;
+  const key = store.get("gemini_key", "");
+  if (key) {
+    area.innerHTML = `<p class="muted" style="margin-bottom:10px">المفتاح محفوظ ✅ <a href="#" id="keyReset">غيّره</a></p>`;
+    document.getElementById("keyReset").addEventListener("click", (e) => {
+      e.preventDefault();
+      store.set("gemini_key", "");
+      renderKeyArea();
+    });
+  } else {
+    area.innerHTML = `
+      <input type="password" id="keyInput" placeholder="حط مفتاح Gemini API هنا">
+      <p class="muted" style="margin:6px 0 10px">هات مفتاح مجاني من <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> (سجّل بحساب جوجل واعمل API key). المفتاح بيتحفظ على جهازك بس.</p>
+      <button class="btn" id="keySave">احفظ المفتاح</button>
+    `;
+    document.getElementById("keySave").addEventListener("click", () => {
+      const v = document.getElementById("keyInput").value.trim();
+      if (v) { store.set("gemini_key", v); renderKeyArea(); }
+    });
+  }
+}
+
+function addMsg(text, who) {
+  const box = document.getElementById("chatMsgs");
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+
+async function askGemini(question) {
+  const key = store.get("gemini_key", "");
+  if (!key) {
+    addMsg("حط مفتاح Gemini الأول فوق، وبعدين اسأل براحتك.", "bot");
+    return;
+  }
+  const thinking = addMsg("بفكر...", "bot");
+  try {
+    const res = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: "انت مساعد برمجة للمبتدئين، بتتكلم عربي مصري بسيط. شرح قصير وواضح، وبأمثلة صغيرة لو لزم." }] },
+          contents: [{ role: "user", parts: [{ text: question }] }]
+        })
+      }
+    );
+    const data = await res.json();
+    if (!res.ok) {
+      thinking.textContent = "في مشكلة: " + (data.error && data.error.message ? data.error.message : "الرد مش تمام. جرّب تاني أو اتأكد من المفتاح.");
+      return;
+    }
+    const text = data.candidates && data.candidates[0] && data.candidates[0].content &&
+      data.candidates[0].content.parts.map((p) => p.text || "").join("");
+    thinking.textContent = text || "مقدرتش أجاوب، جرّب صيغة تانية.";
+  } catch (e) {
+    thinking.textContent = "مفيش نت أو في مشكلة في الاتصال. جرّب تاني.";
+  }
+}
+
+function wireAssistant() {
+  renderKeyArea();
+  const input = document.getElementById("chatInput");
+  const send = () => {
+    const q = input.value.trim();
+    if (!q) return;
+    addMsg(q, "user");
+    input.value = "";
+    askGemini(q);
+  };
+  document.getElementById("chatSend").addEventListener("click", send);
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
+}
+
+// ---------- التنقل (hash routing) ----------
+function route() {
+  const h = location.hash.replace(/^#\/?/, "");
+  if (!h) renderHome();
+  else renderField(h);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
