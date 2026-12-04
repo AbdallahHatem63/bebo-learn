@@ -188,6 +188,14 @@
  .btn.danger{background:rgba(248,113,113,.14);border-color:#f87171;color:#fecaca}
 </style>
 
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.06);padding:5px;border-radius:14px;margin:18px 0 12px}
+.tab{flex:1;padding:11px;border:0;border-radius:10px;background:transparent;color:#a1a1aa;font:inherit;font-weight:700;cursor:pointer}
+.tab.on{background:#fff;color:#000}
+.mailform{display:flex;flex-direction:column;gap:10px}
+.mailform .big{margin:0}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0 4px;color:#71717a;font-size:14px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -278,16 +286,66 @@ function renderSignup(err) {
     <span class="badge">مجاني بالكامل</span>
     <h1>أهلًا بيك!<br><em>سجّل دخولك</em></h1>
     <p class="sub">${web ? "ادخل بحسابك عشان تقدمك يتحفظ على السيرفر وتكمل من أي جهاز." : "افتح الموقع من الرابط الأونلاين عشان تسجل بحسابك. دلوقتي تقدر تكمل على جهازك بس."}</p>
-    ${web ? `<button class="btn oauth" id="gh">${ghIcon}<span>ادخل بحساب GitHub</span></button>` : ""}
-    ${web && GOOGLE_ON ? `<button class="btn oauth" id="gg">${ggIcon}<span>ادخل بحساب Google</span></button>` : ""}
+    ${web ? `<div class="tabs"><button class="tab on" id="tabIn">تسجيل الدخول</button><button class="tab" id="tabUp">إنشاء حساب</button></div>
+    <form id="mailForm" class="mailform" novalidate>
+      <input type="text" id="mName" class="big" placeholder="اسمك" maxlength="40" autocomplete="name" style="display:none">
+      <input type="email" id="mMail" class="big" placeholder="الإيميل" autocomplete="email" dir="ltr">
+      <input type="password" id="mPass" class="big" placeholder="كلمة السر (٦ حروف على الأقل)" autocomplete="current-password" dir="ltr">
+      <button class="btn btn-solid" id="mGo" type="submit">دخول</button>
+    </form>
+    <div class="or"><span>أو</span></div>
+    <button class="btn oauth" id="gh">${ghIcon}<span>كمّل بحساب GitHub</span></button>
+    ${GOOGLE_ON ? `<button class="btn oauth" id="gg">${ggIcon}<span>كمّل بحساب Google</span></button>` : ""}` : ""}
     ${web ? "" : `<input type="text" id="nameInput" class="big" placeholder="اكتب اسمك" maxlength="40" autocomplete="off"><button class="btn btn-solid" id="go">كمّل</button>`}
     <p class="err" id="err">${err ? esc(err) : ""}</p>
-    <p class="muted" style="margin-top:12px;font-size:13px">بنستخدم اسمك وصورتك من الحساب بس. مفيش باسوردات.</p>
+    <p class="muted" style="margin-top:12px;font-size:13px">بنحفظ اسمك وتقدمك بس، وكلمة السر بتتخزن مشفّرة.</p>
   </div></div>`;
   const oauth = async (provider) => {
     const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + location.pathname } });
     if (error) document.getElementById("err").textContent = "حصلت مشكلة في تسجيل الدخول، جرّب تاني.";
   };
+  let mode = "in";
+  const setMode = (m) => {
+    mode = m;
+    const up = m === "up";
+    document.getElementById("tabIn").classList.toggle("on", !up);
+    document.getElementById("tabUp").classList.toggle("on", up);
+    document.getElementById("mName").style.display = up ? "" : "none";
+    document.getElementById("mPass").autocomplete = up ? "new-password" : "current-password";
+    document.getElementById("mGo").textContent = up ? "إنشاء حساب" : "دخول";
+    document.getElementById("err").textContent = "";
+  };
+  const tin = document.getElementById("tabIn"); if (tin) { tin.addEventListener("click", () => setMode("in")); document.getElementById("tabUp").addEventListener("click", () => setMode("up")); }
+  const mf = document.getElementById("mailForm");
+  if (mf) mf.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const er = document.getElementById("err"), btn = document.getElementById("mGo");
+    const email = document.getElementById("mMail").value.trim(), pass = document.getElementById("mPass").value, name = document.getElementById("mName").value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { er.textContent = "اكتب إيميل صح."; return; }
+    if (pass.length < 6) { er.textContent = "كلمة السر لازم ٦ حروف على الأقل."; return; }
+    if (mode === "up" && !name) { er.textContent = "اكتب اسمك."; return; }
+    btn.disabled = true; er.textContent = "";
+    try {
+      if (mode === "up") {
+        const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { full_name: name }, emailRedirectTo: location.origin + location.pathname } });
+        if (error) throw error;
+        if (!data.session) { er.style.color = "#6ee7b7"; er.textContent = "اتبعتلك إيميل تأكيد، افتحه وبعدين ادخل."; }
+        else { er.style.color = ""; }
+      } else {
+        const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+        if (error) throw error;
+      }
+    } catch (x) {
+      er.style.color = "";
+      const m = String((x && x.message) || "");
+      er.textContent = /already registered|already been registered/i.test(m) ? "الإيميل ده متسجل قبل كده، ادخل بيه."
+        : /invalid login/i.test(m) ? "الإيميل أو كلمة السر غلط."
+        : /not confirmed/i.test(m) ? "أكد الإيميل الأول من الرسالة اللي وصلتلك."
+        : /rate limit|too many/i.test(m) ? "محاولات كتير، استنى شوية وجرب."
+        : "حصلت مشكلة، جرّب تاني.";
+    }
+    btn.disabled = false;
+  });
   const gh = document.getElementById("gh"); if (gh) gh.addEventListener("click", () => oauth("github"));
   const gg = document.getElementById("gg"); if (gg) gg.addEventListener("click", () => oauth("google"));
   const go = document.getElementById("go");
