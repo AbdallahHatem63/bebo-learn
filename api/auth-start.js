@@ -21,10 +21,10 @@ export default async function handler(req, res) {
     if (st && st.confirmed) return res.status(409).json({ error: "exists" });
     if (st) {
       const u = await A.sb("/auth/v1/admin/users/" + st.id, { method: "PUT", body: JSON.stringify({ password, user_metadata: meta }) });
-      if (!u.ok) return res.status(500).json({ error: "server", d: A.getLast() });
+      if (!u.ok) return res.status(500).json({ error: "server" });
     } else {
       const u = await A.sb("/auth/v1/admin/users", { method: "POST", body: JSON.stringify({ email, password, email_confirm: false, user_metadata: meta }) });
-      if (!u.ok) return res.status(u.status === 422 ? 409 : 500).json({ error: u.status === 422 ? "exists" : "server", d: A.getLast() });
+      if (!u.ok) return res.status(u.status === 422 ? 409 : 500).json({ error: u.status === 422 ? "exists" : "server" });
     }
   } else {
     proceed = !!(st && st.confirmed); // never reveal whether the email has an account
@@ -34,7 +34,7 @@ export default async function handler(req, res) {
   const now = Date.now();
   const hourAgo = new Date(now - 3600 * 1000).toISOString();
   const recent = await A.sb(`/rest/v1/auth_codes?select=created_at&email=eq.${encodeURIComponent(email)}&purpose=eq.${purpose}&created_at=gte.${encodeURIComponent(hourAgo)}&order=created_at.desc`);
-  if (!recent.ok) return res.status(500).json({ error: "server", d: A.getLast() });
+  if (!recent.ok) return res.status(500).json({ error: "server" });
   const rows = recent.json || [];
   if (rows.length >= A.MAX_SENDS_PER_HOUR) return res.status(429).json({ error: "resend_limit" });
   if (rows[0] && now - new Date(rows[0].created_at).getTime() < A.COOLDOWN_MS) return res.status(429).json({ error: "cooldown" });
@@ -45,7 +45,7 @@ export default async function handler(req, res) {
   const code = A.makeCode();
   const id = A.crypto.randomUUID();
   const ins = await A.sb("/rest/v1/auth_codes", { method: "POST", body: JSON.stringify({ id, email, purpose, code_hash: A.hmac(`${id}|${email}|${purpose}|${code}`), expires_at: new Date(now + A.TTL_MS).toISOString(), ip_hash: A.hmac("ip|" + ip).slice(0, 16) }) });
-  if (!ins.ok) return res.status(500).json({ error: "server", d: A.getLast() });
+  if (!ins.ok) return res.status(500).json({ error: "server" });
   // invalidate older codes for this email and purpose
   await A.sb(`/rest/v1/auth_codes?email=eq.${encodeURIComponent(email)}&purpose=eq.${purpose}&id=neq.${id}&used_at=is.null`, { method: "PATCH", body: JSON.stringify({ used_at: new Date().toISOString() }) });
   const sent = await A.sendMail(email, purpose, code);
