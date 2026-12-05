@@ -227,6 +227,7 @@
 .or{display:flex;align-items:center;gap:12px;margin:16px 0 4px;color:#71717a;font-size:14px}
 .or:before,.or:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
 .site-foot{text-align:center;padding:34px 16px 40px;color:#71717a;font-size:14px;letter-spacing:.2px;border-top:1px solid rgba(255,255,255,.06);margin-top:40px}
+.linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:#7cf5c6;font:inherit;font-size:14px;cursor:pointer;padding:6px}.linkbtn:disabled{opacity:.5;cursor:default}.codebox{text-align:center;letter-spacing:.5em;font-weight:800;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
 .mailform input[type=email]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;outline:0}
 .mailform input[type=email]:focus{border-color:rgba(124,245,198,.55)}
 .namerow{display:flex;gap:10px}.namerow input{flex:1;min-width:0}
@@ -335,6 +336,7 @@ const FIELDS = [{"id": "web", "name": "تطوير الويب", "tag": "مواق�
 
 
 const PROXY = "https://bebo-learn.vercel.app/api/chat";
+const AUTH_API = "https://bebo-learn.vercel.app/api/";
 const SB_URL = "https://dyuhpapzvwoelzlnjddn.supabase.co";
 const SB_KEY = "sb_publishable_bb4I6J59wpY8Xq0bFO2N9w_-s8IvZEV";
 const GOOGLE_ON = true;
@@ -410,6 +412,145 @@ async function afterAuth() {
 }
 
 /* ---------- تسجيل الدخول ---------- */
+
+/* ---------- تأكيد الإيميل واستعادة كلمة السر (الكود بيتعمل ويتفحص على السيرفر بس) ---------- */
+async function authCall(fn, body) {
+  try {
+    const r = await fetch(AUTH_API + fn, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    return r.ok && j.ok ? j : { ok: false, error: j.error || "server", left: j.left, wait: j.wait };
+  } catch (e) { return { ok: false, error: "net" }; }
+}
+function authErr(c) {
+  return ({ email: "اكتب إيميل صح.", input: "راجع البيانات اللي كتبتها.", exists: "الإيميل ده متسجل قبل كده، ادخل بيه.", cooldown: "استنى دقيقة قبل ما تطلب كود جديد.", resend_limit: "طلبت أكواد كتير، جرّب بعد ساعة.", rate: "محاولات كتير، استنى شوية وجرب.", daily_cap: "الخدمة مشغولة دلوقتي، جرّب بعد شوية.", mail: "مقدرناش نبعت الإيميل، جرّب تاني.", expired: "الكود خلص، اطلب كود جديد.", locked: "حاول مرة أخرى بعد شوية.", net: "مفيش اتصال، جرّب تاني." })[c] || "حصلت مشكلة، جرّب تاني.";
+}
+const PEND_KEY = "nx_pend";
+const pendGet = () => { try { return JSON.parse(localStorage.getItem(PEND_KEY) || "null"); } catch (e) { return null; } };
+const pendSet = (o) => { try { localStorage.setItem(PEND_KEY, JSON.stringify(o)); } catch (e) {} };
+const pendClear = () => { try { localStorage.removeItem(PEND_KEY); } catch (e) {} };
+function waitLabel(sec) { return sec <= 300 ? "5 دقايق" : sec <= 900 ? "15 دقيقة" : sec <= 3600 ? "ساعة" : sec <= 21600 ? "6 ساعات" : "24 ساعة"; }
+function clock(sec) { sec = Math.max(0, sec); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), x = sec % 60, p = (n) => String(n).padStart(2, "0"); return (h ? h + ":" : "") + p(m) + ":" + p(x); }
+// Shows the lock message with a live countdown in element `el` until `until` (ms). onDone runs when it ends.
+let lockTimer = null;
+function lockShow(el, until, label, onDone) {
+  clearInterval(lockTimer);
+  const paint = () => {
+    const left = Math.ceil((until - Date.now()) / 1000);
+    if (left <= 0) { clearInterval(lockTimer); el.textContent = ""; if (onDone) onDone(); return false; }
+    el.style.color = ""; el.innerHTML = `حاول مرة أخرى بعد ${label}<br><b dir="ltr" style="font-size:20px;display:inline-block;margin-top:6px">${clock(left)}</b>`; return true;
+  };
+  if (paint()) lockTimer = setInterval(paint, 1000);
+}
+function authShell(title, sub, inner) {
+  ctx = "";
+  app.innerHTML = `<div class="center"><div class="signup">
+    <a class="logo" href="#/"><i></i>Nexora</a>
+    <h1>${title}</h1>
+    <p class="sub">${sub}</p>
+    ${inner}
+    <p class="err" id="err"></p>
+  </div></div>`;
+}
+function renderCode(o) {
+  const reset = o.purpose === "reset";
+  authShell(reset ? "اكتب الكود" : "أكّد إيميلك", `بعتنالك كود من ٦ حروف وأرقام على <b dir="ltr">${esc(o.email)}</b> وصالح لمدة 5 دقايق. لو مش لاقيه في الإنبوكس شوف السبام.`,
+    `<form id="cForm" novalidate><input type="text" id="vCode" class="big codebox" maxlength="6" dir="ltr" inputmode="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="••••••">
+    <button class="btn btn-solid" id="cGo" type="submit">تأكيد</button></form>
+    <p class="muted" id="exp" style="text-align:center;font-size:13px;margin:6px 0"></p>
+    <button type="button" class="linkbtn" id="resend">ابعت كود جديد</button>
+    <button type="button" class="linkbtn" id="back">رجوع</button>`);
+  const er = document.getElementById("err"), inp = document.getElementById("vCode"), rs = document.getElementById("resend"), go = document.getElementById("cGo"), ex = document.getElementById("exp");
+  let lockUntil = o.lockUntil || 0, codeUntil = o.codeUntil || 0, t = 60;
+  const save = () => { if (lockUntil > Date.now() || codeUntil > Date.now()) pendSet({ purpose: o.purpose, email: o.email, first: o.first, last: o.last, lockUntil, codeUntil }); else pendClear(); };
+  const locked = () => lockUntil > Date.now();
+  const setLocked = (wait) => {
+    lockUntil = Date.now() + wait * 1000; save();
+    inp.disabled = go.disabled = true; inp.value = "";
+    lockShow(er, lockUntil, waitLabel(wait), () => { inp.disabled = go.disabled = false; inp.focus(); save(); });
+  };
+  const tick = () => { rs.disabled = t > 0 || locked(); rs.textContent = t > 0 ? `ابعت كود جديد بعد ${t} ثانية` : "ابعت كود جديد"; if (t > 0) { t--; setTimeout(tick, 1000); } };
+  const expTick = () => { const left = Math.ceil((codeUntil - Date.now()) / 1000); ex.textContent = left > 0 ? `الكود صالح لـ ${clock(left)}` : (codeUntil ? "الكود خلص، اطلب كود جديد." : ""); if (left > 0 && document.body.contains(ex)) setTimeout(expTick, 1000); };
+  if (!codeUntil) codeUntil = Date.now() + 300000;
+  save(); tick(); expTick();
+  if (locked()) setLocked(Math.ceil((lockUntil - Date.now()) / 1000)); else inp.focus();
+  document.getElementById("back").addEventListener("click", () => { clearInterval(lockTimer); if (!locked()) pendClear(); renderSignup(); });
+  rs.addEventListener("click", async () => {
+    er.style.color = ""; if (!locked()) er.textContent = "";
+    const r = await authCall("auth-start", reset ? { purpose: "reset", email: o.email } : { purpose: "signup", email: o.email, password: o.password, first: o.first || "x", last: o.last || "x" });
+    if (!r.ok) { if (r.error === "locked") return setLocked(r.wait || 300); er.textContent = authErr(r.error); return; }
+    codeUntil = Date.now() + 300000; save(); expTick();
+    er.style.color = "#6ee7b7"; er.textContent = "بعتنالك كود جديد."; t = 60; tick();
+  });
+  document.getElementById("cForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (locked()) return;
+    const code = inp.value.trim(), btn = go;
+    er.style.color = "";
+    if (code.length !== 6) { er.textContent = "حاول مرة أخرى"; return; }
+    btn.disabled = true; er.textContent = "";
+    const r = await authCall("auth-verify", { purpose: o.purpose, email: o.email, code });
+    btn.disabled = false;
+    if (!r.ok) {
+      if (r.error === "locked") return setLocked(r.wait || 300);
+      er.textContent = r.error === "wrong" ? "حاول مرة أخرى" : authErr(r.error); if (r.error === "wrong") { inp.value = ""; inp.focus(); } return;
+    }
+    pendClear(); clearInterval(lockTimer);
+    if (reset) return renderNewPass({ email: o.email, grant: r.grant });
+    if (!o.password) return renderSignup("اتأكد الإيميل، ادخل بالإيميل وكلمة السر.");
+    const { error } = await sb.auth.signInWithPassword({ email: o.email, password: o.password });
+    if (error) { er.textContent = "اتأكد الإيميل، ادخل بالإيميل وكلمة السر."; return renderSignup(); }
+    await afterAuth();
+  });
+  // sync with the server (lock and code validity survive reloads and other devices)
+  authCall("auth-verify", { purpose: o.purpose, email: o.email, step: "status" }).then((r) => {
+    if (!r.ok || !document.body.contains(inp)) return;
+    if (r.wait > 0 && !locked()) setLocked(r.wait);
+    if (r.ttl > 0) { codeUntil = Date.now() + r.ttl * 1000; save(); }
+  });
+}
+// after a reload: bring back the code screen if a lock or a live code is pending
+let pendTried = false;
+function pendRestore() {
+  if (pendTried) return false; pendTried = true;
+  const p = pendGet(); if (!p || !p.email) return false;
+  if (!(p.lockUntil > Date.now() || p.codeUntil > Date.now())) { pendClear(); return false; }
+  renderCode({ purpose: p.purpose, email: p.email, first: p.first, last: p.last, lockUntil: p.lockUntil, codeUntil: p.codeUntil });
+  return true;
+}
+function renderReset() {
+  authShell("نسيت كلمة السر؟", "اكتب إيميلك وهنبعتلك كود تقدر تعمل بيه كلمة سر جديدة.",
+    `<form id="rForm" novalidate><input type="email" id="rMail" class="big" placeholder="الإيميل" autocomplete="email" dir="ltr">
+    <button class="btn btn-solid" id="rGo" type="submit">ابعت الكود</button></form>
+    <button type="button" class="linkbtn" id="back">رجوع</button>`);
+  document.getElementById("back").addEventListener("click", () => renderSignup());
+  document.getElementById("rForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const er = document.getElementById("err"), btn = document.getElementById("rGo"), email = document.getElementById("rMail").value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { er.textContent = "اكتب إيميل صح."; return; }
+    btn.disabled = true; er.textContent = "";
+    const r = await authCall("auth-start", { purpose: "reset", email });
+    btn.disabled = false;
+    if (!r.ok) { if (r.error === "locked") return lockShow(er, Date.now() + (r.wait || 300) * 1000, waitLabel(r.wait || 300)); er.textContent = authErr(r.error); return; }
+    renderCode({ purpose: "reset", email });
+  });
+}
+function renderNewPass(o) {
+  authShell("كلمة سر جديدة", "اختار كلمة سر جديدة لحسابك.",
+    `<form id="pForm" novalidate><input type="password" id="pNew" class="big" placeholder="كلمة السر الجديدة (٦ حروف على الأقل)" autocomplete="new-password" dir="ltr">
+    <button class="btn btn-solid" id="pGo" type="submit">حفظ ودخول</button></form>`);
+  document.getElementById("pForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const er = document.getElementById("err"), btn = document.getElementById("pGo"), pw = document.getElementById("pNew").value;
+    if (pw.length < 6) { er.textContent = "كلمة السر لازم ٦ حروف على الأقل."; return; }
+    btn.disabled = true; er.textContent = "";
+    const r = await authCall("auth-verify", { purpose: "reset", step: "setpw", email: o.email, grant: o.grant, password: pw });
+    if (!r.ok) { btn.disabled = false; er.textContent = authErr(r.error); return; }
+    const { error } = await sb.auth.signInWithPassword({ email: o.email, password: pw });
+    if (error) return renderSignup("اتغيرت كلمة السر، ادخل بيها.");
+    await afterAuth();
+  });
+}
+
 function renderSignup(err) {
   ctx = "";
   const web = !!sb;
@@ -424,6 +565,7 @@ function renderSignup(err) {
       <input type="email" id="mMail" class="big" placeholder="الإيميل" autocomplete="email" dir="ltr">
       <input type="password" id="mPass" class="big" placeholder="كلمة السر (٦ حروف على الأقل)" autocomplete="current-password" dir="ltr">
       <button class="btn btn-solid" id="mGo" type="submit">دخول</button>
+      <button type="button" class="linkbtn" id="forgot">هل نسيت كلمة السر؟</button>
     </form>
     <div class="or"><span>أو</span></div>
     <button class="btn oauth" id="gh">${ghIcon}<span>كمّل بحساب GitHub</span></button>
@@ -450,9 +592,11 @@ function renderSignup(err) {
     document.getElementById("mNames").style.display = up ? "" : "none";
     document.getElementById("mPass").autocomplete = up ? "new-password" : "current-password";
     document.getElementById("mGo").textContent = up ? "إنشاء حساب" : "دخول";
+    document.getElementById("forgot").style.display = up ? "none" : "";
     document.getElementById("err").textContent = "";
   };
   const tin = document.getElementById("tabIn"); if (tin) { tin.addEventListener("click", () => setMode("in")); document.getElementById("tabUp").addEventListener("click", () => setMode("up")); }
+  const fg = document.getElementById("forgot"); if (fg) fg.addEventListener("click", () => renderReset());
   const mf = document.getElementById("mailForm");
   if (mf) mf.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -464,10 +608,10 @@ function renderSignup(err) {
     btn.disabled = true; er.textContent = "";
     try {
       if (mode === "up") {
-        const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { full_name: name, first_name: first, last_name: last }, emailRedirectTo: location.origin + location.pathname } });
-        if (error) throw error;
-        if (!data.session) { er.style.color = "#6ee7b7"; er.textContent = "اتبعتلك إيميل تأكيد، افتحه وبعدين ادخل."; }
-        else { er.style.color = ""; await afterAuth(); }
+        const r = await authCall("auth-start", { purpose: "signup", email, password: pass, first, last });
+        if (!r.ok) { btn.disabled = false; if (r.error === "locked") return lockShow(er, Date.now() + (r.wait || 300) * 1000, waitLabel(r.wait || 300)); er.textContent = authErr(r.error); return; }
+        btn.disabled = false;
+        return renderCode({ purpose: "signup", email, password: pass, first, last });
       } else {
         const { error } = await sb.auth.signInWithPassword({ email, password: pass });
         if (error) throw error;
@@ -892,7 +1036,7 @@ function route() {
   const p = location.hash.replace(/^#\/?/, "").split("/");
   const authed = !!(user || (!sb && P.name));
   fab.style.display = panel.style.display = authed ? "" : "none";
-  if (!authed) return renderSignup();
+  if (!authed) return pendRestore() || renderSignup();
   const own = fieldOf(P.field);
   if (p[0] === "profile") return renderProfile();
   if (p[0] === "pick") { if (fieldOf(p[1]) && !own) { P.field = p[1]; save(); location.hash = "#/f/" + p[1]; return; } location.hash = "#/"; return; }
