@@ -33,11 +33,11 @@ export default async function handler(req, res) {
 
   const now = Date.now();
   const hourAgo = new Date(now - 3600 * 1000).toISOString();
-  const recent = await A.sb(`/rest/v1/auth_codes?select=created_at&email=eq.${encodeURIComponent(email)}&purpose=eq.${purpose}&created_at=gte.${encodeURIComponent(hourAgo)}&order=created_at.desc`);
+  const recent = await A.sb(`/rest/v1/auth_codes?select=created_at&email=eq.${encodeURIComponent(email)}&created_at=gte.${encodeURIComponent(hourAgo)}&order=created_at.desc`);
   if (!recent.ok) return res.status(500).json({ error: "server" });
   const rows = recent.json || [];
-  if (rows.length >= A.MAX_SENDS_PER_HOUR) return res.status(429).json({ error: "resend_limit" });
-  if (rows[0] && now - new Date(rows[0].created_at).getTime() < A.COOLDOWN_MS) return res.status(429).json({ error: "cooldown" });
+  if (rows.length >= A.MAX_SENDS_PER_HOUR) return res.status(429).json({ error: "resend_limit", wait: Math.max(60, 3600 - Math.floor((now - new Date(rows[A.MAX_SENDS_PER_HOUR - 1].created_at).getTime()) / 1000)), message: "طلبت أكواد كتير، جرّب بعد شوية." });
+  if (rows[0] && now - new Date(rows[0].created_at).getTime() < A.COOLDOWN_MS) { const w = Math.ceil((A.COOLDOWN_MS - (now - new Date(rows[0].created_at).getTime())) / 1000); return res.status(429).json({ error: "cooldown", wait: w, message: "استنى " + w + " ثانية قبل ما تطلب كود جديد." }); }
   const dayAgo = new Date(now - 24 * 3600 * 1000).toISOString();
   const cnt = await A.sb(`/rest/v1/auth_codes?select=id&created_at=gte.${encodeURIComponent(dayAgo)}`, { headers: { Range: "0-999", Prefer: "count=exact" } });
   if (cnt.ok && (cnt.json || []).length >= A.DAILY_CAP) return res.status(503).json({ error: "daily_cap" });
