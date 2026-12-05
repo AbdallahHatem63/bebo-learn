@@ -1268,9 +1268,9 @@ function routeGuest(p) {
   if (p[0] === "f" && fieldOf(p[1])) return renderField(p[1]);
   if (p[0] === "pick" && fieldOf(p[1])) { history.replaceState(null, "", "#/f/" + p[1]); return renderField(p[1]); }
   if (p[0] === "l" && fieldOf(p[1]) && LANGS[p[2]]) {
-    const base = "#/l/" + p[1] + "/" + p[2];
-    if (p[3]) { history.replaceState(null, "", base); renderLang(p[1], p[2]); return showGate(); }
-    return renderLang(p[1], p[2]);
+    history.replaceState(null, "", "#/f/" + p[1]);
+    renderField(p[1]);
+    return showGate();
   }
   if (p[0] === "q" || p[0] === "exam" || p[0] === "profile") {
     history.replaceState(null, "", "#/");
@@ -1464,6 +1464,31 @@ init();
   window.addEventListener("touchcancel", function () { tracking = false; hide(); }, { passive: true });
 })();
 </script>
-</body>
+<style id="nx-motion2">
+@media (prefers-reduced-motion: no-preference){
+  /* الواجهة: كروت المجالات تدخل واحدة ورا التانية */
+  .fields .field:nth-child(2){animation-delay:70ms}
+  .fields .field:nth-child(3){animation-delay:140ms}
+  .fields .field:nth-child(4){animation-delay:210ms}
+  /* لمسة ضغط ناعمة على أي حاجة بتتضغط */
+  .field,.rm,.cta,.btn,.pill,.tab{-webkit-tap-highlight-color:transparent}
+  .field:active,.rm:active,.cta:active,.btn:active,.pill:active,.tab:active{transform:scale(.985)}
+  .cta,.btn,.pill{transition:transform 160ms cubic-bezier(.22,.8,.28,1),filter 240ms,border-color 240ms,background 240ms}
+  /* شريط التقدم بيكمل بنعومة */
+  .bar i{transition:transform 420ms cubic-bezier(.22,.8,.28,1),width 420ms cubic-bezier(.22,.8,.28,1)}
+  /* سهم الصفوف بيتزق شوية مع الهوفر */
+  .rm .go{transition:transform 160ms cubic-bezier(.22,.8,.28,1)}
+  .rm:hover .go{transform:translateX(-3px)}
+  /* نافذة تسجيل الدخول */
+  .gate{animation:m-fade 180ms cubic-bezier(.22,.8,.28,1) both}
+  .gate .mbox{animation:m-pop 260ms cubic-bezier(.22,.8,.28,1) both}
+  /* الأيقونات الكبيرة في صفحة المجال */
+  .fhead svg{animation:m-pop 420ms cubic-bezier(.22,.8,.28,1) both}
+}
+@media (prefers-reduced-motion: reduce){
+  .gate,.gate .mbox,.fields .field,.rm,.fhead svg{animation:none!important}
+  .field:active,.rm:active,.cta:active,.btn:active,.pill:active{transform:none}
+}
+</style></body>
 </html>
 
