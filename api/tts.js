@@ -76,7 +76,7 @@ export default async function handler(req, res) {
             signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              systemInstruction: { parts: [{ text: "اقرأ النص بصوت واضح وطبيعي بالعربي." }] },
+DROP_SYS
               contents: [{ parts: [{ text }] }],
               generationConfig: {
                 responseModalities: ["AUDIO"],
