@@ -57,31 +57,19 @@ function cors(req, res) {
 }
 function bodyOf(req) { let b = req.body; if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { b = null; } } return b && typeof b === "object" ? b : {}; }
 
-const LOGO = "https://bebo-learn.vercel.app/api/logo";
 function mailContent(purpose, code) {
   const reset = purpose === "reset";
-  const subject = reset ? code + " هو رمز استعادة حسابك في نيكسورا" : code + " هو رمز تأكيد حسابك في نيكسورا";
-  const head = reset ? "استعادة كلمة السر" : "تأكيد عنوان البريد الإلكتروني هذا";
-  const lead = reset ? "لمساعدتك على استعادة حسابك، اكتب الرمز التالي في نيكسورا وبعدها تقدر تحط كلمة سر جديدة." : "لمساعدتنا على تأكيد هويتك، يجب علينا التحقق من عنوان بريدك الإلكتروني.";
-  const unexpected = reset ? "لم تطلب استعادة كلمة السر؟" : "ألم تتوقع هذا؟";
-  const unexpectedBody = reset ? "إذا لم تطلب ذلك فتجاهل هذه الرسالة، ولن يتغير شيء في حسابك. وطالما أنك لا تشارك هذا الرمز مع أي شخص، فحسابك بخير." : "إذا تلقيت هذا البريد الإلكتروني ولكنك لم تحاول تأكيد هويتك، فمن المحتمل أن شخصًا ما يحاول اختراق حسابك. وطالما أنك لا تشارك هذا الرمز مع أي شخص، لن تحتاج إلى اتخاذ أي خطوات إضافية.";
-  const spaced = code.split("").join(" ");
-  const html = `<!doctype html><html lang="ar" dir="rtl"><body style="margin:0;background:#ffffff;font-family:Tahoma,Arial,sans-serif;color:#1c1e21">
-<div style="max-width:420px;margin:0 auto;padding:28px 16px;text-align:right" dir="rtl">
-<div style="text-align:center"><img src="${LOGO}" width="56" height="56" alt="نيكسورا" style="border-radius:14px;display:inline-block"><div style="font-size:18px;font-weight:bold;margin-top:8px;color:#1c1e21">نيكسورا <span style="font-weight:normal;color:#8d949e">Nexora</span></div></div>
-<hr style="border:0;border-top:1px solid #dddfe2;margin:18px 0 22px">
-<div style="font-size:15px;font-weight:bold;margin-bottom:14px">${head}</div>
-<div style="font-size:14px;margin-bottom:8px">مرحبًا،</div>
-<div style="font-size:14px;line-height:1.7;margin-bottom:18px">${lead}</div>
-<div style="background:#e7f3ff;border:1px solid #1877f2;border-radius:8px;text-align:center;padding:14px 0;font-size:24px;font-weight:bold;letter-spacing:4px;font-family:Consolas,'Courier New',monospace;direction:ltr;color:#1c1e21">${spaced}</div>
-<div style="font-size:11px;color:#8d949e;text-align:center;margin:8px 0 20px">لا تشارك هذا الرمز مع أي شخص. صالح لمدة 5 دقائق.</div>
-<div style="font-size:13px;line-height:1.7"><b>إذا طلب شخص ما هذا الرمز</b><br>لا تشارك هذا الرمز مع أي شخص، حتى لو ادعى أنه يعمل لحساب نيكسورا أو بيبو تك، فقد تكون تلك محاولة لاختراق حسابك.</div>
-<div style="font-size:13px;line-height:1.7;margin-top:14px"><b>${unexpected}</b><br>${unexpectedBody}</div>
-<div style="font-size:13px;margin-top:18px">شكرًا،<br>أمان نيكسورا</div>
-<hr style="border:0;border-top:1px solid #dddfe2;margin:22px 0 10px">
-<div style="font-size:11px;color:#8d949e;line-height:1.6">نيكسورا. بيبو تك، فريق الدعم. إذا لم تتأكد أن هذه الرسالة من نيكسورا فتجاهلها ولا تشارك الرمز.</div>
-</div></body></html>`;
-  const text = `${head}\n\nالرمز: ${code}\nصالح لمدة 5 دقائق. لا تشارك هذا الرمز مع أي شخص، حتى لو ادعى أنه يعمل لحساب نيكسورا أو بيبو تك.\n\nأمان نيكسورا`;
+  const subject = reset ? "رمز استعادة حسابك في نيكسورا: " + code : "رمز التأكيد في نيكسورا: " + code;
+  const lead = reset ? "استخدم الرمز ده عشان تعمل كلمة سر جديدة لحسابك في نيكسورا." : "استخدم الرمز ده عشان تأكد إيميلك في نيكسورا.";
+  const note = reset ? "لو مش إنت اللي طلبت، تجاهل الرسالة دي ومفيش حاجة هتتغير في حسابك." : "لو مش إنت اللي سجلت، تجاهل الرسالة دي.";
+  const warn = "الرمز صالح لمدة 5 دقائق. متشاركوش مع أي حد.";
+  const html = `<!doctype html><html lang="ar" dir="rtl"><body style="margin:0;padding:24px;font-family:Tahoma,Arial,sans-serif;color:#222;font-size:15px;line-height:1.7"><div dir="rtl" style="max-width:420px">
+<p style="margin:0 0 12px">${lead}</p>
+<p dir="ltr" style="margin:0 0 12px;text-align:center;font-family:Consolas,'Courier New',monospace;font-size:34px;font-weight:bold;letter-spacing:6px">${code}</p>
+<p style="margin:0 0 12px">${warn}</p>
+<p style="margin:0 0 12px;color:#555">${note}</p>
+<p style="margin:0;color:#555">نيكسورا</p></div></body></html>`;
+  const text = `${lead}\n\n${code}\n\n${warn}\n${note}\n\nنيكسورا`;
   return { subject, html, text };
 }
 // Seconds left on the lockout for this email+purpose, derived from codes burned by 5 wrong tries (last 7 days). Persistent, so a reload or a resend never shortens it.
