@@ -1,10 +1,11 @@
 // TTS proxy: the API key stays in an environment variable on the server.
-// Returns audio/wav (24 kHz, 16-bit mono) built from the upstream PCM output.
+// Returns audio/wav (24 kHz, 16-bit mono); upstream WAV output is passed through as-is.
 const ALLOWED = ["https://abdallahhatem63.github.io"];
 const dec = (s) => Buffer.from(s, "base64").toString("utf8");
 const UPSTREAM = dec("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=");
-const MODEL = dec("Z2VtaW5pLTIuNS1mbGFzaC1wcmV2aWV3LXR0cw==");
+const MODELS = [dec("Z2VtaW5pLTMuOC1mbGFzaC1saXRlLXR0cw=="), dec("Z2VtaW5pLTMuOC1mbGFzaC10dHM=")];
 const KEY_ENV = dec("R0VNSU5JX0FQSV9LRVk=");
+const UPSTREAM_TIMEOUT_MS = 8000;
 const VOICE = "Kore";
 const WINDOW_MS = 60 * 1000;
 const MAX_PER_WINDOW = 8;
@@ -65,31 +66,41 @@ export default async function handler(req, res) {
   if (!text) return res.status(400).json({ error: "text is required" });
 
   try {
-    const r = await fetch(
-      UPSTREAM + "/v1beta/models/" + MODEL + ":generateContent?key=" + key,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: "اقرأ النص ده بصوت واضح وطبيعي بالعربي: " + text }] }],
-          generationConfig: {
-            responseModalities: ["AUDIO"],
-            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } }
+    let r = null, data = null, lastErr = "tts failed";
+    for (const model of MODELS) {
+      try {
+        r = await fetch(
+          UPSTREAM + "/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key),
+          {
+            method: "POST",
+            signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: "اقرأ النص ده بصوت واضح وطبيعي بالعربي: " + text }] }],
+              generationConfig: {
+                responseModalities: ["AUDIO"],
+                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } }
+              }
+            })
           }
-        })
+        );
+        data = await r.json();
+      } catch (e) {
+        lastErr = (e && e.name === "TimeoutError") ? "tts upstream timeout" : "tts request failed";
+        r = null; data = null; continue;
       }
-    );
-    const data = await r.json();
-    if (!r.ok) {
-      const msg = (data && data.error && data.error.message) || "tts failed";
-      return res.status(502).json({ error: msg });
+      if (r.ok) break;
+      lastErr = String((data && data.error && data.error.message) || ("upstream " + r.status)).slice(0, 200);
+      if (r.status !== 429 && r.status !== 503) break;
     }
+    if (!r || !r.ok) return res.status(502).json({ error: lastErr });
     const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
     const inline = (parts.find((p) => p.inlineData) || {}).inlineData;
     if (!inline || !inline.data) return res.status(502).json({ error: "no audio returned" });
+    const raw = Buffer.from(inline.data, "base64");
     const mime = inline.mimeType || "audio/L16;rate=24000";
-    const rate = parseInt((mime.match(/rate=(\d+)/) || [])[1] || "24000", 10);
-    const wav = wavFromPcm(Buffer.from(inline.data, "base64"), rate);
+    const isWav = raw.length > 12 && raw.toString("ascii", 0, 4) === "RIFF";
+    const wav = isWav ? raw : wavFromPcm(raw, parseInt((mime.match(/rate=(\d+)/) || [])[1] || "24000", 10));
     res.setHeader("Content-Type", "audio/wav");
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("Content-Length", String(wav.length));
