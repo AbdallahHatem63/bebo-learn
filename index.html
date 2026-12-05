@@ -314,6 +314,173 @@
   }
   @media (max-width:420px){.composer-hint{display:none}.composer-send{width:40px;height:40px}}
 </style>
+<style id="polish">
+  :root{
+    --line-2:color-mix(in srgb,#fff 14%,transparent);
+    --shadow-1:0 1px 2px rgba(0,0,0,.4),0 12px 32px -14px rgba(0,0,0,.75);
+    --shadow-2:0 2px 6px rgba(0,0,0,.45),0 26px 60px -26px rgba(0,0,0,.9);
+    --r-lg:24px;--r-md:18px;--pad-x:clamp(16px,4vw,20px);
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(124,245,198,.28);color:#fff}
+  a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid rgba(124,245,198,.7);outline-offset:2px}
+  .wrap{max-width:1040px;padding:clamp(20px,4vw,32px) var(--pad-x) clamp(72px,12vw,110px)}
+  .nav{margin-bottom:clamp(30px,6vw,56px)}
+  .logo{letter-spacing:-.01em}
+  .logo i{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 22px -8px rgba(124,245,198,.8)}
+  h1{letter-spacing:-.022em;line-height:1.14;font-size:clamp(32px,6.4vw,50px);font-weight:850;margin:18px 0 14px}
+  h1 em{font-style:normal;background:linear-gradient(115deg,#7cf5c6,#38bdf8 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{line-height:1.85;color:color-mix(in srgb,#fff 64%,transparent);max-width:60ch}
+  .badge{padding:6px 16px;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .hero{margin-bottom:clamp(26px,5vw,44px)}
+  .field{border-radius:var(--r-lg);padding:clamp(20px,4vw,26px);box-shadow:var(--shadow-1);
+    background-image:radial-gradient(130% 120% at 100% 0%,color-mix(in srgb,var(--ac) 13%,transparent),transparent 58%);
+    transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+  .field:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 42%,transparent);box-shadow:var(--shadow-2)}
+  .ico{border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .name{font-size:clamp(19px,4.6vw,22px);letter-spacing:-.01em}
+  .tag{line-height:1.7}
+  .chip{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+  .bar{height:6px}
+  .lang,.card{border-radius:var(--r-md);box-shadow:var(--shadow-1);transition:transform .26s cubic-bezier(.2,.8,.2,1),border-color .26s}
+  .lang:hover{transform:translateX(-2px);border-color:color-mix(in srgb,var(--ac) 38%,transparent)}
+  .btn{border-radius:14px;font-weight:800;transition:transform .18s,filter .18s,box-shadow .18s}
+  .btn:active{transform:scale(.985)}
+  .btn-solid{background:linear-gradient(135deg,#7cf5c6,#38bdf8);color:#04120d;box-shadow:0 10px 26px -14px rgba(56,189,248,.8)}
+  .btn-solid:hover{filter:brightness(1.06)}
+  input[type=text],input[type=password],input[type=email]{border-radius:14px;transition:border-color .2s,box-shadow .2s}
+  input[type=text]:focus,input[type=password]:focus,input[type=email]:focus{box-shadow:0 0 0 3px rgba(124,245,198,.14)}
+  .lesson-head h1{font-size:clamp(26px,5.6vw,38px);margin:8px 0 12px}
+  .lesson-head .k{letter-spacing:.02em}
+  .dots i{transition:transform .2s}
+  .demo,.code,.pv,.pvout{border-radius:var(--r-md)}
+  .chat-msgs .msg{box-shadow:0 1px 2px rgba(0,0,0,.3)}
+  @keyframes polishRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .field,.lang,.card{animation:polishRise .5s cubic-bezier(.2,.8,.2,1) both}
+  .field:nth-child(2),.lang:nth-child(2),.card:nth-child(2){animation-delay:.05s}
+  .field:nth-child(3),.lang:nth-child(3),.card:nth-child(3){animation-delay:.1s}
+  .field:nth-child(4),.lang:nth-child(4),.card:nth-child(4){animation-delay:.15s}
+  .field:nth-child(5),.lang:nth-child(5),.card:nth-child(5){animation-delay:.2s}
+  @media (max-width:430px){
+    h1{font-size:clamp(27px,8.4vw,34px)}
+    .field{padding:18px;border-radius:20px}
+    .ico{width:44px;height:44px;border-radius:13px}
+    .panel{width:calc(100vw - 20px);left:10px;bottom:86px;border-radius:20px;height:min(600px,calc(100vh - 110px))}
+    .fab{left:14px;bottom:14px;width:56px;height:56px}
+    .demo{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .field,.lang,.card{animation:none}
+    .field,.lang,.card,.btn,.lang:hover,.field:hover{transition:none;transform:none}
+  }
+</style>
+
+<style id="motion">
+  :root{
+    --dur-1:160ms;      /* state change: hover, press, tab, focus */
+    --dur-2:260ms;      /* small surface: panel, bubble, dot */
+    --dur-3:420ms;      /* view entrance: block level */
+    --ease-out:cubic-bezier(.22,.8,.28,1);
+    --ease-inout:cubic-bezier(.4,.1,.2,1);
+    --stagger:55ms;
+  }
+  @keyframes m-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes m-fade{from{opacity:0}to{opacity:1}}
+  @keyframes m-pop{0%{transform:scale(.6);opacity:.4}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+  /* entrance follows reading order: breadcrumb, head, progress, prose, then the code/result pair */
+  .crumbs,.back{animation:m-fade var(--dur-2) var(--ease-out) both}
+  .lesson-head,.fhead,.hero,.signup>h1,.signup>.badge,.signup>.sub,.signup>.logo{animation:m-rise var(--dur-3) var(--ease-out) both}
+  .lesson-head,.hero,.signup>h1{animation-delay:40ms}
+  .signup>.sub,.signup>.tabs,.signup>.mailform{animation:m-rise var(--dur-3) var(--ease-out) both;animation-delay:80ms}
+  .dots{animation:m-fade var(--dur-2) var(--ease-out) both;animation-delay:110ms}
+  .dots i.cur{animation:m-pop var(--dur-2) var(--ease-out) both}
+  #app p{animation:m-rise var(--dur-3) var(--ease-out) both}
+  #app p:nth-of-type(1){animation-delay:120ms}
+  #app p:nth-of-type(2){animation-delay:170ms}
+  #app p:nth-of-type(3){animation-delay:220ms}
+  #app p:nth-of-type(n+4){animation-delay:260ms}
+  .demo,.steps,.quiz,.card,.fields,.namebox{animation:m-rise var(--dur-3) var(--ease-out) both;animation-delay:240ms}
+  .demo .code{animation:m-rise var(--dur-3) var(--ease-out) both;animation-delay:300ms}
+  .demo .pv,.demo .pvout{animation:m-fade var(--dur-3) var(--ease-out) both;animation-delay:calc(300ms + var(--stagger))}
+  .field{animation:m-rise var(--dur-3) var(--ease-out) both}
+  .field:nth-child(1){animation-delay:60ms}
+  .field:nth-child(2){animation-delay:115ms}
+  .field:nth-child(3){animation-delay:170ms}
+  .field:nth-child(4){animation-delay:225ms}
+  .lang{animation:m-rise var(--dur-3) var(--ease-out) both}
+  .lang:nth-child(1){animation-delay:40ms}
+  .lang:nth-child(2){animation-delay:95ms}
+  .lang:nth-child(3){animation-delay:150ms}
+  .lang:nth-child(4){animation-delay:205ms}
+  .lang:nth-child(5){animation-delay:260ms}
+  .lang:nth-child(n+6){animation-delay:300ms}
+  /* state changes share one vocabulary: 160ms for small things, 260ms for surfaces */
+  .panel{transition:transform var(--dur-2) var(--ease-out),opacity var(--dur-2) var(--ease-out)}
+  .panel.open .msg{animation:m-rise var(--dur-2) var(--ease-out) both}
+  .msg{animation:m-rise var(--dur-2) var(--ease-out) both}
+  .fab{transition:transform var(--dur-1) var(--ease-out),box-shadow var(--dur-1)}
+  .fab:hover{transform:scale(1.06)}
+  .fab:active{transform:scale(.95)}
+  .btn,.tab,.chip,input{transition:transform var(--dur-1) var(--ease-out),color var(--dur-1),background var(--dur-1),border-color var(--dur-1),box-shadow var(--dur-1),filter var(--dur-1)}
+  .tab.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+  .field,.lang,.card{transition:transform var(--dur-1) var(--ease-out),border-color var(--dur-1),box-shadow var(--dur-1)}
+  .spk{transition:color var(--dur-1),border-color var(--dur-1),opacity var(--dur-1)}
+  /* nothing loops while he reads: ambient glows and the fab ring are now static */
+  .glow{animation:none}
+  .fab::after{display:none}
+  .fab:hover::after{display:block;animation:ring 1.6s var(--ease-out) infinite}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .panel{transform:none}
+  }
+</style>
+
+<style id="menu-ui">
+  /* ---- قائمة الهامبرجر (Nexora) ---- */
+  .nav-start{display:flex;align-items:center;gap:10px;min-width:0}
+  .nxb-btn{flex:none;width:40px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;border:1px solid var(--line);background:var(--glass);border-radius:12px;cursor:pointer;backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent;transition:transform var(--dur-1) var(--ease-out),border-color var(--dur-1),background var(--dur-1)}
+  .nxb-btn span{display:block;width:17px;height:2px;border-radius:2px;background:var(--ink);transition:transform var(--dur-1) var(--ease-out),opacity var(--dur-1) var(--ease-out)}
+  .nxb-btn:hover{border-color:rgba(124,245,198,.45);background:rgba(255,255,255,.06)}
+  .nxb-btn:active{transform:scale(.95)}
+  .nxb-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .nxb-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .nxb-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  .nxb-scrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);backdrop-filter:blur(2px);opacity:0;transition:opacity var(--dur-2) var(--ease-out)}
+  .nxb-scrim.on{opacity:1}
+  .nxb-menu{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(320px,86vw);display:flex;flex-direction:column;gap:6px;padding:20px 16px;overflow:auto;
+    background:linear-gradient(180deg,rgba(13,18,23,.985),rgba(7,10,13,.985));border-left:1px solid var(--line);box-shadow:-30px 0 70px -34px #000;
+    transform:translateX(100%);transition:transform var(--dur-2) var(--ease-out)}
+  .nxb-menu.on{transform:none}
+  .nxb-head{display:flex;align-items:center;gap:10px;padding:6px 10px 16px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+  .nxb-head i{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#7cf5c6,#38bdf8);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 22px -8px rgba(124,245,198,.8)}
+  .nxb-mi{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 15px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:700;text-align:right;text-decoration:none;cursor:pointer;transition:background var(--dur-1),border-color var(--dur-1),transform var(--dur-1) var(--ease-out)}
+  .nxb-mi:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.09);transform:translateX(-2px)}
+  .nxb-mi:active{transform:scale(.99)}
+  .nxb-mi .nxb-ar{flex:none;width:14px;height:14px;color:var(--ink3);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .nxb-sep{height:1px;margin:8px 10px;background:var(--line)}
+  .nxb-out{color:#ffb4b4}
+  .nxb-out:hover{background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.28)}
+
+  /* ---- السحب للتحديث ---- */
+  .nxp-pill{position:fixed;top:6px;left:50%;z-index:69;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;
+    background:rgba(9,12,15,.92);border:1px solid var(--line);box-shadow:0 10px 26px -14px #000;backdrop-filter:blur(10px);
+    opacity:0;pointer-events:none;transform:translate(-50%,-52px)}
+  .nxp-pill.on{opacity:1}
+  .nxp-pill.settle{transition:transform var(--dur-1) var(--ease-out),opacity var(--dur-1) var(--ease-out)}
+  .nxp-sp{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.22);border-top-color:var(--accent);transform:rotate(var(--rot,0deg))}
+  .nxp-pill.ready .nxp-sp{border-top-color:#38bdf8;border-right-color:#38bdf8}
+  .nxp-pill.spin .nxp-sp{animation:nxp-spin .8s linear infinite}
+  @keyframes nxp-spin{to{transform:rotate(360deg)}}
+  .nxp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  html{overscroll-behavior-y:contain}
+  @media (prefers-reduced-motion:reduce){
+    .nxb-menu{transition:none}
+    .nxb-btn span{transition:none}
+    .nxp-pill.spin .nxp-sp{animation:none;border-top-color:#38bdf8}
+  }
+</style>
 </head>
 <body>
 <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
@@ -368,6 +535,11 @@ const ghIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentCol
 const ggIcon = '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="#EA4335" d="M12 10.200v3.900h5.500c-.2 1.400-1.700 4-5.500 4a6.100 6.100 0 0 1 0-12.200c1.900 0 3.200.8 3.900 1.500l2.700-2.600A9.800 9.800 0 0 0 12 2a10 10 0 1 0 0 20c5.800 0 9.600-4 9.600-9.800 0-.7-.1-1.200-.2-1.700z"/></svg>';
 
 /* ---------- الحالة والسيرفر ---------- */
+async function doLogout() {
+  if (sb) { await flush(); await sb.auth.signOut(); user = null; P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; }
+  else { P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; save(); }
+  location.hash = "#/"; route();
+}
 let sb = null, user = null, flash = "";
 let P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] };
 function mergeP(r) {
@@ -405,7 +577,7 @@ const avatar = () => { const m = (user && user.user_metadata) || {}; const u = S
 function nav() {
   const f = fieldOf(P.field), d = f ? fieldDone(f) : 0, t = f ? fieldLessons(f) : 0;
   const av = avatar();
-  return `<div class="nav"><a class="logo" href="#/"><i></i>Nexora</a>
+  return `<div class="nav"><div class="nav-start"><button class="nxb-btn" id="nxBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nxMenu" aria-haspopup="dialog"><span></span><span></span><span></span></button><a class="logo" href="#/"><i></i>Nexora</a></div>
     <a class="pill me" href="#/profile">${av ? `<img src="${esc(av)}" alt="">` : `<span class="ini">${esc((P.name || "?").trim().charAt(0))}</span>`}<span>${esc(P.name)}${f ? ` · <b>${d}</b>/${t}` : ""}</span></a></div>`;
 }
 let ctx = "";
@@ -440,15 +612,20 @@ function waitLabel(sec) { return sec <= 300 ? "5 دقايق" : sec <= 900 ? "15 
 function clock(sec) { sec = Math.max(0, sec); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), x = sec % 60, p = (n) => String(n).padStart(2, "0"); return (h ? h + ":" : "") + p(m) + ":" + p(x); }
 // Shows the lock message with a live countdown in element `el` until `until` (ms). onDone runs when it ends.
 let lockTimer = null;
-function lockShow(el, until, label, onDone) {
+function waitShow(el, until, head, onDone) {
   clearInterval(lockTimer);
   const paint = () => {
     const left = Math.ceil((until - Date.now()) / 1000);
     if (left <= 0) { clearInterval(lockTimer); el.textContent = ""; if (onDone) onDone(); return false; }
-    el.style.color = ""; el.innerHTML = `حاول مرة أخرى بعد ${label}<br><b dir="ltr" style="font-size:20px;display:inline-block;margin-top:6px">${clock(left)}</b>`; return true;
+    el.style.color = ""; el.innerHTML = head + '<br><b dir="ltr" style="font-size:20px;display:inline-block;margin-top:6px">' + clock(left) + '</b>'; return true;
   };
   if (paint()) lockTimer = setInterval(paint, 1000);
 }
+function lockShow(el, until, label, onDone) { waitShow(el, until, 'حاول مرة أخرى بعد ' + label, onDone); }
+// 429 answers that carry a wait: the 60s code cooldown and the hourly cap. Same countdown shape as the lock.
+const WAIT_HEAD = { cooldown: 'استنى قبل ما تطلب كود جديد', resend_limit: 'طلبت أكواد كتير، استنى قبل ما تطلب كود جديد', rate: 'محاولات كتير، استنى شوية' };
+const waitErr = (r) => !!(r && r.wait > 0 && WAIT_HEAD[r.error]);
+const waitRender = (el, r, onDone) => waitShow(el, Date.now() + (r.wait || 60) * 1000, WAIT_HEAD[r.error], onDone);
 function authShell(title, sub, inner) {
   ctx = "";
   app.innerHTML = `<div class="center"><div class="signup">
@@ -485,7 +662,11 @@ function renderCode(o) {
   rs.addEventListener("click", async () => {
     er.style.color = ""; if (!locked()) er.textContent = "";
     const r = await authCall("auth-start", reset ? { purpose: "reset", email: o.email } : { purpose: "signup", email: o.email, password: o.password, first: o.first || "x", last: o.last || "x" });
-    if (!r.ok) { if (r.error === "locked") return setLocked(r.wait || 300); er.textContent = authErr(r.error); return; }
+    if (!r.ok) {
+      if (r.error === "locked") return setLocked(r.wait || 300);
+      if (waitErr(r)) { t = r.wait; tick(); return waitRender(er, r); }
+      er.textContent = authErr(r.error); return;
+    }
     codeUntil = Date.now() + 300000; save(); expTick();
     er.style.color = "#6ee7b7"; er.textContent = "بعتنالك كود جديد."; t = 60; tick();
   });
@@ -500,6 +681,7 @@ function renderCode(o) {
     btn.disabled = false;
     if (!r.ok) {
       if (r.error === "locked") return setLocked(r.wait || 300);
+      if (waitErr(r)) return waitRender(er, r);
       er.textContent = r.error === "wrong" ? "حاول مرة أخرى" : authErr(r.error); if (r.error === "wrong") { inp.value = ""; inp.focus(); } return;
     }
     pendClear(); clearInterval(lockTimer);
@@ -538,7 +720,7 @@ function renderReset() {
     btn.disabled = true; er.textContent = "";
     const r = await authCall("auth-start", { purpose: "reset", email });
     btn.disabled = false;
-    if (!r.ok) { if (r.error === "locked") return lockShow(er, Date.now() + (r.wait || 300) * 1000, waitLabel(r.wait || 300)); er.textContent = authErr(r.error); return; }
+    if (!r.ok) { if (r.error === "locked") return lockShow(er, Date.now() + (r.wait || 300) * 1000, waitLabel(r.wait || 300)); if (waitErr(r)) return waitRender(er, r); er.textContent = authErr(r.error); return; }
     renderCode({ purpose: "reset", email });
   });
 }
@@ -617,7 +799,7 @@ function renderSignup(err) {
     try {
       if (mode === "up") {
         const r = await authCall("auth-start", { purpose: "signup", email, password: pass, first, last });
-        if (!r.ok) { btn.disabled = false; if (r.error === "locked") return lockShow(er, Date.now() + (r.wait || 300) * 1000, waitLabel(r.wait || 300)); er.textContent = authErr(r.error); return; }
+        if (!r.ok) { btn.disabled = false; if (r.error === "locked") return lockShow(er, Date.now() + (r.wait || 300) * 1000, waitLabel(r.wait || 300)); if (waitErr(r)) return waitRender(er, r); er.textContent = authErr(r.error); return; }
         btn.disabled = false;
         return renderCode({ purpose: "signup", email, password: pass, first, last });
       } else {
@@ -858,11 +1040,7 @@ function renderProfile() {
     <!-- MIT License, Copyright (c) Jules-gitclerc (Surfy) -->
     <button class="nx-out" id="out" type="button"><span class="nx-out-ic"><svg viewBox="0 0 512 512" fill="white"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></span><span class="nx-out-tx">${sb ? "تسجيل الخروج" : "مسح البيانات"}</span></button></div>`;
   const chg = document.getElementById("chgf"); if (chg) chg.addEventListener("click", confirmChange);
-  document.getElementById("out").addEventListener("click", async () => {
-    if (sb) { await flush(); await sb.auth.signOut(); user = null; P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; }
-    else { P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; save(); }
-    location.hash = "#/"; route();
-  });
+  document.getElementById("out").addEventListener("click", doLogout);
 }
 function confirmChange() {
   const f = fieldOf(P.field), d = fieldDone(f), t = fieldLessons(f);
@@ -1090,6 +1268,131 @@ init();
   document.body.appendChild(f);
 })();
 
+
+/* ---------- قائمة الهامبرجر ---------- */
+(function () {
+  const wrap = document.createElement("div");
+  wrap.innerHTML = '<div class="nxb-scrim" id="nxbScrim" hidden></div>' +
+    '<aside class="nxb-menu" id="nxMenu" role="dialog" aria-modal="true" aria-label="القائمة" hidden>' +
+      '<div class="nxb-head"><i></i>Nexora</div>' +
+      '<a class="nxb-mi" id="nxbHome" href="#/" role="menuitem">الرئيسية<svg class="nxb-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>' +
+      '<a class="nxb-mi" id="nxbCourses" href="#/" role="menuitem">الكورسات<svg class="nxb-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>' +
+      '<a class="nxb-mi" id="nxbProfile" href="#/profile" role="menuitem">حسابك<svg class="nxb-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>' +
+      '<div class="nxb-sep"></div>' +
+      '<button class="nxb-mi nxb-out" id="nxbLogout" type="button" role="menuitem">تسجيل خروج</button>' +
+    '</aside>';
+  while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
+  const menu = document.getElementById("nxMenu"), scrim = document.getElementById("nxbScrim");
+  let lastFocus = null, closeT = null;
+
+  function isOpen() { return menu.classList.contains("on"); }
+  function open() {
+    const b = document.getElementById("nxBurger");
+    const own = fieldOf(P.field);
+    document.getElementById("nxbCourses").setAttribute("href", own ? "#/f/" + own.id : "#/");
+    lastFocus = document.activeElement;
+    clearTimeout(closeT);
+    menu.hidden = false; scrim.hidden = false;
+    void menu.offsetHeight;            /* flush styles so the slide transition runs */
+    menu.classList.add("on"); scrim.classList.add("on");
+    if (b) b.setAttribute("aria-expanded", "true");
+    const first = menu.querySelector(".nxb-mi");
+    if (first) first.focus();
+  }
+  function close() {
+    const b = document.getElementById("nxBurger");
+    menu.classList.remove("on"); scrim.classList.remove("on");
+    if (b) b.setAttribute("aria-expanded", "false");
+    closeT = setTimeout(function () { if (!isOpen()) { menu.hidden = true; scrim.hidden = true; } }, 300);
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+  }
+
+  document.addEventListener("click", function (e) {
+    const t = e.target;
+    if (t.closest && t.closest("#nxBurger")) { e.preventDefault(); isOpen() ? close() : open(); return; }
+    if (t === scrim) { close(); return; }
+    const mi = t.closest && t.closest(".nxb-mi");
+    if (mi && menu.contains(mi)) {
+      if (mi.id === "nxbLogout") { close(); doLogout(); return; }
+      close();
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!isOpen()) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key === "Tab") {
+      const f = [].slice.call(menu.querySelectorAll(".nxb-mi"));
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener("hashchange", function () { if (isOpen()) close(); });
+  window.nxMenuOpen = open; window.nxMenuClose = close;
+})();
+
+/* ---------- السحب للتحديث ---------- */
+(function () {
+  const pill = document.createElement("div");
+  pill.className = "nxp-pill";
+  pill.innerHTML = '<span class="nxp-sp"></span><span class="nxp-sr" role="status">جاري التحديث</span>';
+  document.body.appendChild(pill);
+  const MAXD = 110, THRESH = 70;
+  let startY = 0, dist = 0, tracking = false, dragging = false;
+
+  function editable() {
+    const el = document.activeElement;
+    if (!el) return false;
+    const t = el.tagName;
+    return t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || el.isContentEditable || !!el.closest("[contenteditable='true']");
+  }
+  function allowed() {
+    const h = location.hash.replace(/^#\/?/, "").split("/")[0];
+    if (!(h === "" || h === "f")) return false;   /* app shell only: never the lesson editor */
+    if (editable()) return false;
+    if (document.getElementById("panel") && document.getElementById("panel").classList.contains("open")) return false;
+    return true;
+  }
+  function hide() {
+    dragging = false; dist = 0;
+    pill.classList.add("settle");
+    pill.classList.remove("on", "ready");
+    pill.style.transform = "";
+    pill.style.opacity = "";
+    setTimeout(function () { pill.classList.remove("settle"); }, 200);
+  }
+  window.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1 || !allowed() || window.scrollY > 0) { tracking = false; return; }
+    startY = e.touches[0].clientY; dist = 0; tracking = true;
+  }, { passive: true });
+  window.addEventListener("touchmove", function (e) {
+    if (!tracking) return;
+    if (window.scrollY > 0) { tracking = false; hide(); return; }
+    const dy = e.touches[0].clientY - startY;
+    if (dy <= 0) { if (dragging) hide(); return; }
+    if (e.cancelable) e.preventDefault();          /* replaces the browser's own pull-to-refresh */
+    dragging = true;
+    dist = Math.min(MAXD, dy * 0.55);              /* resistance */
+    pill.classList.add("on");
+    pill.classList.toggle("ready", dist >= THRESH);
+    pill.style.opacity = String(Math.min(1, dist / 36));
+    pill.style.transform = "translate(-50%," + (-52 + dist * 0.55).toFixed(1) + "px)";
+    pill.style.setProperty("--rot", (dist * 1.8).toFixed(0) + "deg");
+  }, { passive: false });
+  window.addEventListener("touchend", function () {
+    if (!tracking) return;
+    tracking = false;
+    if (dist >= THRESH) {
+      pill.classList.add("spin");
+      pill.style.transform = "translate(-50%,18px)";
+      setTimeout(function () { location.reload(); }, 140);
+    } else if (dragging) {
+      hide();
+    }
+  }, { passive: true });
+  window.addEventListener("touchcancel", function () { tracking = false; hide(); }, { passive: true });
+})();
 </script>
 </body>
 </html>
