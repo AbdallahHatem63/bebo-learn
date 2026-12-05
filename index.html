@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nexora | نيكسورا</title>
 <meta name="description" content="تعلم البرمجة من الصفر مجانًا بالعربي، بدروس قصيرة وأسئلة وامتحانات.">
-<meta name="author" content="عبدالله حاتم (بيبو) · Bebo Tech">
-<meta name="keywords" content="Nexora, نيكسورا, تعلم البرمجة, Bebo Tech, بيبو تك, عبدالله حاتم, بيبو">
+<meta name="author" content="Bebo Tech">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#080c18">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bebo-learn.vercel.app/#website","name":"Nexora","alternateName":"نيكسورا","url":"https://bebo-learn.vercel.app/","inLanguage":"ar","author":{"@id":"https://bebo-tech.vercel.app/#founder"}},{"@type":"Organization","@id":"https://bebo-tech.vercel.app/#org","name":"Bebo Tech","alternateName":"بيبو تك","url":"https://bebo-tech.vercel.app/","logo":"https://bebo-tech.vercel.app/icon-512.png","sameAs":["https://www.facebook.com/profile.php?id=61597112610931","https://www.tiktok.com/@bebotech.ai"]},{"@type":"Person","@id":"https://bebo-tech.vercel.app/#founder","name":"عبدالله حاتم","alternateName":["Abdallah Hatem","بيبو"],"jobTitle":"مبرمج محترف · مؤسس Bebo Tech","description":"عبدالله حاتم، بيلقب بـ«بيبو»، 16 سنة، مبرمج محترف. من أشهر مشاريعه منصة نيكسورا اللي بتخلي أي حد يتعلم لغات البرمجة بسهولة، وبوت Vino اللي بيساعد طلاب الثانوي في مناهجهم.","url":"https://bebo-tech.vercel.app/","worksFor":{"@id":"https://bebo-tech.vercel.app/#org"},"sameAs":["https://github.com/AbdallahHatem63","https://www.facebook.com/profile.php?id=61597112610931","https://www.tiktok.com/@bebotech.ai"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Nexora","alternateName":"نيكسورا","url":"https://bebo-learn.vercel.app/"}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nexora">
 <meta property="og:title" content="Nexora | نيكسورا">
@@ -851,7 +850,7 @@ function renderFields() {
         ${icon(f.id)}<span class="name">${f.name}</span><span class="tag">${f.tag}</span>
         <span class="chips">${f.langs.slice(0, 4).map((l) => `<span class="chip">${esc(LANGS[l[0]].name)}</span>`).join("")}</span>
         <span class="bar-t"><span>${fieldLessons(f)} درس · ${f.langs.length} لغات</span><span class="go">اختار ←</span></span></a>`).join("")}</div>
-    <footer>كله مجاني · تقدمك محفوظ على حسابك · من صنع <a href="https://bebo-tech.vercel.app/" target="_blank" rel="noopener">Bebo Tech</a> — عبدالله حاتم (بيبو)</footer>`;
+    <footer>كله مجاني · تقدمك محفوظ على حسابك</footer>`;
 }
 
 /* ---------- صفحة المجال: اللغات ---------- */
@@ -900,17 +899,20 @@ function renderLang(fid, lid) {
 
 /* ---------- الدرس ---------- */
 const PV_STYLE = 'body{font-family:Cairo,Tahoma,Arial,sans-serif;margin:0;padding:14px;color:#111;background:#fff;line-height:1.7;direction:rtl}h1,h2,h3{margin:.3em 0}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 8px}#out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;white-space:pre-wrap}#out div{padding:2px 0}';
-const CSS_DEMO = '<h1>عنوان تجريبي</h1><p>فقرة قصيرة عشان تشوف الخط والألوان.</p><div class="box">صندوق فيه مسافة وحدود</div><div class="row"><span>واحد</span><span>اتنين</span><span>تلاتة</span></div>';
+const PV_IMG = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect width=%22300%22 height=%22200%22 fill=%22%23e0f2fe%22/%3E%3Ctext x=%22150%22 y=%22112%22 font-size=%2224%22 text-anchor=%22middle%22 fill=%22%230369a1%22%3EIMAGE%3C/text%3E%3C/svg%3E";
+const CSS_DEMO = '<header id="header"><nav><a href="#">الرئيسية</a><a href="#">الدروس</a><a href="#">عنّا</a></nav></header><h1 class="title">عنوان تجريبي</h1><p>فقرة قصيرة عشان تشوف الخط والألوان.</p><p class="note">ملاحظة صغيرة بلون مختلف.</p><div id="main"><p>فقرة جوه #main</p></div><div class="hero"><h2>قسم رئيسي</h2><p>ده جوه الهيرو</p></div><div class="box">صندوق فيه مسافة وحدود</div><div class="row"><span>واحد</span><span>اتنين</span><span>تلاتة</span></div><div class="grid"><div>1</div><div>2</div><div class="wide">3</div><div>4</div></div><ul><li>عنصر أول</li><li>عنصر تاني</li><li>عنصر تالت</li></ul><div class="cards"><div class="card">كارت 1</div><div class="card">كارت 2</div></div><div class="col">عمود نص العرض</div><p class="hide">ده بيختفي لو حطيت .hide</p><p><button class="btn">زرار</button> <button>زرار عادي</button> <span class="dot">●</span></p><p><input placeholder="اكتب هنا"></p><img class="cover" src="' + PV_IMG + '" alt="صورة تجريبية"><video controls poster="' + PV_IMG + '" style="width:100%;height:90px"></video><div class="fab">+</div><span class="badge">جديد</span>';
 const JS_CAP = '(function(){var o=document.getElementById("out");function p(t,c){var d=document.createElement("div");d.textContent=t;if(c)d.style.color=c;o.appendChild(d);}["log","info","warn","error"].forEach(function(k){var f=console[k];console[k]=function(){var a=[].slice.call(arguments).map(function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ");p(a,k==="error"?"#b91c1c":k==="warn"?"#92400e":"");if(f)f.apply(console,arguments)}});window.onerror=function(m){p(String(m),"#b91c1c")};})();';
-function pvDoc(lid, code) {
+function pvDoc(lid, code, out) {
   const head = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>' + PV_STYLE + '</style>';
   const isMarkup = /<[a-z!]/i.test(code);
-  if (lid === "css" && !isMarkup) return head + '<style>' + code + '</style></head><body>' + CSS_DEMO + '</body></html>';
-  if (lid === "js" && !isMarkup) return head + '</head><body><div id="out"></div><script>' + JS_CAP + 'try{' + code + '}catch(e){var o=document.getElementById("out");if(o){var d=document.createElement("div");d.style.color="#b91c1c";d.textContent=e.message;o.appendChild(d);}}<\/script></body></html>';
-  return head + '</head><body>' + code + '</body></html>';
+  let doc;
+  if (lid === "css" && !isMarkup) doc = head + '<style>' + code + '</style></head><body>' + (out || CSS_DEMO) + '</body></html>';
+  else if (lid === "js" && !isMarkup) doc = head + '</head><body><div id="out"></div><script>' + JS_CAP + 'try{' + code + '}catch(e){var o=document.getElementById("out");if(o){var d=document.createElement("div");d.style.color="#b91c1c";d.textContent=e.message;o.appendChild(d);}}<\/script></body></html>';
+  else doc = head + '</head><body>' + code + '</body></html>';
+  return doc.replace(/(<img\b[^>]*?\bsrc|<video\b[^>]*?\bposter)="(?!https?:|data:|\/\/|#)([^"]*)"/gi, '$1="' + PV_IMG + '"');
 }
 function resultPanel(lid, code, out) {
-  if (lid === "html" || lid === "css" || lid === "js") return '<iframe class="pv" sandbox="allow-scripts allow-forms allow-popups allow-modals" loading="lazy" title="النتيجة" srcdoc="' + esc(pvDoc(lid, code)) + '"></iframe>';
+  if (lid === "html" || lid === "css" || lid === "js") return '<iframe class="pv" sandbox="allow-scripts allow-forms allow-popups allow-modals" loading="lazy" title="النتيجة" srcdoc="' + esc(pvDoc(lid, code, out)) + '"></iframe>';
   if (out) return '<pre class="pvout">' + esc(out) + '</pre>';
   return '<p class="pvhint">شغّل الكود عندك وهتشوف النتيجة على الشاشة.</p>';
 }
@@ -1272,7 +1274,7 @@ init();
 (function () {
   const f = document.createElement("footer");
   f.className = "site-foot";
-  f.innerHTML = 'Bebo Tech · عبدالله حاتم (بيبو) · <a href="https://bebo-tech.vercel.app/" target="_blank" rel="noopener">bebo-tech.vercel.app</a>';
+  f.textContent = "Bebo Tech - جميع الحقوق محفوظة";
   document.body.appendChild(f);
 })();
 
@@ -1404,4 +1406,3 @@ init();
 </script>
 </body>
 </html>
-
