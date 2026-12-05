@@ -236,6 +236,72 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://dyuhpapzvwoelzlnjddn.supabase.co https://bebo-learn.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<!--
+  Third-party notices for the two UI pieces added below.
+  Chat composer adapted from Astryx "Chat Composer" (ChatComposerShowcase.tsx),
+  Copyright (c) Meta Platforms, Inc. and affiliates. MIT License.
+  Source: https://github.com/meta/astryx (packages/cli/assets/templates/blocks/components/ChatComposer)
+  Dot Field loader reproduced from UI Moments, Copyright (c) 2026 guanmo-ai. MIT License.
+  Source: https://github.com/guanmo-ai/ui-moments (gallery/loaders/motifs.mjs)
+  Both are re-implemented in plain HTML, CSS and JS for this static site.
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute,
+  sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all copies or
+  substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+  NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+  DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-->
+<style id="composer-ui">
+  /* Chat composer: adapted from Astryx ChatComposer (MIT, see notice above).
+     Plain CSS port of the shell: rounded elevated body, concentric inner radius,
+     keyboard-only editor focus ring, footer row with the primary send/stop action. */
+  .composer{padding:10px;border-top:1px solid var(--line)}
+  .composer-body{display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:10px;transition:box-shadow .2s ease,border-color .2s ease,background .2s ease}
+  .composer-body:hover{border-color:rgba(255,255,255,.22);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .composer-input{width:100%;margin:0;padding:6px 4px;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;resize:none;min-height:26px;max-height:132px;overflow-y:hidden;outline:none;border-radius:10px}
+  .composer-input::placeholder{color:var(--ink3)}
+  .composer-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .composer-hint{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .composer-send{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;color:#04120d;background:linear-gradient(135deg,#7cf5c6,#38bdf8);transition:transform .18s ease,filter .18s ease,opacity .18s ease}
+  .composer-send:disabled{opacity:.45;cursor:not-allowed}
+  .composer-send:not(:disabled):hover{transform:scale(1.06)}
+  .composer-send:focus-visible{outline:2px solid #7cf5c6;outline-offset:2px}
+  .composer-send svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .composer-send .ico-stop{display:none;fill:currentColor;stroke:none}
+  .composer-send.is-stop{background:rgba(255,255,255,.14);color:var(--ink)}
+  .composer-send.is-stop .ico-send{display:none}
+  .composer-send.is-stop .ico-stop{display:block}
+  /* keyboard-only focus ring on the composer body (pointer focus adds no ring) */
+  .composer:has(.composer-input:focus-visible) .composer-body{box-shadow:0 0 0 2px rgba(124,245,198,.6),0 10px 26px rgba(0,0,0,.45);border-color:rgba(124,245,198,.5)}
+  @supports not selector(:has(*)){.composer-input:focus-visible{outline:2px solid rgba(124,245,198,.6);outline-offset:2px}}
+  /* Dot Field loader: reproduced from UI Moments (MIT, see notice above).
+     Nine dots on a 3x3 grid, staggered wave along the diagonal. */
+  .msg-loading{display:flex;align-items:center;justify-content:center;padding:10px 14px}
+  .dotfield{--df-period:1.4s;display:grid;grid-template-columns:repeat(3,1fr);gap:9%;padding:20%;width:34px;aspect-ratio:1;box-sizing:border-box;color:#9fdcf0}
+  .dotfield i{border-radius:50%;background:currentColor;aspect-ratio:1;animation:um-field-wave var(--df-period) ease-in-out infinite}
+  .dotfield i:nth-child(1){animation-delay:0s}
+  .dotfield i:nth-child(2){animation-delay:calc(var(--df-period) * .1)}
+  .dotfield i:nth-child(3){animation-delay:calc(var(--df-period) * .2)}
+  .dotfield i:nth-child(4){animation-delay:calc(var(--df-period) * .1)}
+  .dotfield i:nth-child(5){animation-delay:calc(var(--df-period) * .2)}
+  .dotfield i:nth-child(6){animation-delay:calc(var(--df-period) * .3)}
+  .dotfield i:nth-child(7){animation-delay:calc(var(--df-period) * .2)}
+  .dotfield i:nth-child(8){animation-delay:calc(var(--df-period) * .3)}
+  .dotfield i:nth-child(9){animation-delay:calc(var(--df-period) * .4)}
+  @keyframes um-field-wave{0%,60%,100%{transform:scale(.45);opacity:.35}25%{transform:scale(1);opacity:1}}
+  @media (prefers-reduced-motion: reduce){
+    .composer-body,.composer-send{transition:none}
+    .composer-send:not(:disabled):hover{transform:none}
+    .dotfield i{animation:none;transform:scale(.85);opacity:.7}
+  }
+  @media (max-width:420px){.composer-hint{display:none}.composer-send{width:40px;height:40px}}
+</style>
 </head>
 <body>
 <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
@@ -245,7 +311,18 @@
 <div class="panel" id="panel">
   <div class="ph"><div>المساعد الذكي<small>اسأل أي حاجة</small></div><button id="pclose" aria-label="إغلاق">×</button></div>
   <div class="chat-msgs" id="chatMsgs"></div>
-  <div class="chat-row"><input type="text" id="chatInput" placeholder="اكتب سؤالك..."><button class="btn btn-solid" id="chatSend">ابعت</button></div>
+  <form class="composer" id="composer" novalidate>
+    <div class="composer-body">
+      <textarea id="chatInput" class="composer-input" rows="1" placeholder="اكتب رسالتك…" aria-label="رسالتك للمساعد" enterkeyhint="send" autocomplete="off"></textarea>
+      <div class="composer-foot">
+        <span class="composer-hint">Enter يبعت · Shift+Enter سطر جديد</span>
+        <button class="composer-send" id="chatSend" type="submit" aria-label="ابعت الرسالة" disabled>
+          <svg class="ico-send" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          <svg class="ico-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        </button>
+      </div>
+    </div>
+  </form>
 </div>
 <script src="course-data.js"></script>
 <script>
@@ -665,7 +742,8 @@ function openPanel(q) {
 }
 fab.addEventListener("click", () => panel.classList.contains("open") ? panel.classList.remove("open") : openPanel());
 document.getElementById("pclose").addEventListener("click", () => panel.classList.remove("open"));
-let busy = false;
+let busy = false, curCtl = null, stoppedByUser = false;
+const DOTFIELD = '<span class="dotfield" role="img" aria-label="المساعد بيكتب"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>';
 async function send() {
   const input = document.getElementById("chatInput"), q = input.value.trim();
   if (!q || busy) return;
@@ -673,19 +751,24 @@ async function send() {
   if (!isWeb()) { addMsg("المساعد بيشتغل من الرابط الأونلاين بس.", "bot"); return; }
   busy = true;
   hist.push({ role: "user", parts: [{ text: q }] });
-  const wait = addMsg("ثانية واحدة...", "bot");
+  const wait = addMsg("", "bot");
+  wait.classList.add("msg-loading");
+  wait.innerHTML = DOTFIELD;
+  compSync();
   const system = "انت مساعد برمجة للمبتدئين، بتتكلم عربي مصري بسيط. جاوب في ٤ جمل بالكتير، ومثال صغير لو لزم. " + (ctx ? "سياق: " + ctx : "");
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
+  curCtl = ctl;
   try {
     const res = await fetch(PROXY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal, body: JSON.stringify({ system, contents: hist.slice(-8) }) });
     const data = await res.json();
-    if (!res.ok) { wait.textContent = (data.error && data.error.message) || "المساعد مش متاح دلوقتي."; hist.pop(); return; }
+    if (!res.ok) { wait.classList.remove("msg-loading"); wait.textContent = (data.error && data.error.message) || "المساعد مش متاح دلوقتي."; hist.pop(); return; }
+    wait.classList.remove("msg-loading");
     wait.setAttribute("data-say", data.text || "");
     wait.innerHTML = fmt(data.text || "مقدرتش أجاوب، جرّب صيغة تانية.");
     addSpk(wait);
     hist.push({ role: "model", parts: [{ text: data.text || "" }] });
-  } catch (e) { wait.textContent = e.name === "AbortError" ? "اتأخر الرد. جرّب تبعت السؤال تاني." : "مفيش نت أو في مشكلة في الاتصال. جرّب تاني."; hist.pop(); }
-  finally { clearTimeout(tm); busy = false; document.getElementById("chatMsgs").scrollTop = 1e9; }
+  } catch (e) { wait.classList.remove("msg-loading"); wait.textContent = stoppedByUser ? "وقفت الرد." : (e.name === "AbortError" ? "اتأخر الرد. جرّب تبعت السؤال تاني." : "مفيش نت أو في مشكلة في الاتصال. جرّب تاني."); hist.pop(); }
+  finally { clearTimeout(tm); busy = false; curCtl = null; stoppedByUser = false; compSync(); document.getElementById("chatMsgs").scrollTop = 1e9; }
 }
 /* ---------- سماع رد المساعد ---------- */
 const TTS_PROXY = PROXY.replace("/chat", "/tts");
@@ -697,7 +780,8 @@ function speakText(text, btn) {
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   btn.classList.add("busy");
   const done = () => btn.classList.remove("busy");
-  fetch(TTS_PROXY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t.slice(0, 900) }) })
+  const tctl = new AbortController(), ttm = setTimeout(() => tctl.abort(), 8000);
+  fetch(TTS_PROXY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: tctl.signal, body: JSON.stringify({ text: t.slice(0, 900) }) })
     .then((res) => {
       if (!res.ok) throw new Error("tts");
       const ct = res.headers.get("content-type") || "";
@@ -708,7 +792,8 @@ function speakText(text, btn) {
       });
     })
     .then((url) => { curAudio = new Audio(url); curAudio.addEventListener("ended", done); return curAudio.play(); })
-    .catch(() => browserSpeak(t, btn, done));
+    .catch(() => browserSpeak(t, btn, done))
+    .finally(() => clearTimeout(ttm));
 }
 function browserSpeak(t, btn, done) {
   if (!window.speechSynthesis) { done(); btn.textContent = "الصوت مش متاح"; return; }
@@ -730,8 +815,25 @@ function addSpk(div) {
   b.addEventListener("click", () => speakText(div.getAttribute("data-say") || div.textContent, b));
   div.appendChild(b);
 }
-document.getElementById("chatSend").addEventListener("click", send);
-document.getElementById("chatInput").addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
+/* ---------- chat composer (Astryx ChatComposer adaptation) ---------- */
+const compForm = document.getElementById("composer"), compInput = document.getElementById("chatInput"), compSend = document.getElementById("chatSend");
+function compSync() {
+  const empty = !compInput.value.trim();
+  compSend.classList.toggle("is-stop", busy);
+  compSend.disabled = !busy && empty;
+  compSend.setAttribute("aria-label", busy ? "وقف الرد" : "ابعت الرسالة");
+  compInput.style.height = "auto";
+  const h = Math.min(compInput.scrollHeight, 132);
+  compInput.style.height = h + "px";
+  compInput.style.overflowY = compInput.scrollHeight > 132 ? "auto" : "hidden";
+}
+function stopReply() { if (curCtl) { stoppedByUser = true; curCtl.abort(); } }
+compForm.addEventListener("submit", (e) => { e.preventDefault(); if (busy) stopReply(); else send(); });
+compInput.addEventListener("input", compSync);
+compInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy) send(); }
+});
+compSync();
 addMsg("أهلًا! أنا مساعدك. اسألني عن أي حاجة مش فاهمها في الدرس.", "bot");
 
 /* ---------- التنقل ---------- */
