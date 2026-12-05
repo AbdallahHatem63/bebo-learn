@@ -54,7 +54,7 @@ function cors(req, res) {
 }
 function bodyOf(req) { let b = req.body; if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { b = null; } } return b && typeof b === "object" ? b : {}; }
 
-const LOGO = "https://abdallahhatem63.github.io/bebo-learn/mail-logo.png";
+const LOGO = "https://bebo-learn.vercel.app/api/logo";
 function mailContent(purpose, code) {
   const reset = purpose === "reset";
   const subject = reset ? code + " هو رمز استعادة حسابك في نيكسورا" : code + " هو رمز تأكيد حسابك في نيكسورا";
