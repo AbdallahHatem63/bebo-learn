@@ -113,6 +113,14 @@
   .btn-solid{background:var(--ink);color:#000;border:0}
   .btn-solid:hover{box-shadow:0 0 28px rgba(255,255,255,.35)}
   footer{color:var(--ink3);font-size:13px;text-align:center;margin-top:56px}
+  .nx-out{direction:ltr;display:flex;align-items:center;justify-content:flex-start;width:44px;height:44px;background:#dc2626;border:0;border-radius:50%;cursor:pointer;position:relative;overflow:hidden;transition:all .2s;box-shadow:0 10px 15px -3px rgba(0,0,0,.3),0 4px 6px -4px rgba(0,0,0,.3);padding:0;color:#fff;font-family:inherit}
+  .nx-out-ic{display:flex;align-items:center;justify-content:center;width:100%;transition:all .3s}
+  .nx-out-ic svg{width:16px;height:16px}
+  .nx-out-tx{position:absolute;right:0;width:0;opacity:0;color:#fff;font-size:15px;font-weight:600;white-space:nowrap;transition:all .3s}
+  .nx-out:hover{width:128px;border-radius:8px}
+  .nx-out:hover .nx-out-ic{justify-content:flex-start;padding:0 12px;width:40%}
+  .nx-out:hover .nx-out-tx{opacity:1;width:60%;padding-right:10px;text-align:center}
+  .nx-out:active{transform:translate(4px,4px)}
 </style>
 
 <style id="x">
@@ -846,7 +854,9 @@ function renderProfile() {
       <div class="steps" style="margin-top:14px">${f.langs.map(([lid]) => `<a class="rm" href="#/l/${f.id}/${lid}" style="--ac:${f.c};opacity:1;animation:none;padding:12px 16px"><span class="info"><span class="lname" style="font-size:16px">${esc(LANGS[lid].name)}</span></span><span class="go">${langDone(lid)}/${LANGS[lid].lessons.length}${P.exams[vk(lid)] && P.exams[vk(lid)].passed ? " ✓" : ""}</span></a>`).join("")}</div></div>`
       : `<div class="card"><p>لسه ما اخترتش مجال.</p><a class="cta" href="#/">اختار مجالك ←</a></div>`}
     ${P.history.length ? `<h2 style="margin-top:28px">مجالات سابقة</h2>${P.history.slice().reverse().map((h) => `<div class="card hist"><b>${esc(h.name)}</b><span class="muted">خلّصت ${h.done} من ${h.total} درس · ${h.exams} امتحانات</span></div>`).join("")}` : ""}
-    <div style="margin-top:30px"><button class="btn" id="out">${sb ? "تسجيل الخروج" : "مسح البيانات"}</button></div>`;
+    <div style="margin-top:30px"><!-- From Uiverse.io by Jules-gitclerc - https://uiverse.io/Jules-gitclerc/quiet-donkey-50 -->
+    <!-- MIT License, Copyright (c) Jules-gitclerc (Surfy) -->
+    <button class="nx-out" id="out" type="button"><span class="nx-out-ic"><svg viewBox="0 0 512 512" fill="white"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></span><span class="nx-out-tx">${sb ? "تسجيل الخروج" : "مسح البيانات"}</span></button></div>`;
   const chg = document.getElementById("chgf"); if (chg) chg.addEventListener("click", confirmChange);
   document.getElementById("out").addEventListener("click", async () => {
     if (sb) { await flush(); await sb.auth.signOut(); user = null; P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; }
