@@ -268,6 +268,9 @@
   .composer-input::placeholder{color:var(--ink3)}
   .composer-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .composer-hint{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spk.busy{opacity:.65}
+  .spk.playing{color:var(--accent);border-color:rgba(124,245,198,.5)}
+  .spk.failed{color:#f87171;border-color:rgba(248,113,113,.5)}
   .composer-send{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;color:#04120d;background:linear-gradient(135deg,#7cf5c6,#38bdf8);transition:transform .18s ease,filter .18s ease,opacity .18s ease}
   .composer-send:disabled{opacity:.45;cursor:not-allowed}
   .composer-send:not(:disabled):hover{transform:scale(1.06)}
@@ -772,41 +775,89 @@ async function send() {
 }
 /* ---------- سماع رد المساعد ---------- */
 const TTS_PROXY = PROXY.replace("/chat", "/tts");
-let curAudio = null;
+let curAudio = null, curSrc = null, actx = null;
+function audioCtx() {
+  if (!actx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) { try { actx = new AC(); } catch (e) { actx = null; } }
+  }
+  if (actx && actx.state === "suspended") { try { actx.resume(); } catch (e) {} }
+  return actx;
+}
+function setSpk(btn, state, label) {
+  if (!btn) return;
+  btn.classList.remove("busy", "playing", "failed");
+  if (state) btn.classList.add(state);
+  btn.setAttribute("aria-busy", state === "busy" ? "true" : "false");
+  const sp = btn.querySelector("span");
+  if (sp && label) sp.textContent = label;
+}
+function stopAudio() {
+  if (curSrc) { try { curSrc.stop(); } catch (e) {} curSrc = null; }
+  if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
+  if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+}
 function speakText(text, btn) {
   const t = String(text || "").replace(/\s+/g, " ").trim();
   if (!t) return;
-  if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
-  if (window.speechSynthesis) window.speechSynthesis.cancel();
-  btn.classList.add("busy");
-  const done = () => btn.classList.remove("busy");
-  const tctl = new AbortController(), ttm = setTimeout(() => tctl.abort(), 8000);
-  fetch(TTS_PROXY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: tctl.signal, body: JSON.stringify({ text: t.slice(0, 900) }) })
-    .then((res) => {
-      if (!res.ok) throw new Error("tts");
-      const ct = res.headers.get("content-type") || "";
-      if (ct.indexOf("audio") === 0) return res.blob().then((b) => URL.createObjectURL(b));
-      return res.json().then((j) => {
-        if (!j || !j.audio) throw new Error("no audio");
-        return "data:" + (j.mime || "audio/wav") + ";base64," + j.audio;
-      });
+  stopAudio();
+  const ctx = audioCtx();               // unlock audio inside the click, before any await
+  const done = () => setSpk(btn, null, "اسمع");
+  setSpk(btn, "busy", "بيحضّر…");
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
+  fetch(TTS_PROXY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal, body: JSON.stringify({ text: t.slice(0, 900) }) })
+    .then((res) => { if (!res.ok) throw new Error("tts " + res.status); return res.arrayBuffer(); })
+    .then((buf) => {
+      if (!buf || buf.byteLength < 1000) throw new Error("no audio");
+      if (ctx && ctx.state === "running" && ctx.decodeAudioData) {
+        return ctx.decodeAudioData(buf.slice(0)).then((decoded) => new Promise((resolve, reject) => {
+          const src = ctx.createBufferSource();
+          src.buffer = decoded;
+          src.connect(ctx.destination);
+          curSrc = src;
+          let ended = false;
+          const finish = () => { if (ended) return; ended = true; curSrc = null; done(); };
+          src.onended = finish;
+          setSpk(btn, "playing", "بيتكلم");
+          try { src.start(0); } catch (e) { return reject(e); }
+          setTimeout(finish, (decoded.duration + 2) * 1000);
+          resolve();
+        }));
+      }
+      const url = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+      const a = new Audio(url);
+      curAudio = a;
+      a.addEventListener("ended", () => { curAudio = null; URL.revokeObjectURL(url); done(); });
+      setSpk(btn, "playing", "بيتكلم");
+      return a.play().catch((e) => { curAudio = null; URL.revokeObjectURL(url); throw e; });
     })
-    .then((url) => { curAudio = new Audio(url); curAudio.addEventListener("ended", done); return curAudio.play(); })
     .catch(() => browserSpeak(t, btn, done))
-    .finally(() => clearTimeout(ttm));
+    .finally(() => clearTimeout(tm));
 }
 function browserSpeak(t, btn, done) {
-  if (!window.speechSynthesis) { done(); btn.textContent = "الصوت مش متاح"; return; }
-  const u = new SpeechSynthesisUtterance(t);
-  const vs = window.speechSynthesis.getVoices() || [];
-  const ar = vs.filter((v) => /^ar/i.test(v.lang));
-  const eg = ar.filter((v) => /EG/i.test(v.lang));
-  const v = eg[0] || ar[0];
-  u.lang = v ? v.lang : "ar-EG";
-  if (v) u.voice = v;
-  u.rate = 1; u.pitch = 1;
-  u.onend = done; u.onerror = done;
-  window.speechSynthesis.speak(u);
+  const ss = window.speechSynthesis;
+  if (!ss) { setSpk(btn, "failed", "الصوت مش متاح"); return; }
+  const pick = () => {
+    const vs = ss.getVoices() || [];
+    const ar = vs.filter((v) => /^ar/i.test(v.lang));
+    const eg = ar.filter((v) => /EG|Egypt/i.test(v.lang + " " + v.name));
+    return eg[0] || ar[0] || null;
+  };
+  const start = () => {
+    const v = pick();
+    if (!v) { setSpk(btn, "failed", "مفيش صوت عربي على الجهاز"); return; }
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = v.lang; u.voice = v; u.rate = 1; u.pitch = 1;
+    setSpk(btn, "playing", "بيتكلم");
+    u.onend = done;
+    u.onerror = () => setSpk(btn, "failed", "الصوت مش متاح");
+    try { ss.speak(u); } catch (e) { setSpk(btn, "failed", "الصوت مش متاح"); }
+  };
+  if ((ss.getVoices() || []).length) return start();
+  let fired = false;
+  const once = () => { if (fired) return; fired = true; start(); };
+  if (ss.addEventListener) ss.addEventListener("voiceschanged", once, { once: true });
+  setTimeout(once, 900);
 }
 function addSpk(div) {
   const b = document.createElement("button");
