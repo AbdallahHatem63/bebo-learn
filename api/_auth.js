@@ -34,7 +34,7 @@ function ipLimited(ip, key, max, windowMs) {
 async function sb(path, opts = {}) {
   const r = await fetch(SB_URL + path, {
     ...opts,
-    headers: { apikey: SB_SERVICE, Authorization: "Bearer " + SB_SERVICE, "Content-Type": "application/json", Prefer: "return=representation", ...(opts.headers || {}) },
+    headers: { apikey: SB_SERVICE, ...(String(SB_SERVICE).startsWith("sb_") ? {} : { Authorization: "Bearer " + SB_SERVICE }), "Content-Type": "application/json", Prefer: "return=representation", ...(opts.headers || {}) },
   });
   const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
   return { ok: r.ok, status: r.status, json: j };
