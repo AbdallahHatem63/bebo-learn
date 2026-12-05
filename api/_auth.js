@@ -31,12 +31,15 @@ function ipLimited(ip, key, max, windowMs) {
   return arr.length > max;
 }
 
+let lastErr = null;
+const getLast = () => lastErr;
 async function sb(path, opts = {}) {
   const r = await fetch(SB_URL + path, {
     ...opts,
     headers: { apikey: SB_SERVICE, ...(String(SB_SERVICE).startsWith("sb_") ? {} : { Authorization: "Bearer " + SB_SERVICE }), "Content-Type": "application/json", Prefer: "return=representation", ...(opts.headers || {}) },
   });
   const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) lastErr = { p: path.split("?")[0], s: r.status, m: t.slice(0, 160) };
   return { ok: r.ok, status: r.status, json: j };
 }
 const userState = async (email) => { const r = await sb("/rest/v1/rpc/nx_user_state", { method: "POST", body: JSON.stringify({ p_email: email }) }); return r.ok && r.json && r.json[0] ? r.json[0] : null; };
@@ -98,4 +101,4 @@ async function sendMail(to, purpose, code) {
     return !!(r.ok && j && j.ok);
   } catch (e) { return false; }
 }
-export { sb, userState, cors, bodyOf, norm, validEmail, makeCode, normCode, hmac, safeEq, ipOf, ipLimited, sendMail, lockLeft, LADDER, TTL_MS, MAX_ATTEMPTS, MAX_SENDS_PER_HOUR, COOLDOWN_MS, DAILY_CAP, crypto };
+export { getLast, sb, userState, cors, bodyOf, norm, validEmail, makeCode, normCode, hmac, safeEq, ipOf, ipLimited, sendMail, lockLeft, LADDER, TTL_MS, MAX_ATTEMPTS, MAX_SENDS_PER_HOUR, COOLDOWN_MS, DAILY_CAP, crypto };
