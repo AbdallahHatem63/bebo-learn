@@ -317,7 +317,7 @@ function renderNewPass(o) {
 function renderSignup(err) {
   ctx = "";
   const web = !!sb;
-  app.innerHTML = `<div class="center"><div class="signup">
+  const innerHtml = `<div class="center"><div class="signup">
     <a class="logo" href="#/"><i></i>Nexora</a>
     <span class="badge">مجاني بالكامل</span>
     <h1>أهلًا بيك!<br><em>سجّل دخولك</em></h1>
@@ -343,6 +343,34 @@ function renderSignup(err) {
       <p>بنستخدم تسجيل الدخول (إيميل أو Google أو GitHub) عشان نحفظ اسمك وتقدمك في التعلّم بس. تفاصيل أكتر في <a href="privacy.html">سياسة الخصوصية</a>.</p>
     </section>
   </div></div>`;
+  const prevFocus = document.activeElement;
+  const oldM = document.getElementById("nxAuthModal"); if (oldM) oldM.remove();
+  const mount = document.createElement("div");
+  mount.className = "modal nx-authmodal";
+  mount.id = "nxAuthModal";
+  mount.innerHTML = '<div class="nx-authcard" role="dialog" aria-modal="true" aria-label="تسجيل الدخول أو إنشاء حساب">'
+    + '<button type="button" class="nx-authx" id="nxAuthClose" aria-label="إغلاق نافذة الدخول">×</button>' + innerHtml + '</div>';
+  document.body.appendChild(mount);
+  const closeAuth = function () {
+    const m = document.getElementById("nxAuthModal"); if (m) m.remove();
+    document.removeEventListener("keydown", authKeys, true);
+    if (prevFocus && prevFocus.focus && document.contains(prevFocus)) prevFocus.focus();
+  };
+  const authKeys = function (e) {
+    const m = document.getElementById("nxAuthModal"); if (!m) return;
+    if (e.key === "Escape") { e.preventDefault(); closeAuth(); return; }
+    if (e.key === "Tab") {
+      const f = [].slice.call(m.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea')).filter(function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  };
+  mount.addEventListener("mousedown", function (e) { if (e.target === mount) closeAuth(); });
+  document.addEventListener("keydown", authKeys, true);
+  const closeBtn = document.getElementById("nxAuthClose"); if (closeBtn) closeBtn.addEventListener("click", closeAuth);
+  const firstField = mount.querySelector("input,button.tab"); if (firstField) setTimeout(function () { firstField.focus(); }, 30);
   const oauth = async (provider) => {
     const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + location.pathname } });
     if (error) document.getElementById("err").textContent = "حصلت مشكلة في تسجيل الدخول، جرّب تاني.";
@@ -866,8 +894,13 @@ async function route() {
 /* ---------- الزوار: يشوفوا الواجهة واللغات والدروس، والفتح بعد تسجيل الدخول ---------- */
 function routeGuest(p) {
   ctx = "";
-  if (p[0] === "signin") return renderSignup();
-  if (p[0] === "signup") { renderSignup(); document.getElementById("tabUp")?.click(); return; }
+  if (p[0] === "signin" || p[0] === "signup") {
+    if (!document.querySelector("#app > section.nx-public")) renderPublic();
+    history.replaceState(null, "", "#/");
+    renderSignup();
+    if (p[0] === "signup") document.getElementById("tabUp")?.click();
+    return;
+  }
   if (p[0] === "f" && fieldOf(p[1])) return renderField(p[1]);
   if (p[0] === "pick" && fieldOf(p[1])) { history.replaceState(null, "", "#/f/" + p[1]); return renderField(p[1]); }
   if (p[0] === "l" && fieldOf(p[1]) && LANGS[p[2]]) {

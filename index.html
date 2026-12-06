@@ -38,7 +38,15 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="script" href="course-data.js">
 <style>
-    .nx-theme-fx{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden;display:grid;place-items:center}
+    .nx-authmodal{align-items:center}
+  .nx-authcard{position:relative;width:min(440px,100%);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px rgba(var(--b),.5);padding:24px 20px 20px;animation:nxAuthIn .22s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes nxAuthIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  .nx-authcard .center{min-height:0;display:block}
+  .nx-authcard .signup{max-width:none;padding:0}
+  .nx-authx{position:absolute;top:8px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+  .nx-authx:focus-visible{outline:2px solid var(--accentText);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){.nx-authcard{animation:none}}
+  .nx-theme-fx{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden;display:grid;place-items:center}
   .nx-theme-fx i{position:absolute;width:min(46vmin,220px);height:min(46vmin,220px);border-radius:50%;display:block;will-change:transform,opacity}
   .nx-theme-fx .nx-fx-sun{background:radial-gradient(circle at 50% 50%,#fcf4b9,#f8e664 62%,#f6c945);box-shadow:0 0 90px 30px rgba(248,230,100,.45);transform:translateY(0);opacity:1}
   .nx-theme-fx .nx-fx-moon{background:radial-gradient(circle at 38% 36%,#eaf6fb,#cce6ee 60%,#a6cad0);box-shadow:0 0 80px 24px rgba(206,232,240,.35);transform:translateY(-120vh);opacity:0}
