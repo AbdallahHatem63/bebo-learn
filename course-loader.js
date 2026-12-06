@@ -2,5 +2,5 @@
 (function(){
  let ready=null;
  function script(url){return new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>{s.remove();reject(Error('course load failed'));};document.head.appendChild(s);});}
- window.NXLoadHTML=()=>{if(!ready)ready=script('html-course.js?v=5').then(()=>script('lesson-locales.js?v=5')).then(()=>script('course-ui.js?v=5')).catch(e=>{ready=null;throw e;});return ready;};
+ window.NXLoadHTML=()=>{if(!ready)ready=script('html-course.js?v=5').then(()=>script('lesson-locales.js?v=5')).then(()=>script('dialect-text.js?v=5')).then(()=>script('course-ui.js?v=5')).catch(e=>{ready=null;throw e;});return ready;};
 })();
