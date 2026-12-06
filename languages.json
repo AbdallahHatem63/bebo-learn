@@ -70,6 +70,556 @@
    "site": false,
    "lessons": false,
    "machine": true
+  },
+  {
+   "code": "id",
+   "name": "Indonesian",
+   "native": "Bahasa Indonesia",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "pt",
+   "name": "Portuguese",
+   "native": "Português",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ru",
+   "name": "Russian",
+   "native": "Русский",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "hi",
+   "name": "Hindi",
+   "native": "हिन्दी",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "bn",
+   "name": "Bengali",
+   "native": "বাংলা",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "it",
+   "name": "Italian",
+   "native": "Italiano",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "nl",
+   "name": "Dutch",
+   "native": "Nederlands",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "pl",
+   "name": "Polish",
+   "native": "Polski",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "uk",
+   "name": "Ukrainian",
+   "native": "Українська",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ro",
+   "name": "Romanian",
+   "native": "Română",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "el",
+   "name": "Greek",
+   "native": "Ελληνικά",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "cs",
+   "name": "Czech",
+   "native": "Čeština",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "sv",
+   "name": "Swedish",
+   "native": "Svenska",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "da",
+   "name": "Danish",
+   "native": "Dansk",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "fi",
+   "name": "Finnish",
+   "native": "Suomi",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "no",
+   "name": "Norwegian",
+   "native": "Norsk",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "hu",
+   "name": "Hungarian",
+   "native": "Magyar",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "bg",
+   "name": "Bulgarian",
+   "native": "Български",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "sr",
+   "name": "Serbian",
+   "native": "Српски",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "hr",
+   "name": "Croatian",
+   "native": "Hrvatski",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "sk",
+   "name": "Slovak",
+   "native": "Slovenčina",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "he",
+   "name": "Hebrew",
+   "native": "עברית",
+   "dir": "rtl",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ja",
+   "name": "Japanese",
+   "native": "日本語",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ko",
+   "name": "Korean",
+   "native": "한국어",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "zh",
+   "name": "Chinese (Simplified)",
+   "native": "简体中文",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "zh-TW",
+   "name": "Chinese (Traditional)",
+   "native": "繁體中文",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "th",
+   "name": "Thai",
+   "native": "ไทย",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "vi",
+   "name": "Vietnamese",
+   "native": "Tiếng Việt",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ms",
+   "name": "Malay",
+   "native": "Bahasa Melayu",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "tl",
+   "name": "Filipino",
+   "native": "Filipino",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "sw",
+   "name": "Swahili",
+   "native": "Kiswahili",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ha",
+   "name": "Hausa",
+   "native": "Hausa",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "am",
+   "name": "Amharic",
+   "native": "አማርኛ",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ta",
+   "name": "Tamil",
+   "native": "தமிழ்",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "te",
+   "name": "Telugu",
+   "native": "తెలుగు",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "mr",
+   "name": "Marathi",
+   "native": "मराठी",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "gu",
+   "name": "Gujarati",
+   "native": "ગુજરાતી",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "pa",
+   "name": "Punjabi",
+   "native": "ਪੰਜਾਬੀ",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ne",
+   "name": "Nepali",
+   "native": "नेपाली",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "si",
+   "name": "Sinhala",
+   "native": "සිංහල",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "my",
+   "name": "Burmese",
+   "native": "မြန်မာ",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "km",
+   "name": "Khmer",
+   "native": "ខ្មែរ",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ps",
+   "name": "Pashto",
+   "native": "پښتو",
+   "dir": "rtl",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ku",
+   "name": "Kurdish",
+   "native": "Kurdî",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "az",
+   "name": "Azerbaijani",
+   "native": "Azərbaycanca",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "kk",
+   "name": "Kazakh",
+   "native": "Қазақша",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "uz",
+   "name": "Uzbek",
+   "native": "Oʻzbekcha",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ka",
+   "name": "Georgian",
+   "native": "ქართული",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "hy",
+   "name": "Armenian",
+   "native": "Հայերեն",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "af",
+   "name": "Afrikaans",
+   "native": "Afrikaans",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ca",
+   "name": "Catalan",
+   "native": "Català",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "lt",
+   "name": "Lithuanian",
+   "native": "Lietuvių",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "lv",
+   "name": "Latvian",
+   "native": "Latviešu",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "et",
+   "name": "Estonian",
+   "native": "Eesti",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "sl",
+   "name": "Slovenian",
+   "native": "Slovenščina",
+   "dir": "ltr",
+   "countries": "",
+   "site": false,
+   "lessons": false,
+   "machine": true
   }
  ]
 }
