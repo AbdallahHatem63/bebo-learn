@@ -588,7 +588,50 @@ const fieldLessons = (f) => f.langs.reduce((s, l) => s + LANGS[l[0]].lessons.len
 const langDone = (lid) => LANGS[lid].lessons.filter((_, i) => P.lessons[lk(lid, i)]).length;
 const fieldDone = (f) => f.langs.reduce((s, l) => s + langDone(l[0]), 0);
 const fieldExams = (f) => f.langs.filter((l) => P.exams[vk(l[0])] && P.exams[vk(l[0])].passed).length;
-const avatar = () => { const m = (user && user.user_metadata) || {}; const u = String(m.avatar_url || m.picture || ""); return /^https:\/\//.test(u) ? u : ""; };
+const avKey = () => "nx_avatar_" + ((user && user.id) || "local");
+const localAv = () => { try { const u = localStorage.getItem(avKey()) || ""; return /^data:image\/jpeg;base64,/.test(u) ? u : ""; } catch (e) { return ""; } };
+const avatar = () => { const l = localAv(); if (l) return l; const m = (user && user.user_metadata) || {}; const u = String(m.avatar_url || m.picture || ""); return /^https:\/\//.test(u) ? u : ""; };
+const hasCustomAv = () => !!(localAv() || (user && user.user_metadata && user.user_metadata.avatar_url));
+function shrinkImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const n = Math.min(img.width, img.height), c = document.createElement("canvas"); c.width = c.height = 256;
+      c.getContext("2d").drawImage(img, (img.width - n) / 2, (img.height - n) / 2, n, n, 0, 0, 256, 256);
+      URL.revokeObjectURL(url);
+      c.toBlob((b) => (b ? res(b) : rej(new Error("x"))), "image/jpeg", 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("x")); };
+    img.src = url;
+  });
+}
+const blobToDataUrl = (b) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); });
+async function setAvatar(file, say) {
+  if (!/^image\//.test(file.type)) return say("اختار ملف صورة.");
+  if (file.size > 10 * 1024 * 1024) return say("الصورة أكبر من 10MB، اختار صورة أصغر.");
+  say("بجهز الصورة...");
+  let blob; try { blob = await shrinkImage(file); } catch (e) { return say("معرفتش أقرا الصورة دي، جرّب غيرها."); }
+  const isTest = (() => { try { return localStorage.getItem("nx_test") === "1"; } catch (e) { return false; } })();
+  let saved = false;
+  if (!isTest && sb && user && user.id !== "nx-test") {
+    try {
+      const path = user.id + "/avatar.jpg";
+      const up = await sb.storage.from("avatars").upload(path, blob, { upsert: true, contentType: "image/jpeg", cacheControl: "3600" });
+      if (!up.error) {
+        const pub = sb.storage.from("avatars").getPublicUrl(path).data.publicUrl + "?v=" + Date.now();
+        const u = await sb.auth.updateUser({ data: { avatar_url: pub } });
+        if (!u.error) { if (u.data && u.data.user) user = u.data.user; try { localStorage.removeItem(avKey()); } catch (e) {} saved = true; }
+      }
+    } catch (e) {}
+  }
+  if (!saved) { try { localStorage.setItem(avKey(), await blobToDataUrl(blob)); } catch (e) { return say("مقدرتش أحفظ الصورة."); } flash = isTest || !sb ? "" : "الصورة اتحفظت على جهازك بس."; }
+  renderProfile();
+}
+async function removeAvatar() {
+  try { localStorage.removeItem(avKey()); } catch (e) {}
+  if (sb && user && user.id !== "nx-test") { try { await sb.storage.from("avatars").remove([user.id + "/avatar.jpg"]); const u = await sb.auth.updateUser({ data: { avatar_url: "" } }); if (u.data && u.data.user) user = u.data.user; } catch (e) {} }
+  renderProfile();
+}
 
 const isAuthed = () => !!(user || (!sb && P.name));
 
@@ -1063,6 +1106,7 @@ function renderProfile() {
     <div class="crumbs"><a class="back" href="#/">→ الرئيسية</a></div>
     <div class="prof"><div class="pav">${av ? `<img src="${esc(av)}" alt="">` : `<span class="ini big">${esc((P.name || "?").trim().charAt(0))}</span>`}</div>
       <div><h1>${esc(P.name)}</h1><p class="muted">${user && user.email ? esc(user.email) : "حساب على جهازك"}</p></div></div>
+    <div class="av-ctl" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 18px"><label class="btn" for="avFile" style="cursor:pointer">${hasCustomAv() ? "تغيير الصورة" : "رفع صورة"}</label><input id="avFile" type="file" accept="image/*" hidden>${hasCustomAv() ? `<button class="btn" id="avDel" type="button">إزالة الصورة</button>` : ""}<span class="muted" id="avMsg" style="font-size:13px">اختياري. لو ما رفعتش، بيظهر أول حرف من اسمك.</span></div>
     ${f ? `<div class="card" style="--ac:${f.c}"><div class="row"><div><span class="k">مجالك الحالي</span><h2 style="margin:2px 0 0">${f.name}</h2></div>
         <button class="btn" id="chgf">تغيير المجال</button></div>
       <div class="bar" style="margin:14px 0 6px"><i style="width:${Math.round(fieldDone(f) / fieldLessons(f) * 100)}%"></i></div>
@@ -1076,6 +1120,10 @@ function renderProfile() {
     <button class="nx-out" id="out" type="button"><span class="nx-out-ic"><svg viewBox="0 0 512 512" fill="white"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></span><span class="nx-out-tx">${sb ? "تسجيل الخروج" : "مسح البيانات"}</span></button></div>`;
   window.NXCountry?.mountProfile(document.getElementById("nxCountryProfile"), {user,sb,onSaved:()=>{}});
   const chg = document.getElementById("chgf"); if (chg) chg.addEventListener("click", confirmChange);
+  const avF = document.getElementById("avFile"), avM = document.getElementById("avMsg"), avD = document.getElementById("avDel");
+  if (flash === "الصورة اتحفظت على جهازك بس.") { avM.textContent = flash; flash = ""; }
+  avF.addEventListener("change", () => { if (avF.files[0]) setAvatar(avF.files[0], (m) => { avM.textContent = m; }); });
+  if (avD) avD.addEventListener("click", removeAvatar);
   document.getElementById("out").addEventListener("click", doLogout);
 }
 function confirmChange() {
