@@ -17,7 +17,7 @@
    "native": "Français",
    "dir": "ltr",
    "countries": "FR BE LU MC",
-   "site": false,
+   "site": true,
    "lessons": false,
    "machine": true
   },
