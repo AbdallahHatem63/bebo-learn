@@ -8,4 +8,6 @@
  window.NXLoadCSS=()=>{if(!cssReady)cssReady=script('css-course.js?v=1').then(()=>script('css-course-ui.js?v=1')).catch(e=>{cssReady=null;throw e;});return cssReady;};
  let jsReady=null;
  window.NXLoadJS=()=>{if(!jsReady)jsReady=script('js-course.js?v=1').then(()=>script('js-course-ui.js?v=1')).catch(e=>{jsReady=null;throw e;});return jsReady;};
+ let reactReady=null;
+ window.NXLoadReact=()=>{if(!reactReady)reactReady=script('react-course.js?v=1').then(()=>script('react-course-ui.js?v=1')).catch(e=>{reactReady=null;throw e;});return reactReady;};
 })();
