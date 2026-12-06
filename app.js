@@ -1171,6 +1171,6 @@ async function init() {
 })();
 /* the editor is 10KB and only needed on demand: fetch it after the page is idle so its floating button is always there */
 window.addEventListener("load", function () {
-  var go = function () { try { window.NXLoadEditor(); } catch (e) {} };
+  var go = function () { try { window.NXLoadEditor(); } catch (e) {} var u = document.createElement("script"); u.src = "autoupdate.js?v=1"; document.head.appendChild(u); };
   if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 2500);
 });
