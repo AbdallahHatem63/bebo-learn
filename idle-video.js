@@ -3,16 +3,18 @@
    and disappears on the first sign of life. The clip is never requested before that: the <video>
    element is built at show time with preload="none", so it costs nothing on first paint or PageSpeed.
 
-   Clip: "Abstract Blue Particles on Dark Background" — Pexels (https://www.pexels.com/video/abstract-blue-particles-on-dark-background-29919008/)
-   Pexels License: free to use, including commercially, no attribution required. Trimmed to 10s and
-   re-encoded at 1280x720 / CRF 31 (1.6 MB) for this site. */
+   Clip: "Dynamic Futuristic Digital Wave Patterns" — Pexels, video 34645116
+   https://www.pexels.com/video/dynamic-futuristic-digital-wave-patterns-34645116/
+   Pexels License: free for personal and commercial use, no attribution required.
+   Trimmed to 12s and re-encoded at 1920x1080 (H.264 CRF 20 = 4.6 MB, VP9 CRF 33 = 3.7 MB). */
 (function () {
   "use strict";
   var IDLE_MS = 60000;
   var FADE_MS = 500;
   var THROTTLE_MS = 200;
-  var MP4 = "media/idle-particles.mp4";
-  var POSTER = "media/idle-particles.jpg";
+  var WEBM = "media/idle-1080.webm";
+  var MP4 = "media/idle-1080.mp4";
+  var POSTER = "media/idle-1080.jpg";
   var layer = null, video = null, timer = null, lastEvent = 0;
   var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
@@ -53,7 +55,12 @@
       video.setAttribute("playsinline", "");
       video.setAttribute("disablepictureinpicture", "");
       video.setAttribute("tabindex", "-1");
-      video.src = MP4; /* the only place the clip is ever requested */
+      /* the only place the clip is ever requested */
+      [["video/webm", WEBM], ["video/mp4", MP4]].forEach(function (s) {
+        var src = document.createElement("source");
+        src.type = s[0]; src.src = s[1];
+        video.appendChild(src);
+      });
       layer.appendChild(video);
       var p = video.play();
       if (p && p.catch) p.catch(function () {});
