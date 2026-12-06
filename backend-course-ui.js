@@ -4,7 +4,7 @@
  if (!C) return;
  const number = n => new Intl.NumberFormat("ar-EG").format(n);
  const taskCount = C.lessons.reduce((n, l) => n + l.tasks.length, 0);
- LANGS.backend = { ...LANGS.backend, v: 1, lessons: C.lessons.map(l => [l.title, l.sections.map(s => s.join('\n')).join('\n'), l.code, l.tasks[0].prompt]), courseTitle: C.title };
+ LANGS.backend = { ...LANGS.backend, name: (LANGS.backend && LANGS.backend.name) || "Backend · Node وExpress وSQL", v: 1, lessons: C.lessons.map(l => [l.title, l.sections.map(s => s.join('\n')).join('\n'), l.code, l.tasks[0].prompt]), courseTitle: C.title };
  QUIZ.backend = C.lessons.map(l => l.questions);
 
  function shell(fid, body) {
