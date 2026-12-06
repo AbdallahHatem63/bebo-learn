@@ -20,5 +20,5 @@
 .nx-editor.full .nx-ed-grid{flex:1}
 body.editor-full{overflow:hidden}
 /* floating editor button: opposite corner from the chat button */
-.nx-ed-fab#nxEditorFab{left:auto;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;border:0;color:#042b2b;background:linear-gradient(135deg,#7cf5c6,#38bdf8);font:bold 19px monospace;box-shadow:0 8px 30px #38bdf840;z-index:49}
-@media(max-width:700px){.nx-ed-fab#nxEditorFab{left:auto;right:14px;bottom:14px;width:54px;height:54px}}
+
+@media(max-width:700px){}
