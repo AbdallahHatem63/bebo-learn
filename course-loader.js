@@ -6,4 +6,6 @@
 
  let cssReady=null;
  window.NXLoadCSS=()=>{if(!cssReady)cssReady=script('css-course.js?v=1').then(()=>script('css-course-ui.js?v=1')).catch(e=>{cssReady=null;throw e;});return cssReady;};
+ let jsReady=null;
+ window.NXLoadJS=()=>{if(!jsReady)jsReady=script('js-course.js?v=1').then(()=>script('js-course-ui.js?v=1')).catch(e=>{jsReady=null;throw e;});return jsReady;};
 })();
