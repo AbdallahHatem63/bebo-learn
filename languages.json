@@ -47,8 +47,8 @@
    "native": "اردو",
    "dir": "rtl",
    "countries": "PK",
-   "site": false,
-   "lessons": false,
+   "site": true,
+   "lessons": true,
    "machine": true
   },
   {
