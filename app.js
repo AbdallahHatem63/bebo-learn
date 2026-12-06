@@ -3,7 +3,7 @@ window.NXLoadEditor = function () {
   if (window.__nxEdP) return window.__nxEdP;
   window.__nxEdP = new Promise(function (res, rej) {
     var s = document.createElement("script");
-    s.src = "code-editor.js?v=7";
+    s.src = "code-editor.js?v=8";
     s.onload = function () { res(); };
     s.onerror = function () { window.__nxEdP = null; rej(new Error("editor")); };
     document.head.appendChild(s);
