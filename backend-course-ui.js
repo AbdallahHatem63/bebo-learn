@@ -1,6 +1,7 @@
 /* واجهة كورس الباك إند: نفس نمط course-ui.js بتاع HTML، وبتشتغل مع NX_BACKEND_COURSE. */
 (function(){
  const C = window.NX_BACKEND_COURSE;
+ C.sources = (C.sources || []).map(function (s) { return Array.isArray(s) ? s : [s.label || s.name || s.title || "", s.url || ""]; });
  if (!C) return;
  const number = n => new Intl.NumberFormat("ar-EG").format(n);
  const taskCount = C.lessons.reduce((n, l) => n + l.tasks.length, 0);
