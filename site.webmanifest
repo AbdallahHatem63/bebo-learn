@@ -1,6 +1,6 @@
 {
- "name": "Nexora",
- "short_name": "Nexora",
+ "name": "نيكسورا",
+ "short_name": "نيكسورا",
  "description": "تعلم البرمجة من الصفر مجانًا بالعربي، بدروس قصيرة وأسئلة وامتحانات.",
  "start_url": "./",
  "scope": "./",
@@ -10,6 +10,18 @@
  "background_color": "#080c18",
  "theme_color": "#080c18",
  "icons": [
+  {
+   "src": "icon-16.png",
+   "sizes": "16x16",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-32.png",
+   "sizes": "32x32",
+   "type": "image/png",
+   "purpose": "any"
+  },
   {
    "src": "icon-192.png",
    "sizes": "192x192",
