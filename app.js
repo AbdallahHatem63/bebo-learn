@@ -926,7 +926,7 @@ async function init() {
     route();
     return;
   }
-  app.innerHTML = '<div class="center"><p class="muted" style="text-align:center">جارِ التحميل...</p></div>';
+  /* keep the static hero painted while the session restores: no blank frame, no second hero render */
   try { if (isWeb()) await window.NXSupabase(); } catch (e) {}
   if (isWeb() && window.supabase) {
     try {
