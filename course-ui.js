@@ -3,7 +3,7 @@
  const C=window.NX_HTML_PART1;
  LANGS.html={...LANGS.html,v:4,lessons:C.lessons.map(l=>[l.title,l.sections.map(s=>s.join('\n')).join('\n'),l.code,l.tasks[0].prompt]),partTitle:C.title};
  QUIZ.html=C.lessons.map(l=>l.questions);
- function shell(fid,body){const f=fieldOf(fid);return `${nav()}<div class="foundation" style="--ac:${f.c}">${body}</div>`;}
+ function shell(fid,body){const f=fieldOf(fid);return `${nav()}<div class="foundation" data-nx-content dir="rtl" lang="ar-EG" style="--ac:${f.c}">${body}</div>`;}
  function back(fid){return `<div class="crumbs"><a class="back" href="#/l/${fid}/html">→ خطة الجزء الأول</a></div>`;}
  function code(s){return `<pre class="study-code" dir="ltr"><code>${esc(s)}</code></pre>`;}
  function sources(){return `<details class="study-card"><summary>مراجع الجزء للقراءة الإضافية</summary><p>الشرح مكتوب للمبتدئ هنا، والمراجع دي للتأكد والتوسع، مش مطلوب تخلصها قبل ما تبدأ.</p>${C.sources.map(([n,u])=>`<p><a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a></p>`).join('')}</details>`;}
