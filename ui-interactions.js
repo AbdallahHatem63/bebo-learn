@@ -13,7 +13,7 @@
  window.nxMenuOpen=()=>{begin('menu');original.menuOpen();};
  window.nxMenuClose=()=>{if(surface==='menu')close();else original.menuClose();};
  const menuClose=document.createElement('button');menuClose.type='button';menuClose.className='btn nx-menu-close';menuClose.textContent='إغلاق القائمة ×';menuClose.setAttribute('aria-label','إغلاق القائمة');menu.prepend(menuClose);
- bot.setAttribute('role','dialog');bot.setAttribute('aria-modal','true');bot.setAttribute('aria-label','المساعد الذكي');fab.setAttribute('aria-controls','panel');edFab.setAttribute('aria-controls','nxEditorDialog');editor.id='nxEditorDialog';
+ if(bot){bot.setAttribute('role','dialog');bot.setAttribute('aria-modal','true');bot.setAttribute('aria-label','المساعد الذكي');}if(fab)fab.setAttribute('aria-controls','panel');if(edFab)edFab.setAttribute('aria-controls','nxEditorDialog');if(editor)editor.id='nxEditorDialog';
  document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('#nxEditorFab')){e.preventDefault();e.stopImmediatePropagation();NXEditor.open();return;}
   if(t.closest('#nxEdClose')){e.preventDefault();e.stopImmediatePropagation();NXEditor.close();return;}
