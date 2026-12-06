@@ -1,0 +1,26 @@
+{
+  "available": [
+    "ar-eg"
+  ],
+  "sourceLocale": "ar-eg",
+  "sourceFingerprint": "06e770fafd524141591b074edaded39cadfe39baed35a62801c85dc5db1940e2",
+  "courseVersion": 5,
+  "lessonKeys": [
+    "html-v4/0",
+    "html-v4/1",
+    "html-v4/2",
+    "html-v4/3",
+    "html-v4/4",
+    "html-v4/5",
+    "html-v4/6",
+    "html-v4/7",
+    "html-v4/8",
+    "html-v4/9",
+    "html-v4/10",
+    "html-v4/11",
+    "html-v4/12",
+    "html-v4/13",
+    "html-v5/lesson-15",
+    "html-v5/lesson-16"
+  ]
+}

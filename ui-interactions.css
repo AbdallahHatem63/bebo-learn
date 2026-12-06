@@ -1,0 +1,20 @@
+/* Stable tool positions and one visible interactive surface. */
+#fab{left:auto;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;z-index:90}
+#nxEditorFab{left:auto;right:max(16px,env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom));width:56px;height:56px;z-index:90}
+#panel{left:auto;right:16px;top:auto;bottom:calc(88px + env(safe-area-inset-bottom));width:min(410px,calc(100vw - 32px));height:min(580px,calc(100dvh - 112px));max-height:calc(100dvh - 32px);z-index:210;transform-origin:bottom right}
+#panel:not(.open){visibility:hidden}
+.nx-tool-scrim{position:fixed;inset:0;background:#0009;z-index:200;backdrop-filter:blur(3px)}
+.nx-tool-scrim[hidden]{display:none!important}
+.nx-editor{z-index:210;box-sizing:border-box;max-height:calc(100dvh - 32px)}
+.nx-ed-head{position:sticky;top:-1px;z-index:2;background:#101820;padding:4px 0 10px;flex:none}
+.nx-ed-head #nxEdClose{min-width:90px;min-height:44px}
+.nx-menu-close{margin:0 0 14px;align-self:flex-start;min-height:44px}
+.nx-surface-open{overflow:hidden}
+body.nx-surface-open #nxEditorFab,body.nx-surface-open #fab{visibility:hidden;pointer-events:none}
+.nxb-menu{z-index:221}.nxb-scrim{z-index:220}
+#panel .ph{flex:none}#pclose{min-width:44px;min-height:44px}
+#app{padding-bottom:170px}
+button,a,input,textarea,select{touch-action:manipulation}
+@media(max-width:700px){.nx-editor{max-height:calc(100dvh - 16px)}#panel{right:8px;width:calc(100vw - 16px);bottom:8px;height:calc(100dvh - 16px);max-height:none}.nx-ed-tools .btn{min-height:42px}.nx-ed-source textarea{min-height:200px;height:220px}.nx-ed-result iframe{min-height:230px}.nx-ed-head{top:-1px}.nx-editor{padding:12px}}
+@media(prefers-reduced-motion:reduce){.nx-editor,#panel,.nxb-menu{animation:none;transition:none}}
+.nx-editor>*{flex-shrink:0}.nx-ed-grid{flex:1 0 auto}.nx-ed-status{line-height:1.8;overflow-wrap:anywhere}
