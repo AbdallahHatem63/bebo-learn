@@ -252,7 +252,7 @@
 .about{margin-top:28px;padding:18px 18px 6px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);text-align:right}.about h2{font-size:18px;margin:0 0 8px}.about p{color:var(--ink2,#a1a1aa);font-size:14px;line-height:1.9;margin:0 0 12px}.about a{color:#7cf5c6;text-decoration:underline}
 </style>
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://dyuhpapzvwoelzlnjddn.supabase.co https://bebo-learn.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://dyuhpapzvwoelzlnjddn.supabase.co https://bebo-learn.vercel.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <!--
@@ -491,12 +491,13 @@
     .nxp-pill.spin .nxp-sp{animation:none;border-top-color:#38bdf8}
   }
 </style>
+<link rel="stylesheet" href="course-ui.css?v=1">
 </head>
 <body>
 <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
-<div class="wrap" id="app"></div>
-<noscript><div style="padding:40px;text-align:center;color:#fff"><h1>تعلم البرمجة للمبتدئين مجانًا - بيبو تك</h1><p>تعلم HTML وCSS وJavaScript وبرمجة للمبتدئين خطوة خطوة بالعربي. فعّل JavaScript عشان تدخل الموقع.</p></div><div style="max-width:900px;margin:0 auto;padding:0 20px 60px;color:#e8e8ea;font-family:system-ui,-apple-system,sans-serif"><h2 style="margin:0 0 12px">المجالات واللغات والدروس</h2><ul style="line-height:1.9"><li><strong>تطوير الويب</strong> — مواقع ومتاجر أونلاين<ul><li><strong>HTML</strong> — 26 درس<ul><li>يعني إيه HTML</li><li>هيكل الصفحة و DOCTYPE</li><li>الخصائص والعناصر الفاضية</li><li>التعليقات والمسافات</li><li>العناوين من h1 لـ h6</li><li>الفقرات والنص</li><li>تنسيق النص: قوي ومهم</li><li>اللينكات: a و href</li><li>الصور: img و alt</li><li>المسارات والملفات</li><li>القوائم: ul و ol و dl</li><li>الجداول</li><li>div و span: التجميع</li><li>العناصر الدلالية</li><li>الفورم: أول حاجة تفاعلية</li><li>أنواع الـ input</li><li>textarea و select و button</li><li>التحقق قبل الإرسال</li><li>الصوت والفيديو</li><li>iframe: صفحة جوه صفحة</li><li>head و meta: معلومات مش بتظهر</li><li>الكيانات: رموز مش بتتكتب عادي</li><li>إمكانية الوصول</li><li>HTML5 APIs: حاجات جاهزة</li><li>SEO: الصفحة تظهر في جوجل</li><li>المشروع الأخير: صفحة كاملة</li></ul></li><li><strong>CSS</strong> — 19 درس<ul><li>إيه هو CSS وإزاي تربطه</li><li>المحددات: إزاي تختار العنصر</li><li>الألوان والخلفيات</li><li>الخطوط والنصوص</li><li>البوكس موديل</li><li>الوحدات: px و rem و %</li><li>display: block و inline و none</li><li>position: التحكم في المكان</li><li>Flexbox: ترتيب في سطر</li><li>Grid: شبكة كاملة</li><li>الحدود والظلال والزوايا</li><li>transition و animation</li><li>الحالات: :hover و :focus وغيرها</li><li>::before و ::after</li><li>الوراثة والأولوية</li><li>المتغيرات (custom properties)</li><li>الموبايل: media queries</li><li>صور ووسائط متجاوبة</li><li>تنظيم الكود وأفضل الممارسات</li></ul></li><li><strong>JavaScript</strong> — 6 درس<ul><li>المتغيرات</li><li>أنواع البيانات</li><li>الشروط if/else</li><li>اللوبس</li><li>الدوال</li><li>التعامل مع الصفحة</li></ul></li><li><strong>React</strong> — 4 درس<ul><li>يعني إيه React</li><li>الكومبوننت و JSX</li><li>الـ Props</li><li>الـ State</li></ul></li><li><strong>SQL</strong> — 5 درس<ul><li>إيه هي قاعدة البيانات</li><li>إضافة وقراءة</li><li>الفلترة بـ WHERE</li><li>التعديل والمسح</li><li>ربط الجداول JOIN</li></ul></li><li><strong>Node.js</strong> — 4 درس<ul><li>تشغيل JavaScript برّه المتصفح</li><li>الحزم npm</li><li>أول سيرفر</li><li>Express</li></ul></li></ul></li><li><strong>تطبيقات الموبايل</strong> — أندرويد وآيفون<ul><li><strong>Dart</strong> — 4 درس<ul><li>المتغيرات</li><li>الدوال</li><li>القوائم والشروط</li><li>الكلاسات</li></ul></li><li><strong>Flutter</strong> — 4 درس<ul><li>التنزيل وأول تطبيق</li><li>الـ Widgets</li><li>Column وRow</li><li>الحالة (State)</li></ul></li><li><strong>Kotlin</strong> — 4 درس<ul><li>المتغيرات</li><li>الدوال</li><li>الأمان من null</li><li>الكلاسات وأندرويد</li></ul></li><li><strong>Swift</strong> — 4 درس<ul><li>المتغيرات</li><li>الـ Optionals</li><li>الدوال</li><li>SwiftUI</li></ul></li></ul></li><li><strong>الأنظمة التقيلة</strong> — برامج الكمبيوتر والأنظمة<ul><li><strong>C</strong> — 5 درس<ul><li>أول برنامج</li><li>المتغيرات والأنواع</li><li>الإدخال والشروط</li><li>اللوبس والدوال</li><li>المؤشرات (Pointers)</li></ul></li><li><strong>C++</strong> — 4 درس<ul><li>أول برنامج</li><li>المتغيرات والـ vector</li><li>الكلاسات</li><li>المراجع والمؤشرات</li></ul></li><li><strong>Rust</strong> — 4 درس<ul><li>التنزيل وأول مشروع</li><li>المتغيرات</li><li>الملكية (Ownership)</li><li>الدوال وmatch</li></ul></li><li><strong>C#</strong> — 4 درس<ul><li>أول برنامج</li><li>المتغيرات</li><li>الدوال</li><li>الكلاسات</li></ul></li><li><strong>Python</strong> — 5 درس<ul><li>أول برنامج</li><li>الشروط</li><li>القوائم واللوبس</li><li>الدوال</li><li>إدخال المستخدم</li></ul></li></ul></li><li><strong>الألعاب</strong> — جيمز موبايل وكمبيوتر<ul><li><strong>C#</strong> — 4 درس<ul><li>أول برنامج</li><li>المتغيرات</li><li>الدوال</li><li>الكلاسات</li></ul></li><li><strong>Unity</strong> — 4 درس<ul><li>التنزيل وأول مشروع</li><li>الأوبجكتس والمكونات</li><li>أول سكريبت: الحركة</li><li>جمع العملات</li></ul></li><li><strong>C++</strong> — 4 درس<ul><li>أول برنامج</li><li>المتغيرات والـ vector</li><li>الكلاسات</li><li>المراجع والمؤشرات</li></ul></li><li><strong>GDScript</strong> — 4 درس<ul><li>التنزيل والنودز</li><li>المتغيرات والدوال</li><li>حرّك اللاعب</li><li>الإشارات (Signals)</li></ul></li></ul></li></ul></div></noscript>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "اللغات المتاحة", "numberOfItems": 17, "itemListElement": [{"@type": "Course", "position": 1, "name": "HTML", "description": "HTML — 26 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 2, "name": "CSS", "description": "CSS — 19 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 3, "name": "JavaScript", "description": "JavaScript — 6 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 4, "name": "React", "description": "React — 4 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 5, "name": "SQL", "description": "SQL — 5 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 6, "name": "Node.js", "description": "Node.js — 4 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 7, "name": "Python", "description": "Python — 5 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 8, "name": "Dart", "description": "Dart — 4 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 9, "name": "Flutter", "description": "Flutter — 4 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 10, "name": "Kotlin", "description": "Kotlin — 4 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 11, "name": "Swift", "description": "Swift — 4 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 12, "name": "C", "description": "C — 5 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 13, "name": "C++", "description": "C++ — 4 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 14, "name": "Rust", "description": "Rust — 4 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 15, "name": "C#", "description": "C# — 4 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 16, "name": "Unity", "description": "Unity — 4 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}, {"@type": "Course", "position": 17, "name": "GDScript", "description": "GDScript — 4 درس بالعربي للمبتدئين", "inLanguage": "ar", "provider": {"@type": "Organization", "name": "Bebo Tech"}}]}</script>
+<div class="wrap" id="app"><section class="nx-public"><span class="badge">Nexora · نيكسورا</span><h1>أول خطوة في البرمجة،<br><em>بفهم وراحة.</em></h1><p>نيكسورا منصة مجانية لتعلم البرمجة بالعربي، من Bebo Tech (بيبو تك). بتساعدك تختار مسارك وتتعلم خطوة خطوة، بشرح وأمثلة وتمارين ومشاريع وأسئلة مراجعة، بدل حفظ أوامر من غير فهم.</p><div class="study-actions"><a class="cta" href="#/signup">اعمل حساب وابدأ ←</a><a class="btn" href="#/signin">عندك حساب؟ ادخل</a></div><div class="nx-public-grid"><section class="study-card"><h2>بداية واضحة</h2><p>نموذجنا الجديد هو الجزء الأول من HTML: من إنشاء أول ملف، لبناء موقع محتوى من صفحتين. كل درس يقولك هتتعلم إيه، تجرّب إزاي، وتتأكد من شغلك إزاي.</p></section><section class="study-card"><h2>اتعلم بإيدك</h2><p>أمثلة قابلة للتجربة، وتمارين بتلميحات وحلول مرجعية، ومشروع ومراجعة وامتحان. المحرر بيفتح في نافذة جوه الموقع عشان تجرب الكود وتشوف النتيجة.</p></section><section class="study-card"><h2>تقدمك له مكان</h2><p>تسجيل الدخول بيخلي تقدمك الدراسي محفوظًا على حسابك وتقدر ترجعله. ملفات التدريب وكود المحرر مش بيتحفظوا تلقائيًا، نزّل شغلك عندك.</p></section><section class="study-card"><h2>توقعات صريحة</h2><p>الجزء الأول أساس، مش وعد بالاحتراف من كورس واحد. بنعيد بناء المحتوى جزء جزء، والأجزاء التالية لسه قيد الإعداد والمراجعة.</p></section></div><section class="study-card"><h2>مين بيبو تك؟</h2><p>Bebo Tech (بيبو تك) هي علامة مشروعات عبدالله حاتم (بيبو)، ومنها نيكسورا. هدف نيكسورا تقديم بداية مفهومة وعملية لتعلم البرمجة. الدروس الكاملة والتقدم والامتحانات بتفتح بعد تسجيل الدخول.</p><p><a href="https://bebo-tech.vercel.app/" target="_blank" rel="noopener">اعرف أكثر عن Bebo Tech ↗</a> · <a href="privacy.html">سياسة الخصوصية</a></p></section><section class="study-card"><h2>هتبدأ إزاي؟</h2><ol><li>اعمل حساب أو سجل دخولك.</li><li>اختار مجالك وافتح HTML لو بتبدأ في الويب.</li><li>امشِ درسًا درسًا، اكتب الكود، وابنِ المشروع قبل الامتحان.</li></ol><div class="study-actions"><a class="btn btn-solid" href="#/signup">إنشاء حساب مجاني</a><a class="btn" href="#/signin">تسجيل الدخول</a></div></section></section></div>
+<noscript><div class="wrap"><p>فعّل JavaScript لإنشاء حساب وفتح الدروس والمحرر. نيكسورا منصة مجانية لتعلم البرمجة من Bebo Tech.</p><a href="privacy.html">سياسة الخصوصية</a></div></noscript>
+
 <button class="fab" id="fab" aria-label="المساعد الذكي"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></button>
 <div class="panel" id="panel">
   <div class="ph"><div>المساعد الذكي<small>اسأل أي حاجة</small></div><button id="pclose" aria-label="إغلاق">×</button></div>
@@ -602,6 +603,7 @@ async function afterAuth() {
   user = data.session ? data.session.user : null;
   if (!user) return;
   await loadP();
+  await window.NXCountry?.applyLocale(sb);
   location.hash = "#/";
   route();
 }
@@ -661,7 +663,7 @@ function renderCode(o) {
     <button type="button" class="linkbtn" id="back">رجوع</button>`);
   const er = document.getElementById("err"), inp = document.getElementById("vCode"), rs = document.getElementById("resend"), go = document.getElementById("cGo"), ex = document.getElementById("exp");
   let lockUntil = o.lockUntil || 0, codeUntil = o.codeUntil || 0, t = 60;
-  const save = () => { if (lockUntil > Date.now() || codeUntil > Date.now()) pendSet({ purpose: o.purpose, email: o.email, first: o.first, last: o.last, lockUntil, codeUntil }); else pendClear(); };
+  const save = () => { if (lockUntil > Date.now() || codeUntil > Date.now()) pendSet({ purpose: o.purpose, email: o.email, first: o.first, last: o.last, country:o.country, lockUntil, codeUntil }); else pendClear(); };
   const locked = () => lockUntil > Date.now();
   const setLocked = (wait) => {
     lockUntil = Date.now() + wait * 1000; save();
@@ -676,7 +678,7 @@ function renderCode(o) {
   document.getElementById("back").addEventListener("click", () => { clearInterval(lockTimer); if (!locked()) pendClear(); renderSignup(); });
   rs.addEventListener("click", async () => {
     er.style.color = ""; if (!locked()) er.textContent = "";
-    const r = await authCall("auth-start", reset ? { purpose: "reset", email: o.email } : { purpose: "signup", email: o.email, password: o.password, first: o.first || "x", last: o.last || "x" });
+    const r = await authCall("auth-start", reset ? { purpose: "reset", email: o.email } : { purpose: "signup", email: o.email, password: o.password, first: o.first || "x", last: o.last || "x", country: o.country });
     if (!r.ok) {
       if (r.error === "locked") return setLocked(r.wait || 300);
       if (waitErr(r)) { t = r.wait; tick(); return waitRender(er, r); }
@@ -719,7 +721,7 @@ function pendRestore() {
   if (pendTried) return false; pendTried = true;
   const p = pendGet(); if (!p || !p.email) return false;
   if (!(p.lockUntil > Date.now() || p.codeUntil > Date.now())) { pendClear(); return false; }
-  renderCode({ purpose: p.purpose, email: p.email, first: p.first, last: p.last, lockUntil: p.lockUntil, codeUntil: p.codeUntil });
+  renderCode({ purpose: p.purpose, email: p.email, first: p.first, last: p.last, country:p.country, lockUntil: p.lockUntil, codeUntil: p.codeUntil });
   return true;
 }
 function renderReset() {
@@ -766,6 +768,7 @@ function renderSignup(err) {
     <p class="sub">${web ? "ادخل بحسابك عشان تقدمك يتحفظ على السيرفر وتكمل من أي جهاز." : "افتح الموقع من الرابط الأونلاين عشان تسجل بحسابك. دلوقتي تقدر تكمل على جهازك بس."}</p>
     ${web ? `<div class="tabs"><button class="tab on" id="tabIn">تسجيل الدخول</button><button class="tab" id="tabUp">إنشاء حساب</button></div>
     <form id="mailForm" class="mailform" novalidate>
+      <div id="mCountry"></div>
       <div id="mNames" class="namerow" style="display:none"><input type="text" id="mFirst" class="big" placeholder="الاسم الأول" maxlength="30" autocomplete="given-name"><input type="text" id="mLast" class="big" placeholder="الاسم الثاني" maxlength="30" autocomplete="family-name"></div>
       <input type="email" id="mMail" class="big" placeholder="الإيميل" autocomplete="email" dir="ltr">
       <input type="password" id="mPass" class="big" placeholder="كلمة السر (٦ حروف على الأقل)" autocomplete="current-password" dir="ltr">
@@ -791,6 +794,7 @@ function renderSignup(err) {
   let mode = "in";
   const setMode = (m) => {
     mode = m;
+    window.NXCountry?.mountSignup(document.getElementById("mCountry"), {mode:m});
     const up = m === "up";
     document.getElementById("tabIn").classList.toggle("on", !up);
     document.getElementById("tabUp").classList.toggle("on", up);
@@ -813,10 +817,12 @@ function renderSignup(err) {
     btn.disabled = true; er.textContent = "";
     try {
       if (mode === "up") {
-        const r = await authCall("auth-start", { purpose: "signup", email, password: pass, first, last });
+        const country=window.NXCountry?.getSignupCountry();
+        if(!country){btn.disabled=false;er.textContent="اختار دولتك الأول.";return;}
+        const r = await authCall("auth-start", { purpose: "signup", email, password: pass, first, last, country });
         if (!r.ok) { btn.disabled = false; if (r.error === "locked") return lockShow(er, Date.now() + (r.wait || 300) * 1000, waitLabel(r.wait || 300)); if (waitErr(r)) return waitRender(er, r); er.textContent = authErr(r.error); return; }
         btn.disabled = false;
-        return renderCode({ purpose: "signup", email, password: pass, first, last });
+        return renderCode({ purpose: "signup", email, password: pass, first, last, country });
       } else {
         const { error } = await sb.auth.signInWithPassword({ email, password: pass });
         if (error) throw error;
@@ -874,13 +880,14 @@ function renderField(fid) {
         <span class="order" style="${ex ? "background:var(--ac);color:#000" : ""}">${ex ? "✓" : i + 1}</span>
         <span class="info"><span class="lname">${esc(LANGS[lid].name)}</span><span class="why">${why}</span>
           <span class="bar"><i style="width:${Math.round(d / n * 100)}%"></i></span></span>
-        <span class="go">${d}/${n}</span></a>`;
+        <span class="go">${d}/${n}${lid === "html" ? " · جزء ١" : ""}</span></a>`;
     }).join("")}</div>
     <div class="tip" style="--ac:${f.c}"><span><b>أول خطوة:</b> ${f.first}</span></div>`;
 }
 
 /* ---------- صفحة اللغة ---------- */
 function renderLang(fid, lid) {
+  if(lid === "html" && window.nxHtmlLang) return nxHtmlLang(fid);
   const f = fieldOf(fid), L = LANGS[lid];
   ctx = "المتعلم في صفحة لغة " + L.name;
   let next = L.lessons.findIndex((_, i) => !P.lessons[lk(lid, i)]);
@@ -945,6 +952,7 @@ function prose(t) {
   return out.join("");
 }
 function renderLesson(fid, lid, n) {
+  if(lid === "html" && window.nxHtmlLesson) return nxHtmlLesson(fid,n);
   const f = fieldOf(fid), L = LANGS[lid];
   const i = n - 1, [title, text, code, task, out] = L.lessons[i];
   ctx = `المتعلم دلوقتي في لغة ${L.name}، الدرس ${n}: ${title}. الشرح: ${text}`;
@@ -981,6 +989,7 @@ function mcq(box, item, onResult) {
   }));
 }
 function renderQuiz(fid, lid, n) {
+  if(lid === "html" && window.nxHtmlQuiz) return nxHtmlQuiz(fid,n);
   const f = fieldOf(fid), L = LANGS[lid], i = n - 1, last = n === L.lessons.length;
   ctx = `المتعلم بيجاوب سؤال بعد درس ${L.lessons[i][0]} في ${L.name}`;
   app.innerHTML = `${nav()}<div style="--ac:${f.c}">
@@ -1000,6 +1009,7 @@ function renderQuiz(fid, lid, n) {
 
 /* ---------- الامتحان الشامل ---------- */
 function renderExam(fid, lid) {
+  if(lid === "html" && window.nxHtmlExam) return nxHtmlExam(fid);
   const f = fieldOf(fid), L = LANGS[lid];
   ctx = "المتعلم بيمتحن في " + L.name;
   const items = shuffle([].concat(...QUIZ[lid].map((p) => p)));
@@ -1054,9 +1064,11 @@ function renderProfile() {
       <div class="steps" style="margin-top:14px">${f.langs.map(([lid]) => `<a class="rm" href="#/l/${f.id}/${lid}" style="--ac:${f.c};opacity:1;animation:none;padding:12px 16px"><span class="info"><span class="lname" style="font-size:16px">${esc(LANGS[lid].name)}</span></span><span class="go">${langDone(lid)}/${LANGS[lid].lessons.length}${P.exams[vk(lid)] && P.exams[vk(lid)].passed ? " ✓" : ""}</span></a>`).join("")}</div></div>`
       : `<div class="card"><p>لسه ما اخترتش مجال.</p><a class="cta" href="#/">اختار مجالك ←</a></div>`}
     ${P.history.length ? `<h2 style="margin-top:28px">مجالات سابقة</h2>${P.history.slice().reverse().map((h) => `<div class="card hist"><b>${esc(h.name)}</b><span class="muted">خلّصت ${h.done} من ${h.total} درس · ${h.exams} امتحانات</span></div>`).join("")}` : ""}
+    <section class="study-card"><h2>الدولة ولغة الواجهة</h2><div id="nxCountryProfile"></div><p class="muted">طبقة اللغات قيد التوسعة. شرح الجزء الأول وتمارينه متاحين بالمصري حاليًا، وترجمتهم لباقي اللهجات والإنجليزي لسه قادمة.</p></section>
     <div style="margin-top:30px"><!-- From Uiverse.io by Jules-gitclerc - https://uiverse.io/Jules-gitclerc/quiet-donkey-50 -->
     <!-- MIT License, Copyright (c) Jules-gitclerc (Surfy) -->
     <button class="nx-out" id="out" type="button"><span class="nx-out-ic"><svg viewBox="0 0 512 512" fill="white"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></span><span class="nx-out-tx">${sb ? "تسجيل الخروج" : "مسح البيانات"}</span></button></div>`;
+  window.NXCountry?.mountProfile(document.getElementById("nxCountryProfile"), {user,sb,onSaved:()=>{}});
   const chg = document.getElementById("chgf"); if (chg) chg.addEventListener("click", confirmChange);
   document.getElementById("out").addEventListener("click", doLogout);
 }
@@ -1108,7 +1120,7 @@ async function send() {
   wait.classList.add("msg-loading");
   wait.innerHTML = DOTFIELD;
   compSync();
-  const system = "انت مساعد برمجة للمبتدئين، بتتكلم عربي مصري بسيط. جاوب في ٤ جمل بالكتير، ومثال صغير لو لزم. " + (ctx ? "سياق: " + ctx : "");
+  const system = "انت مساعد برمجة للمبتدئين، بتتكلم عربي مصري بسيط. اشرح الفكرة خطوة خطوة على قد سؤال المتعلم، عرّف المصطلحات قبل استخدامها، واستخدم مثال وتطبيق صغير عند الحاجة من غير اختصار مخل أو وعد بالاحتراف. " + (ctx ? "سياق: " + ctx : "");
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
   curCtl = ctl;
   try {
@@ -1243,7 +1255,7 @@ function route() {
   const authed = isAuthed();
   fab.style.display = panel.style.display = authed ? "" : "none";
   if (!authed) { if (pendRestore()) return; return routeGuest(p); }
-  if (p[0] === "signin") { history.replaceState(null, "", "#/"); return route(); }
+  if (p[0] === "signin" || p[0] === "signup") { history.replaceState(null, "", "#/"); return route(); }
   const own = fieldOf(P.field);
   if (p[0] === "profile") return renderProfile();
   if (p[0] === "pick") { if (fieldOf(p[1]) && !own) { P.field = p[1]; save(); location.hash = "#/f/" + p[1]; return; } location.hash = "#/"; return; }
@@ -1267,6 +1279,7 @@ function route() {
 function routeGuest(p) {
   ctx = "";
   if (p[0] === "signin") return renderSignup();
+  if (p[0] === "signup") { renderSignup(); document.getElementById("tabUp")?.click(); return; }
   if (p[0] === "f" && fieldOf(p[1])) return renderField(p[1]);
   if (p[0] === "pick" && fieldOf(p[1])) { history.replaceState(null, "", "#/f/" + p[1]); return renderField(p[1]); }
   if (p[0] === "l" && fieldOf(p[1]) && LANGS[p[2]]) {
@@ -1279,8 +1292,10 @@ function routeGuest(p) {
     renderFields();
     return showGate();
   }
-  return renderFields();
+  return renderPublic();
 }
+
+function renderPublic(){ app.innerHTML = nav() + window.NX_PUBLIC_HTML; }
 
 let gateEl = null, gateEsc = null;
 function closeGate() {
@@ -1323,13 +1338,13 @@ async function init() {
       sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true } });
       const { data } = await sb.auth.getSession();
       user = data.session ? data.session.user : null;
-      if (user) await loadP();
+      if (user) { await loadP(); await window.NXCountry?.applyLocale(sb); }
       if (location.search) history.replaceState(null, "", location.pathname + location.hash);
     } catch (e) { sb = null; }
   }
   route();
 }
-init();
+/* init runs after course extensions load */
 
 /* footer */
 (function () {
@@ -1491,6 +1506,19 @@ init();
   .gate,.gate .mbox,.fields .field,.rm,.fhead svg{animation:none!important}
   .field:active,.rm:active,.cta:active,.btn:active,.pill:active{transform:none}
 }
-</style></body>
+</style>
+<script src="locales/i18n.js"></script>
+<script src="locales/ar-eg.js"></script>
+<script src="locales/ar-gulf.js"></script>
+<script src="locales/ar-sham.js"></script>
+<script src="locales/ar-maghreb.js"></script>
+<script src="locales/en.js"></script>
+<script src="country-settings.js"></script>
+<script src="public-intro.js?v=1"></script>
+<script src="html-part1.js?v=1"></script>
+<script src="course-ui.js?v=1"></script>
+<script src="code-editor.js?v=1"></script>
+<script>init();</script>
+</body>
 </html>
 
