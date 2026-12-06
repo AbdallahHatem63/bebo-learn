@@ -3,7 +3,7 @@ window.NXLoadEditor = function () {
   if (window.__nxEdP) return window.__nxEdP;
   window.__nxEdP = new Promise(function (res, rej) {
     var s = document.createElement("script");
-    s.src = "code-editor.js?v=5";
+    s.src = "code-editor.js?v=6";
     s.onload = function () { res(); };
     s.onerror = function () { window.__nxEdP = null; rej(new Error("editor")); };
     document.head.appendChild(s);
@@ -868,6 +868,10 @@ addMsg("أهلًا! أنا مساعدك. اسألني عن أي حاجة مش ف
 
 /* ---------- التنقل ---------- */
 async function route() {
+  if (location.hash === "#/editor") { /* full-screen editor page */
+    try { await window.NXLoadEditor(); window.NXEditor.openFull(); } catch (e) { location.hash = "#/"; }
+    return;
+  }
   const p = location.hash.replace(/^#\/?/, "").split("/");
   const authed = isAuthed();
   fab.style.display = panel.style.display = authed ? "" : "none";
@@ -1165,3 +1169,8 @@ async function init() {
   }, { passive: true });
   window.addEventListener("touchcancel", function () { tracking = false; hide(); }, { passive: true });
 })();
+/* the editor is 10KB and only needed on demand: fetch it after the page is idle so its floating button is always there */
+window.addEventListener("load", function () {
+  var go = function () { try { window.NXLoadEditor(); } catch (e) {} };
+  if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 2500);
+});
