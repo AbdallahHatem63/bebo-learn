@@ -942,6 +942,7 @@ async function init() {
     try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }) : null; } catch (e) { sb = null; }
     await window.NXCountry?.applyLocale(sb);
     route();
+    if (window.NXBootHide) window.NXBootHide();
     return;
   }
   /* keep the static hero painted while the session restores: no blank frame, no second hero render */
@@ -956,6 +957,7 @@ async function init() {
     } catch (e) { sb = null; }
   }
   route();
+  if (window.NXBootHide) window.NXBootHide();
 }
 /* init runs after course extensions load */
 
