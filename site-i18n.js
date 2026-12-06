@@ -12,6 +12,7 @@
   const KEY = "nx_lang", AR_RE = /[\u0600-\u06FF]/;
   const ARAB = new Set("EG SD SO DJ KM TD EH SA AE KW QA BH OM YE SY LB JO PS IQ MA DZ TN LY MR".split(" "));
   const ls = { get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+  let intended = null, guard = false;
   let langs = [], byCode = {}, active = "ar", pack = null, ready = null;
   const missing = new Set();
 
@@ -114,6 +115,8 @@
     const ll = lessonLang();
     h.setAttribute("data-nx-lesson-dir", ll === "ar" ? "rtl" : byCode[ll].dir);
     h.classList.remove("nx-i18n-wait");
+    intended = { dir, lang: h.lang };
+    if (!guard) { guard = true; new MutationObserver(() => { if (h.dir !== intended.dir) h.dir = intended.dir; if (h.lang !== intended.lang) h.lang = intended.lang; }).observe(h, { attributes: true, attributeFilter: ["dir", "lang"] }); }
   }
 
   /* ---------- switcher ---------- */
