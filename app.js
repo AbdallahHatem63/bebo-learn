@@ -1024,7 +1024,14 @@ async function init() {
     if (!reduce) {
       root.classList.add("nx-theming");
       clearTimeout(window.__nxThemeT);
-      window.__nxThemeT = setTimeout(function () { root.classList.remove("nx-theming"); }, 420);
+      window.__nxThemeT = setTimeout(function () { root.classList.remove("nx-theming"); }, 780);
+    }
+    if (!reduce) {
+      const fx = document.createElement("div");
+      fx.className = "nx-theme-fx " + (light ? "to-light" : "to-dark");
+      fx.innerHTML = '<i class="nx-fx-sun"></i><i class="nx-fx-moon"></i>';
+      document.body.appendChild(fx);
+      setTimeout(function () { if (fx.parentNode) fx.parentNode.removeChild(fx); }, 820);
     }
     root.classList.toggle("light", light);
     try { localStorage.setItem("nx_theme", light ? "light" : "dark"); } catch (e) {}

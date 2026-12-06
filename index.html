@@ -38,7 +38,20 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="script" href="course-data.js">
 <style>
-    .nx-boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+    .nx-theme-fx{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden;display:grid;place-items:center}
+  .nx-theme-fx i{position:absolute;width:min(46vmin,220px);height:min(46vmin,220px);border-radius:50%;display:block;will-change:transform,opacity}
+  .nx-theme-fx .nx-fx-sun{background:radial-gradient(circle at 50% 50%,#fcf4b9,#f8e664 62%,#f6c945);box-shadow:0 0 90px 30px rgba(248,230,100,.45);transform:translateY(0);opacity:1}
+  .nx-theme-fx .nx-fx-moon{background:radial-gradient(circle at 38% 36%,#eaf6fb,#cce6ee 60%,#a6cad0);box-shadow:0 0 80px 24px rgba(206,232,240,.35);transform:translateY(-120vh);opacity:0}
+  .nx-theme-fx.to-dark .nx-fx-sun{animation:nxfx-sunset .78s cubic-bezier(.4,0,.2,1) forwards}
+  .nx-theme-fx.to-dark .nx-fx-moon{animation:nxfx-moonrise .78s cubic-bezier(.4,0,.2,1) forwards}
+  .nx-theme-fx.to-light .nx-fx-moon{animation:nxfx-moonset .78s cubic-bezier(.4,0,.2,1) forwards}
+  .nx-theme-fx.to-light .nx-fx-sun{animation:nxfx-sunrise .78s cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes nxfx-sunset{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(130vh) scale(.8);opacity:0}}
+  @keyframes nxfx-moonrise{0%{transform:translateY(-130vh) scale(.85);opacity:0}70%{opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+  @keyframes nxfx-moonset{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(130vh) scale(.8);opacity:0}}
+  @keyframes nxfx-sunrise{0%{transform:translateY(130vh) scale(.85);opacity:0}70%{opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+  @media (prefers-reduced-motion: reduce){.nx-theme-fx{display:none}}
+  .nx-boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
   .nx-boot-on{opacity:1;visibility:visible;pointer-events:auto}
   .nx-boot-spinner{position:relative;width:2.5em;height:2.5em;transform:rotate(165deg);font-size:16px}
   .nx-boot-spinner:before,.nx-boot-spinner:after{content:"";position:absolute;top:50%;left:50%;display:block;width:.5em;height:.5em;border-radius:.25em;transform:translate(-50%,-50%)}
@@ -480,7 +493,8 @@ html.light{--panel:#ffffff;--panel2:#eef1f5;--menu1:#ffffff;--menu2:#f1f3f7;--ac
   .nxb-mi{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 15px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:700;text-align:right;text-decoration:none;cursor:pointer;transition:background var(--dur-1),border-color var(--dur-1),transform var(--dur-1) var(--ease-out)}
   /* From Uiverse.io by rishichawda - https://uiverse.io/rishichawda/fluffy-robin-48
    MIT License, Copyright (c) I had seen the design concept somewhere and Implemented it on my website (converted the image to svg, added transitions). this was a couple of years ago so i'm not able to find the dribbble or figma link (or wherever i found it). , rishichawda (Rishi Kumar Chawda) */
-  #nxThemeBtn{font-size:11px;position:relative;display:inline-flex;align-items:center;width:7em;cursor:pointer;flex:none}
+  #nxThemeBtn{font-size:11px;position:relative;display:inline-flex;align-items:center;width:7em;min-width:7em;cursor:pointer;flex:0 0 7em;margin-inline-start:auto}
+  .nxb-theme .nxb-tl{flex:1 1 auto;min-width:0}
   #nxThemeToggle{opacity:0;width:0;height:0;position:absolute;left:0;top:0}
   #nxThemeBtn svg{width:7em;height:auto;display:block;border-radius:999px}
   #nxTContainer,#nxTPatches,#nxTStars,#nxTButton,#nxTSun,#nxTMoon,#nxTCloud{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.25s}
@@ -495,7 +509,7 @@ html.light{--panel:#ffffff;--panel2:#eef1f5;--menu1:#ffffff;--menu2:#f1f3f7;--ac
   #nxTStars{opacity:0}
   #nxThemeToggle:checked + svg #nxTStars{opacity:1}
   #nxThemeToggle:focus-visible + svg{outline:2px solid var(--accentText);outline-offset:3px}
-  html.nx-theming body,html.nx-theming body *{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease,stroke .35s ease}
+  html.nx-theming body,html.nx-theming body *{transition:background-color .7s cubic-bezier(.4,0,.2,1),color .7s cubic-bezier(.4,0,.2,1),border-color .7s cubic-bezier(.4,0,.2,1),fill .7s cubic-bezier(.4,0,.2,1),stroke .7s cubic-bezier(.4,0,.2,1)}
   @media (prefers-reduced-motion: reduce){
     #nxTContainer,#nxTPatches,#nxTStars,#nxTButton,#nxTSun,#nxTMoon,#nxTCloud{transition:none}
     html.nx-theming body,html.nx-theming body *{transition:none}
