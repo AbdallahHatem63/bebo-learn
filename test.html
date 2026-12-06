@@ -11,8 +11,11 @@ button{padding:13px;border-radius:12px;border:0;background:linear-gradient(135de
 <input id="u" placeholder="اسم المستخدم" autocomplete="off"><input id="p" type="password" placeholder="كلمة السر" autocomplete="off">
 <div class="e" id="e"></div><button type="submit">دخول</button><p style="text-align:center">الدخول بيفتح موقع نيكسورا في وضع الاختبار.</p><a href="./" style="text-align:center;color:#7cf5c6;font-size:14px">← الرجوع للموقع</a></form>
 <script>
+function norm(s){return String(s||"").normalize("NFKD").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\s\u200b-\u200f]+/g,"").toLowerCase();}
+function digits(s){return String(s||"").replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776;}).replace(/\s+/g,"");}
+var NAMES=["عبداللهبيحبالمهلبيه","test","عبدالله"].map(norm);
 document.getElementById("f").onsubmit=function(ev){ev.preventDefault();
-var u=document.getElementById("u").value.trim().replace(/\s+/g," "),p=document.getElementById("p").value.trim();
-if(u==="عبد الله بيحب المهلبية"&&p==="147369"){try{localStorage.setItem("nx_test","1");if(!localStorage.getItem("nx_country"))localStorage.setItem("nx_country","EG");}catch(e){}location.href="index.html#/";}
-else document.getElementById("e").textContent="البيانات غلط.";};
+var u=norm(document.getElementById("u").value),p=digits(document.getElementById("p").value),e=document.getElementById("e");
+if(NAMES.indexOf(u)>-1&&p==="147369"){try{localStorage.setItem("nx_test","1");if(!localStorage.getItem("nx_country"))localStorage.setItem("nx_country","EG");}catch(x){}location.href="index.html#/";}
+else e.textContent=(NAMES.indexOf(u)>-1?"":"اسم المستخدم المتوقع: عبد الله بيحب المهلبية (أو test). ")+(p==="147369"?"":"كلمة السر المتوقعة: 147369.");};
 </script></body></html>
