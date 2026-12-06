@@ -4,16 +4,34 @@ const dec = (s) => Buffer.from(s, "base64").toString("utf8");
 const UPSTREAM = dec("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=");
 const MODELS = [dec("Z2VtaW5pLWZsYXNoLWxpdGUtbGF0ZXN0"), dec("Z2VtaW5pLWZsYXNoLWxhdGVzdA==")];
 const KEY_ENV = dec("R0VNSU5JX0FQSV9LRVk=");
+const SB_URL = process.env.SB_URL || dec("aHR0cHM6Ly9keXVocGFwenZ3b2VsemxuanNkbi5zdXBhYmFzZS5jbw==");
+const SB_SERVICE = process.env.SB_SERVICE_KEY;
+const NO_SESSION = "المدرّس الذكي متاح للحسابات المسجلة. اعمل حساب أو سجّل دخولك الأول.";
+
+/* A real Supabase session is required: the browser test flag is not an identity. */
+async function sessionUser(req) {
+  const t = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "").trim();
+  if (!t || t.length < 20 || !SB_SERVICE) return null;
+  try {
+    const r = await fetch(SB_URL + "/auth/v1/user", {
+      headers: { apikey: SB_SERVICE, Authorization: "Bearer " + t },
+      signal: AbortSignal.timeout(4000)
+    });
+    if (!r.ok) return null;
+    const u = await r.json();
+    return u && u.id ? u : null;
+  } catch (e) { return null; }
+}
 const WINDOW_MS = 60 * 1000;
 const MAX_PER_WINDOW = 12;
 const GLOBAL_MAX = 300; // per minute, all users together, protects the free quota
 let gWin = 0, gCount = 0;
 const hits = new Map();
 
-function limited(ip) {
+function limited(ip, countGlobal) {
   const now = Date.now();
   if (now - gWin > WINDOW_MS) { gWin = now; gCount = 0; }
-  if (++gCount > GLOBAL_MAX) return true;
+  if (countGlobal !== false && ++gCount > GLOBAL_MAX) return true;
   const arr = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
   arr.push(now);
   hits.set(ip, arr);
@@ -28,7 +46,7 @@ export default async function handler(req, res) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
   }
   if (req.method === "OPTIONS") return res.status(ok ? 204 : 403).end();
   if (!ok) return res.status(403).json({ error: { message: "Origin not allowed" } });
@@ -37,7 +55,9 @@ export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
   const ip = (req.headers["x-vercel-forwarded-for"] || req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
-  if (limited(ip)) return res.status(429).json({ error: { message: "كتير أوي، استنى دقيقة وجرّب تاني." } });
+  const who = await sessionUser(req);
+  if (!who) return res.status(401).json({ error: { message: NO_SESSION, code: "auth" } });
+  if (limited("ip:" + ip) || limited("u:" + who.id, false)) return res.status(429).json({ error: { message: "كتير أوي، استنى دقيقة وجرّب تاني." } });
 
   const key = process.env[KEY_ENV];
   if (!key) return res.status(500).json({ error: { message: "Server is not configured" } });

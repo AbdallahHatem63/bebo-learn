@@ -523,6 +523,11 @@ const FIELDS = [{"id": "web", "name": "تطوير الويب", "tag": "مواق�
 
 
 const PROXY = "https://bebo-learn.vercel.app/api/chat";
+/* The AI teacher and the read-aloud voice need a real signed-in account, not the browser test flag. */
+async function authHeaders() {
+  try { const g = sb && (await sb.auth.getSession()); const t = g && g.data && g.data.session && g.data.session.access_token; return t ? { Authorization: "Bearer " + t } : {}; } catch (e) { return {}; }
+}
+const NEEDS_ACCOUNT = "المدرّس الذكي متاح للحسابات المسجلة. اعمل حساب أو سجّل دخولك الأول.";
 const AUTH_API = "https://bebo-learn.vercel.app/api/";
 const SB_URL = "https://dyuhpapzvwoelzlnjddn.supabase.co";
 const SB_KEY = "sb_publishable_bb4I6J59wpY8Xq0bFO2N9w_-s8IvZEV";
@@ -1179,7 +1184,9 @@ async function send() {
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
   curCtl = ctl;
   try {
-    const res = await fetch(PROXY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal, body: JSON.stringify({ system, contents: hist.slice(-8) }) });
+    const hd = await authHeaders();
+    if (!hd.Authorization) { wait.classList.remove("msg-loading"); wait.textContent = NEEDS_ACCOUNT; hist.pop(); return; }
+    const res = await fetch(PROXY, { method: "POST", headers: { "Content-Type": "application/json", ...hd }, signal: ctl.signal, body: JSON.stringify({ system, contents: hist.slice(-8) }) });
     const data = await res.json();
     if (!res.ok) { wait.classList.remove("msg-loading"); wait.textContent = (data.error && data.error.message) || "المساعد مش متاح دلوقتي."; hist.pop(); return; }
     wait.classList.remove("msg-loading");
@@ -1222,7 +1229,8 @@ function speakText(text, btn) {
   const done = () => setSpk(btn, null, "اسمع");
   setSpk(btn, "busy", "بيحضّر…");
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
-  fetch(TTS_PROXY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal, body: JSON.stringify({ text: t.slice(0, 900) }) })
+  authHeaders()
+    .then((hd) => { if (!hd.Authorization) throw new Error("no account"); return fetch(TTS_PROXY, { method: "POST", headers: { "Content-Type": "application/json", ...hd }, signal: ctl.signal, body: JSON.stringify({ text: t.slice(0, 900) }) }); })
     .then((res) => { if (!res.ok) throw new Error("tts " + res.status); return res.arrayBuffer(); })
     .then((buf) => {
       if (!buf || buf.byteLength < 1000) throw new Error("no audio");

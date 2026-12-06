@@ -5,6 +5,23 @@ const dec = (s) => Buffer.from(s, "base64").toString("utf8");
 const UPSTREAM = dec("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=");
 const MODELS = [dec("Z2VtaW5pLTMuOC1mbGFzaC1saXRlLXR0cw=="), dec("Z2VtaW5pLTMuOC1mbGFzaC10dHM=")];
 const KEY_ENV = dec("R0VNSU5JX0FQSV9LRVk=");
+const SB_URL = process.env.SB_URL || dec("aHR0cHM6Ly9keXVocGFwenZ3b2VsemxuanNkbi5zdXBhYmFzZS5jbw==");
+const SB_SERVICE = process.env.SB_SERVICE_KEY;
+const NO_SESSION = "السماع متاح للحسابات المسجلة. اعمل حساب أو سجّل دخولك الأول.";
+
+async function sessionUser(req) {
+  const t = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "").trim();
+  if (!t || t.length < 20 || !SB_SERVICE) return null;
+  try {
+    const r = await fetch(SB_URL + "/auth/v1/user", {
+      headers: { apikey: SB_SERVICE, Authorization: "Bearer " + t },
+      signal: AbortSignal.timeout(4000)
+    });
+    if (!r.ok) return null;
+    const u = await r.json();
+    return u && u.id ? u : null;
+  } catch (e) { return null; }
+}
 const UPSTREAM_TIMEOUT_MS = 8000;
 const VOICE = "Kore";
 const WINDOW_MS = 60 * 1000;
@@ -13,10 +30,10 @@ const GLOBAL_MAX = 120;
 let gWin = 0, gCount = 0;
 const hits = new Map();
 
-function limited(ip) {
+function limited(ip, countGlobal) {
   const now = Date.now();
   if (now - gWin > WINDOW_MS) { gWin = now; gCount = 0; }
-  if (++gCount > GLOBAL_MAX) return true;
+  if (countGlobal !== false && ++gCount > GLOBAL_MAX) return true;
   const arr = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
   arr.push(now);
   hits.set(ip, arr);
@@ -49,14 +66,16 @@ export default async function handler(req, res) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
   }
   if (req.method === "OPTIONS") return res.status(ok ? 204 : 403).end();
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   if (!ok) return res.status(403).json({ error: "origin not allowed" });
 
-  const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
-  if (limited(ip)) return res.status(429).json({ error: "too many requests, wait a minute" });
+  const ip = String(req.headers["x-vercel-forwarded-for"] || req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
+  const who = await sessionUser(req);
+  if (!who) return res.status(401).json({ error: NO_SESSION, code: "auth" });
+  if (limited("ip:" + ip) || limited("u:" + who.id, false)) return res.status(429).json({ error: "too many requests, wait a minute" });
 
   const key = process.env[KEY_ENV];
   if (!key) return res.status(500).json({ error: "server not configured" });
