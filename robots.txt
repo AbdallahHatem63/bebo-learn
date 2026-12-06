@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bebo-learn.vercel.app/sitemap.xml
+Sitemap: https://nexora-eg-web.vercel.app/sitemap.xml

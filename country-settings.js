@@ -26,8 +26,8 @@
   })();
 
   /* The GitHub Pages copy has no /api and no shared accounts: send everyone to the full site. */
-  if (/\.github\.io$/.test(location.hostname)) { location.replace("https://bebo-learn.vercel.app/" + location.search + location.hash); return; }
-  const API = "https://bebo-learn.vercel.app/api/";
+  if (/\.github\.io$/.test(location.hostname)) { location.replace("https://nexora-eg-web.vercel.app/" + location.search + location.hash); return; }
+  const API = "https://nexora-eg-web.vercel.app/api/";
   const CACHE_KEY = "nx_country";
 
   /* [ISO code, Arabic name, English name] — every ISO 3166-1 alpha-2 entry. */

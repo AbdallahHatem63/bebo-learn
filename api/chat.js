@@ -1,5 +1,5 @@
 // Assistant proxy: the API key stays in an environment variable on the server.
-const ALLOWED = ["https://abdallahhatem63.github.io", "https://bebo-learn.vercel.app"];
+const ALLOWED = ["https://abdallahhatem63.github.io", "https://nexora-eg-web.vercel.app", "https://bebo-learn.vercel.app"];
 const dec = (s) => Buffer.from(s, "base64").toString("utf8");
 const UPSTREAM = dec("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20=");
 const MODELS = [dec("Z2VtaW5pLWZsYXNoLWxpdGUtbGF0ZXN0"), dec("Z2VtaW5pLWZsYXNoLWxhdGVzdA==")];

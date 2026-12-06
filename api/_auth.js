@@ -1,7 +1,7 @@
 // Shared helpers for the email-code auth functions. Secrets live in environment variables only.
 import crypto from "crypto";
 const dec = (s) => Buffer.from(s, "base64").toString("utf8");
-const ALLOWED = ["https://abdallahhatem63.github.io", "https://bebo-learn.vercel.app"];
+const ALLOWED = ["https://abdallahhatem63.github.io", "https://nexora-eg-web.vercel.app", "https://bebo-learn.vercel.app"];
 const SB_URL = process.env.SB_URL || "https://dyuhpapzvwoelzlnjddn.supabase.co";
 const SB_SERVICE = process.env.SB_SERVICE_KEY;
 const PEPPER = process.env.CODE_SECRET;
