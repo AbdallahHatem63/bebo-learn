@@ -16,7 +16,7 @@
 .nx-editor label,.nx-editor span,.nx-editor small,.nx-editor p{color:inherit}
 .nx-ed-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:3;background:var(--panel,#fff);padding:4px 0 8px;border-bottom:1px solid var(--line,#0002);margin-bottom:4px}
 .nx-ed-head-actions{display:flex;gap:8px}
-.nx-editor.full{inset:0!important;width:auto!important;max-width:none;height:100dvh;border-radius:0;z-index:210}
+.nx-editor.full{inset:0!important;width:auto!important;max-width:none;height:100dvh;max-height:100dvh!important;box-sizing:border-box;border-radius:0;z-index:210}
 .nx-editor.full .nx-ed-grid{flex:1}
 body.editor-full{overflow:hidden}
 /* floating editor button: opposite corner from the chat button */
