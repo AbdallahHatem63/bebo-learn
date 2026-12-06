@@ -3,7 +3,7 @@
     "ar-eg"
   ],
   "sourceLocale": "ar-eg",
-  "sourceFingerprint": "06e770fafd524141591b074edaded39cadfe39baed35a62801c85dc5db1940e2",
+  "sourceFingerprint": "b90a6ee21e82f85f09bbcefdbbc24b5b96f48b9729b9e5e2c7b6fb0a9cd0ef2b",
   "courseVersion": 5,
   "lessonKeys": [
     "html-v4/0",
@@ -20,7 +20,23 @@
     "html-v4/11",
     "html-v4/12",
     "html-v4/13",
-    "html-v5/lesson-15",
-    "html-v5/lesson-16"
+    "html-v5/bridge-01",
+    "html-v5/bridge-02",
+    "html-v5/semantics-01",
+    "html-v5/semantics-02",
+    "html-v5/semantics-03",
+    "html-v5/semantics-04",
+    "html-v5/semantics-05",
+    "html-v5/semantics-06",
+    "html-v5/semantics-07",
+    "html-v5/semantics-08",
+    "html-v5/semantics-09",
+    "html-v5/semantics-10",
+    "html-v5/semantics-11",
+    "html-v5/semantics-12",
+    "html-v5/semantics-13",
+    "html-v5/semantics-14",
+    "html-v5/semantics-15",
+    "html-v5/project-final"
   ]
 }
