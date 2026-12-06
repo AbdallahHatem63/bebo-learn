@@ -30,6 +30,9 @@
     layer = document.createElement("div");
     layer.className = "nx-idle";
     layer.setAttribute("aria-hidden", "true");
+    var blur = document.createElement("div");
+    blur.className = "nx-idle-blur";
+    layer.appendChild(blur); /* softens the page behind, so the clip stays the only sharp thing */
     if (reduce && reduce.matches) {
       var img = document.createElement("img");
       img.className = "nx-idle-media";
