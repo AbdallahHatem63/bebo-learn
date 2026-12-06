@@ -3,18 +3,17 @@
    and disappears on the first sign of life. The clip is never requested before that: the <video>
    element is built at show time with preload="none", so it costs nothing on first paint or PageSpeed.
 
-   Clip: "Dynamic Futuristic Digital Wave Patterns" — Pexels, video 34645116
-   https://www.pexels.com/video/dynamic-futuristic-digital-wave-patterns-34645116/
+   Clip: "Matrix style digital rain" — Pexels, video 10532470
+   https://www.pexels.com/video/10532470/
    Pexels License: free for personal and commercial use, no attribution required.
-   Trimmed to 12s and re-encoded at 1920x1080 (H.264 CRF 20 = 4.6 MB, VP9 CRF 33 = 3.7 MB). */
+   Trimmed to 12s and re-encoded at 1920x1080 H.264 CRF 29 (6.2 MB). */
 (function () {
   "use strict";
   var IDLE_MS = 60000;
   var FADE_MS = 500;
   var THROTTLE_MS = 200;
-  var WEBM = "media/idle-1080.webm";
-  var MP4 = "media/idle-1080.mp4";
-  var POSTER = "media/idle-1080.jpg";
+  var MP4 = "media/idle-code.mp4";
+  var POSTER = "media/idle-code.jpg";
   var layer = null, video = null, timer = null, lastEvent = 0;
   var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
@@ -56,11 +55,7 @@
       video.setAttribute("disablepictureinpicture", "");
       video.setAttribute("tabindex", "-1");
       /* the only place the clip is ever requested */
-      [["video/webm", WEBM], ["video/mp4", MP4]].forEach(function (s) {
-        var src = document.createElement("source");
-        src.type = s[0]; src.src = s[1];
-        video.appendChild(src);
-      });
+      video.src = MP4;
       layer.appendChild(video);
       var p = video.play();
       if (p && p.catch) p.catch(function () {});
