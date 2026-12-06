@@ -146,7 +146,7 @@
   function openPanel() {
     closePanel();
     const sel = ls.get(KEY);
-    const items = [{ code: "", native: "العربية", name: "Arabic · country dialect", auto: false }, ...langs.filter((l) => l.site).map((l) => ({ code: l.code, native: l.native, name: l.name + (l.machine ? " · machine translation" : "") }))];
+    const items = [{ code: "", native: "العربية", name: "Arabic · country dialect" }, ...langs.map((l) => ({ code: l.code, native: l.native, soon: !l.site, name: l.site ? l.name + (l.machine ? " · machine translation" : "") : l.name + " · قريبًا / soon" }))];
     const p = document.createElement("div");
     p.id = "nxLangPanel"; p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-label", "Language");
     p.innerHTML = `<div class="box"><div class="hd"><span>Language · اللغة</span><button type="button" aria-label="Close" data-x>×</button></div><input type="search" placeholder="Search / ابحث" aria-label="Search"><div class="list"></div><div class="note">Translations are automatic and may contain mistakes. Code and your progress are the same in every language.</div></div>`;
@@ -157,7 +157,7 @@
       items.filter((i) => !q || (i.native + " " + i.name + " " + i.code).toLowerCase().includes(q)).forEach((i) => {
         const on = (i.code === "" && (sel === "" || sel === "ar")) ? (sel === "ar" || sel === "") && !byCode[sel] : sel === i.code;
         const b = document.createElement("button");
-        b.type = "button"; b.className = "it" + ((i.code === "" ? (sel === "" || sel === "ar") : sel === i.code) ? " on" : "");
+        b.type = "button"; if (i.soon) { b.disabled = true; b.style.opacity = ".45"; b.style.cursor = "not-allowed"; } b.className = "it" + ((i.code === "" ? (sel === "" || sel === "ar") : sel === i.code) ? " on" : "");
         b.innerHTML = `<span>${i.native}</span><small>${i.name}</small>`;
         b.onclick = () => { api.set(i.code === "" ? "ar" : i.code); };
         list.appendChild(b);

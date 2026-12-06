@@ -1,6 +1,75 @@
 {
-  "note": "Language registry. To add a language: drop site-locales/<code>.json, optionally course-locales/lessons-<code>.json, and add one entry here (code, English name, native name, dir, countries). Arabic dialects are handled by country-settings.js and are only for Arabic.",
-  "languages": [
-    {"code": "en", "name": "English", "native": "English", "dir": "ltr", "countries": "GB US IE CA AU NZ", "site": true, "lessons": false, "machine": true}
-  ]
+ "note": "Language registry. To add a language: drop site-locales/<code>.json, optionally course-locales/lessons-<code>.json, and add one entry here (code, English name, native name, dir, countries). Arabic dialects are handled by country-settings.js and are only for Arabic.",
+ "languages": [
+  {
+   "code": "en",
+   "name": "English",
+   "native": "English",
+   "dir": "ltr",
+   "countries": "GB US IE CA AU NZ",
+   "site": true,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "fr",
+   "name": "French",
+   "native": "Français",
+   "dir": "ltr",
+   "countries": "FR BE LU MC",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "es",
+   "name": "Spanish",
+   "native": "Español",
+   "dir": "ltr",
+   "countries": "ES MX AR CO CL PE",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "tr",
+   "name": "Turkish",
+   "native": "Türkçe",
+   "dir": "ltr",
+   "countries": "TR",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "ur",
+   "name": "Urdu",
+   "native": "اردو",
+   "dir": "rtl",
+   "countries": "PK",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "fa",
+   "name": "Persian",
+   "native": "فارسی",
+   "dir": "rtl",
+   "countries": "IR",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  },
+  {
+   "code": "de",
+   "name": "German",
+   "native": "Deutsch",
+   "dir": "ltr",
+   "countries": "DE AT CH",
+   "site": false,
+   "lessons": false,
+   "machine": true
+  }
+ ]
 }
