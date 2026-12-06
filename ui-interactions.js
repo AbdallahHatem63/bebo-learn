@@ -4,7 +4,7 @@
  const scrim=document.createElement('div');scrim.className='nx-tool-scrim';scrim.hidden=true;document.body.appendChild(scrim);
  let surface=null,returnFocus=null;
  const original={editorOpen:NXEditor.open,editorClose:NXEditor.close,botOpen:openPanel,menuOpen:nxMenuOpen,menuClose:nxMenuClose};
- function sync(){document.body.classList.toggle('nx-surface-open',!!surface);scrim.hidden=!['editor','bot'].includes(surface);fab.setAttribute('aria-expanded',String(surface==='bot'));edFab.setAttribute('aria-expanded',String(surface==='editor'));if(surface==='bot'){bot.setAttribute('aria-hidden','false');bot.inert=false;}else{bot.setAttribute('aria-hidden','true');bot.inert=true;}}
+ function sync(){document.body.classList.toggle('nx-surface-open',!!surface);scrim.hidden=!['editor','bot'].includes(surface);if(fab)fab.setAttribute('aria-expanded',String(surface==='bot'));if(edFab)edFab.setAttribute('aria-expanded',String(surface==='editor'));if(surface==='bot'){if(bot)bot.setAttribute('aria-hidden','false');bot.inert=false;}else{bot.setAttribute('aria-hidden','true');bot.inert=true;}}
  function close(restore=true){const old=surface;surface=null;if(old==='editor')original.editorClose();if(old==='bot')bot.classList.remove('open');if(old==='menu')original.menuClose();if(old==='gate')closeGate();sync();if(restore&&returnFocus?.isConnected&&!returnFocus.hidden)returnFocus.focus();}
  function begin(name){let from=document.activeElement;close(false);surface=name;returnFocus=from;sync();}
  NXEditor.open=(...args)=>{begin('editor');original.editorOpen(...args);if(editor.hidden){surface=null;sync();}};
