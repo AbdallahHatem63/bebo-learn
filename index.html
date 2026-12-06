@@ -548,6 +548,7 @@ const ggIcon = '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="#EA4
 
 /* ---------- الحالة والسيرفر ---------- */
 async function doLogout() {
+  if (NX_TEST) { try { ["nx_test", "nx_test_p", "nx_country", "nx_lang"].forEach((k) => localStorage.removeItem(k)); } catch (e) {} location.hash = "#/"; location.reload(); return; }
   if (sb) { await flush(); await sb.auth.signOut(); user = null; P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; }
   else { P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; save(); }
   location.hash = "#/"; route();
@@ -558,12 +559,15 @@ function mergeP(r) {
   P = { name: r.name || P.name || "", field: r.field || null, lessons: r.lessons || {}, quizzes: r.quizzes || {}, exams: r.exams || {}, history: r.history || [] };
 }
 let saveT = null;
+const NX_TEST = (() => { try { return localStorage.getItem("nx_test") === "1"; } catch (e) { return false; } })();
 function save() {
+  if (NX_TEST) { try { localStorage.setItem("nx_test_p", JSON.stringify(P)); } catch (e) {} return; }
   if (!sb || !user) return;
   clearTimeout(saveT);
   saveT = setTimeout(flush, 500);
 }
 async function flush() {
+  if (NX_TEST) { try { localStorage.setItem("nx_test_p", JSON.stringify(P)); } catch (e) {} return; }
   if (!sb || !user) return;
   try {
     await sb.from("progress").upsert({ user_id: user.id, name: P.name, field: P.field, lessons: P.lessons, quizzes: P.quizzes, exams: P.exams, history: P.history, updated_at: new Date().toISOString() });
@@ -1335,6 +1339,15 @@ document.addEventListener("click", (e) => {
 }, true);
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 async function init() {
+  if (NX_TEST) {
+    user = { id: "nx-test", email: "test@local", user_metadata: { full_name: "حساب اختبار" } };
+    try { const r = JSON.parse(localStorage.getItem("nx_test_p") || "null"); if (r) mergeP(r); } catch (e) {}
+    P.name = P.name || "حساب اختبار";
+    try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }) : null; } catch (e) { sb = null; }
+    await window.NXCountry?.applyLocale(sb);
+    route();
+    return;
+  }
   app.innerHTML = '<div class="center"><p class="muted" style="text-align:center">جارِ التحميل...</p></div>';
   if (isWeb() && window.supabase) {
     try {

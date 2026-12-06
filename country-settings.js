@@ -263,6 +263,13 @@
 
   /* ---------- server calls ---------- */
   async function call(sb, body) {
+    /* Test account (test.html): everything is local, no server, no 30-day limit. */
+    let testMode = false; try { testMode = localStorage.getItem("nx_test") === "1"; } catch (e) {}
+    if (testMode) {
+      let cc = ""; try { cc = localStorage.getItem(CACHE_KEY) || "EG"; } catch (e) {}
+      if (body.action === "set") { if (!byCc[body.country]) return { ok: false, error: "bad" }; cc = body.country; try { localStorage.setItem(CACHE_KEY, cc); } catch (e) {} }
+      return { ok: true, country: cc, can_change: true, next_allowed: null };
+    }
     const { data } = await sb.auth.getSession();
     const tok = data && data.session && data.session.access_token;
     if (!tok) return { ok: false, error: "auth" };

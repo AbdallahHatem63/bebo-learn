@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>دخول الاختبار | Nexora</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070b14;color:#eef;font-family:system-ui,Tahoma,sans-serif}
+form{width:min(380px,92vw);background:#12162b;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:20px}p{margin:0;font-size:13px;opacity:.7;line-height:1.7}
+input{padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:inherit;font:inherit}
+button{padding:13px;border-radius:12px;border:0;background:linear-gradient(135deg,#7cf5c6,#38bdf8);color:#000;font:inherit;font-weight:800;cursor:pointer}
+.e{color:#ff8a8a;font-size:13px;min-height:18px}</style></head><body>
+<form id="f"><h1>🧪 دخول الاختبار</h1><p>صفحة للتجربة فقط: بتدخل من غير تسجيل، وتقدر تغيّر الدولة براحتك وتجرب المجال والدروس والامتحان. التقدم هنا محفوظ على جهازك بس.</p>
+<input id="u" placeholder="اسم المستخدم" autocomplete="off"><input id="p" type="password" placeholder="كلمة السر" autocomplete="off">
+<div class="e" id="e"></div><button type="submit">دخول</button></form>
+<script>
+document.getElementById("f").onsubmit=function(ev){ev.preventDefault();
+var u=document.getElementById("u").value.trim().replace(/\s+/g," "),p=document.getElementById("p").value.trim();
+if(u==="عبد الله بيحب المهلبية"&&p==="147369"){try{localStorage.setItem("nx_test","1");if(!localStorage.getItem("nx_country"))localStorage.setItem("nx_country","EG");}catch(e){}location.href="index.html#/";}
+else document.getElementById("e").textContent="البيانات غلط.";};
+</script></body></html>
