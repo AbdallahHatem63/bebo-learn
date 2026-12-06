@@ -2,7 +2,6 @@
 // Signup also saves the chosen country into app_metadata (service-key only, so the 30-day change rule in country.js can't be bypassed from the browser).
 import * as A from "./_auth.js";
 import { validCountry } from "./_countries.js";
-import { nxKey, NX_SHAPE, RESERVED, findUser } from "./auth-user.js";
 // Writes the signup country into app_metadata without touching the sign-in providers stored there. No country_changed_at here:
 // the 30-day clock starts from the first change in account settings, so a wrong pick at signup can still be fixed once.
 async function saveCountry(id, cc) {
@@ -30,13 +29,7 @@ export default async function handler(req, res) {
     const password = String(b.password || "");
     const first = String(b.first || "").trim().slice(0, 30), last = String(b.last || "").trim().slice(0, 30);
     if (password.length < 6 || password.length > 72 || !first || !last) return res.status(400).json({ error: "input" });
-    const username = String(b.username || "").trim().slice(0, 20);
-    if (!NX_SHAPE.test(username)) return res.status(400).json({ error: "username" });
-    const ukey = nxKey(username);
-    if (RESERVED.includes(ukey)) return res.status(409).json({ error: "reserved" });
-    const holder = await findUser(ukey);
-    if (holder && (!st || holder.id !== st.id)) return res.status(409).json({ error: "taken" });
-    const meta = { full_name: (first + " " + last).trim(), first_name: first, last_name: last, username, username_key: ukey };
+    const meta = { full_name: (first + " " + last).trim(), first_name: first, last_name: last };
     const country = String(b.country || "").trim().toUpperCase();
     if (country && !validCountry(country)) return res.status(400).json({ error: "country" });
     if (st && st.confirmed) return res.status(409).json({ error: "exists" });

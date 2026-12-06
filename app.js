@@ -181,7 +181,7 @@ async function authCall(fn, body) {
   } catch (e) { return { ok: false, error: "net" }; }
 }
 function authErr(c) {
-  return ({ email: "اكتب إيميل صح.", input: "راجع البيانات اللي كتبتها.", exists: "الإيميل ده متسجل قبل كده، ادخل بيه.", cooldown: "استنى دقيقة قبل ما تطلب كود جديد.", resend_limit: "طلبت أكواد كتير، جرّب بعد ساعة.", rate: "محاولات كتير، استنى شوية وجرب.", daily_cap: "الخدمة مشغولة دلوقتي، جرّب بعد شوية.", mail: "مقدرناش نبعت الإيميل، جرّب تاني.", expired: "الكود خلص، اطلب كود جديد.", username: "اسم المستخدم 3–20 حرف: حروف وأرقام و_ و. بس.", reserved: "اسم المستخدم ده محجوز، اختار اسم تاني.", taken: "اسم المستخدم ده متاخد، اختار اسم تاني.", locked: "حاول مرة أخرى بعد شوية.", net: "مفيش اتصال، جرّب تاني." })[c] || "حصلت مشكلة، جرّب تاني.";
+  return ({ email: "اكتب إيميل صح.", input: "راجع البيانات اللي كتبتها.", exists: "الإيميل ده متسجل قبل كده، ادخل بيه.", cooldown: "استنى دقيقة قبل ما تطلب كود جديد.", resend_limit: "طلبت أكواد كتير، جرّب بعد ساعة.", rate: "محاولات كتير، استنى شوية وجرب.", daily_cap: "الخدمة مشغولة دلوقتي، جرّب بعد شوية.", mail: "مقدرناش نبعت الإيميل، جرّب تاني.", expired: "الكود خلص، اطلب كود جديد.", locked: "حاول مرة أخرى بعد شوية.", net: "مفيش اتصال، جرّب تاني." })[c] || "حصلت مشكلة، جرّب تاني.";
 }
 const PEND_KEY = "nx_pend";
 const pendGet = () => { try { return JSON.parse(localStorage.getItem(PEND_KEY) || "null"); } catch (e) { return null; } };
@@ -332,8 +332,7 @@ function renderSignup(err) {
     <form id="mailForm" class="mailform" novalidate>
       <div id="mCountry"></div>
       <div id="mNames" class="namerow" style="display:none"><input type="text" id="mFirst" class="big" placeholder="الاسم الأول" maxlength="30" autocomplete="given-name"><input type="text" id="mLast" class="big" placeholder="الاسم الثاني" maxlength="30" autocomplete="family-name"></div>
-      <input type="text" id="mUser" class="big" placeholder="اسم المستخدم (3–20 حرف)" aria-label="اسم المستخدم" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" dir="auto" style="display:none">
-      <input type="text" id="mMail" class="big" placeholder="الإيميل أو اسم المستخدم" aria-label="الإيميل أو اسم المستخدم" autocomplete="email" inputmode="email" spellcheck="false" dir="auto">
+      <input type="text" id="mMail" class="big" placeholder="الإيميل أو اسم المستخدم" autocomplete="username" inputmode="email" spellcheck="false" dir="auto">
       <input type="password" id="mPass" class="big" placeholder="كلمة السر (٦ حروف على الأقل)" autocomplete="current-password" dir="ltr">
       <button class="btn btn-solid" id="mGo" type="submit">دخول</button>
       <button type="button" class="linkbtn" id="forgot">هل نسيت كلمة السر؟</button>
@@ -392,8 +391,6 @@ function renderSignup(err) {
     document.getElementById("tabIn").classList.toggle("on", !up);
     document.getElementById("tabUp").classList.toggle("on", up);
     document.getElementById("mNames").style.display = up ? "" : "none";
-    const mu = document.getElementById("mUser"); if (mu) mu.style.display = up ? "" : "none";
-    document.getElementById("mMail").placeholder = up ? "الإيميل (للتأكيد والدخول)" : "الإيميل أو اسم المستخدم";
     document.getElementById("mPass").autocomplete = up ? "new-password" : "current-password";
     document.getElementById("mGo").textContent = up ? "إنشاء حساب" : "دخول";
     document.getElementById("forgot").style.display = up ? "none" : "";
@@ -405,51 +402,35 @@ function renderSignup(err) {
   if (mf) mf.addEventListener("submit", async (e) => {
     e.preventDefault();
     const er = document.getElementById("err"), btn = document.getElementById("mGo");
-    const email = document.getElementById("mMail").value.trim(), pass = document.getElementById("mPass").value;
-    const first = document.getElementById("mFirst").value.trim().slice(0, 30), last = document.getElementById("mLast").value.trim().slice(0, 30);
-    const userEl = document.getElementById("mUser"), uname = userEl ? userEl.value.trim() : "";
-    const UNAME = /^[\p{L}\p{N}_.]{3,20}$/u;
+    const email = document.getElementById("mMail").value.trim(), pass = document.getElementById("mPass").value, first = document.getElementById("mFirst").value.trim().slice(0, 30), last = document.getElementById("mLast").value.trim().slice(0, 30), name = (first + " " + last).trim();
+    if (mode === "up" && (nxNormUser(email) === "test" || nxNormUser(first + last) === "test" || nxNormUser(first) === "test")) { er.textContent = "الاسم ده محجوز، اختار اسم تاني."; return; }
     if (mode === "in" && isTestLogin(email, pass)) {
       try { localStorage.setItem("nx_test", "1"); if (!localStorage.getItem("nx_country")) localStorage.setItem("nx_country", "EG"); } catch (x) {}
       location.hash = "#/"; location.reload(); return;
     }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { er.textContent = "اكتب إيميل صح، أو اسم المستخدم التجريبي test."; return; }
     if (pass.length < 6) { er.textContent = "كلمة السر لازم ٦ حروف على الأقل."; return; }
-    if (mode === "up") {
-      if (!first || !last) { er.textContent = "اكتب الاسم الأول والاسم الثاني."; return; }
-      if (!UNAME.test(uname)) { er.textContent = "اسم المستخدم 3–20 حرف: حروف وأرقام و_ و. بس."; return; }
-      if (!/^\S+@\S+\.\S+$/.test(email)) { er.textContent = "اكتب إيميل صح."; return; }
-    } else if (!email) { er.textContent = "اكتب الإيميل أو اسم المستخدم."; return; }
+    if (mode === "up" && (!first || !last)) { er.textContent = "اكتب الاسم الأول والاسم الثاني."; return; }
     btn.disabled = true; er.textContent = "";
     try {
       if (mode === "up") {
-        const country = window.NXCountry?.getSignupCountry();
-        if (!country) { btn.disabled = false; er.textContent = "اختار دولتك الأول."; return; }
-        const chk = await authCall("auth-user", { action: "check", username: uname });
-        if (!chk.ok) { btn.disabled = false; er.textContent = chk.error === "reserved" ? "اسم المستخدم ده محجوز، اختار اسم تاني." : chk.error === "taken" ? "اسم المستخدم ده متاخد، اختار اسم تاني." : "اسم المستخدم 3–20 حرف: حروف وأرقام و_ و. بس."; return; }
-        const r = await authCall("auth-start", { purpose: "signup", email, password: pass, first, last, country, username: uname });
+        const country=window.NXCountry?.getSignupCountry();
+        if(!country){btn.disabled=false;er.textContent="اختار دولتك الأول.";return;}
+        const r = await authCall("auth-start", { purpose: "signup", email, password: pass, first, last, country });
         if (!r.ok) { btn.disabled = false; if (r.error === "locked") return lockShow(er, Date.now() + (r.wait || 300) * 1000, waitLabel(r.wait || 300)); if (waitErr(r)) return waitRender(er, r); er.textContent = authErr(r.error); return; }
         btn.disabled = false;
-        return renderCode({ purpose: "signup", email, password: pass, first, last, country, username: uname });
-      }
-      if (email.indexOf("@") < 0) {
-        /* a username, not an email: the server resolves it and hands back a session */
-        const r = await authCall("auth-user", { action: "login", user: email, password: pass });
-        if (!r.ok) { btn.disabled = false; er.textContent = r.error === "rate" ? "محاولات كتير، استنى شوية وجرب." : "اسم المستخدم أو كلمة السر غلط."; return; }
-        const set = await sb.auth.setSession({ access_token: r.access_token, refresh_token: r.refresh_token });
-        if (set && set.error) throw set.error;
-        btn.disabled = false;
+        return renderCode({ purpose: "signup", email, password: pass, first, last, country });
+      } else {
+        const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+        if (error) throw error;
         await afterAuth();
-        return;
       }
-      const { error } = await sb.auth.signInWithPassword({ email, password: pass });
-      if (error) throw error;
-      await afterAuth();
     } catch (x) {
       er.style.color = "";
       const m = String((x && x.message) || "");
       er.textContent = /already registered|already been registered/i.test(m) ? "الإيميل ده متسجل قبل كده، ادخل بيه."
         : /invalid login/i.test(m) ? "الإيميل أو كلمة السر غلط."
-        : /not confirmed/i.test(m) ? "أكد الإيميل الأول من الرسالة اللي وصلتك."
+        : /not confirmed/i.test(m) ? "أكد الإيميل الأول من الرسالة اللي وصلتلك."
         : /rate limit|too many/i.test(m) ? "محاولات كتير، استنى شوية وجرب."
         : "حصلت مشكلة، جرّب تاني.";
     }
