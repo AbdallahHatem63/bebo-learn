@@ -1,5 +1,17 @@
 // Starts signup or password reset: creates the account (signup), makes a code, stores only its hash, emails it.
+// Signup also saves the chosen country into app_metadata (service-key only, so the 30-day change rule in country.js can't be bypassed from the browser).
 import * as A from "./_auth.js";
+import { validCountry } from "./_countries.js";
+// Writes the signup country into app_metadata without touching the sign-in providers stored there. No country_changed_at here:
+// the 30-day clock starts from the first change in account settings, so a wrong pick at signup can still be fixed once.
+async function saveCountry(id, cc) {
+  if (!cc) return true;
+  const g = await A.sb("/auth/v1/admin/users/" + id, { method: "GET" });
+  if (!g.ok || !g.json) return false;
+  const base = g.json.app_metadata && typeof g.json.app_metadata === "object" ? g.json.app_metadata : {};
+  const p = await A.sb("/auth/v1/admin/users/" + id, { method: "PUT", body: JSON.stringify({ app_metadata: { ...base, country: cc } }) });
+  return p.ok;
+}
 export default async function handler(req, res) {
   if (!A.cors(req, res)) return;
   const b = A.bodyOf(req);
@@ -18,13 +30,18 @@ export default async function handler(req, res) {
     const first = String(b.first || "").trim().slice(0, 30), last = String(b.last || "").trim().slice(0, 30);
     if (password.length < 6 || password.length > 72 || !first || !last) return res.status(400).json({ error: "input" });
     const meta = { full_name: (first + " " + last).trim(), first_name: first, last_name: last };
+    const country = String(b.country || "").trim().toUpperCase();
+    if (country && !validCountry(country)) return res.status(400).json({ error: "country" });
     if (st && st.confirmed) return res.status(409).json({ error: "exists" });
     if (st) {
       const u = await A.sb("/auth/v1/admin/users/" + st.id, { method: "PUT", body: JSON.stringify({ password, user_metadata: meta }) });
       if (!u.ok) return res.status(500).json({ error: "server" });
+      if (!(await saveCountry(st.id, country))) return res.status(500).json({ error: "server" });
     } else {
       const u = await A.sb("/auth/v1/admin/users", { method: "POST", body: JSON.stringify({ email, password, email_confirm: false, user_metadata: meta }) });
       if (!u.ok) return res.status(u.status === 422 ? 409 : 500).json({ error: u.status === 422 ? "exists" : "server" });
+      const uid = u.json && u.json.id;
+      if (!uid || !(await saveCountry(uid, country))) return res.status(500).json({ error: "server" });
     }
   } else {
     proceed = !!(st && st.confirmed); // never reveal whether the email has an account
