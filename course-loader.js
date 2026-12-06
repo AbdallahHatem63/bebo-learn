@@ -12,4 +12,6 @@
  window.NXLoadReact=()=>{if(!reactReady)reactReady=script('react-course.js?v=1').then(()=>script('react-course-ui.js?v=1')).catch(e=>{reactReady=null;throw e;});return reactReady;};
  let backendReady=null;
  window.NXLoadBackend=()=>{if(!backendReady)backendReady=script('backend-course.js?v=1').then(()=>script('backend-course-ui.js?v=1')).catch(e=>{backendReady=null;throw e;});return backendReady;};
+ let pythonReady=null;
+ window.NXLoadPython=()=>{if(!pythonReady)pythonReady=script('python-course.js?v=1').then(()=>script('python-course-ui.js?v=1')).catch(e=>{pythonReady=null;throw e;});return pythonReady;};
 })();
