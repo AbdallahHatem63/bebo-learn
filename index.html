@@ -33,7 +33,10 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nexora-eg-web.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
   :root{--bg:#000;--ink:#fafafa;--ink2:#a1a1aa;--ink3:#71717a;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.035);--accent:#7cf5c6;--ac:#7cf5c6}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -244,7 +247,7 @@
 .mailform .big{margin:0}
 .or{display:flex;align-items:center;gap:12px;margin:16px 0 4px;color:#71717a;font-size:14px}
 .or:before,.or:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
-.site-foot{text-align:center;padding:34px 16px 40px;color:#71717a;font-size:14px;letter-spacing:.2px;border-top:1px solid rgba(255,255,255,.06);margin-top:40px}
+.site-foot{text-align:center;padding:34px 16px 40px;color:#9aa0ab;font-size:14px;letter-spacing:.2px;border-top:1px solid rgba(255,255,255,.06);margin-top:40px}
 .linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:#7cf5c6;font:inherit;font-size:14px;cursor:pointer;padding:6px}.linkbtn:disabled{opacity:.5;cursor:default}.codebox{text-align:center;letter-spacing:.5em;font-weight:800;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
 .mailform input[type=email]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;outline:0}
 .mailform input[type=email]:focus{border-color:rgba(124,245,198,.55)}
@@ -254,7 +257,7 @@
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: https:; connect-src 'self' https://dyuhpapzvwoelzlnjddn.supabase.co https://nexora-eg-web.vercel.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <!--
   Third-party notices for the two UI pieces added below.
   Chat composer adapted from Astryx "Chat Composer" (ChatComposerShowcase.tsx),
@@ -1457,14 +1460,14 @@ async function init() {
 (function () {
   const wrap = document.createElement("div");
   wrap.innerHTML = '<div class="nxb-scrim" id="nxbScrim" hidden></div>' +
-    '<aside class="nxb-menu" id="nxMenu" role="dialog" aria-modal="true" aria-label="القائمة" hidden>' +
+    '<div class="nxb-menu" id="nxMenu" role="dialog" aria-modal="true" aria-label="القائمة" hidden>' +
       '<div class="nxb-head"><i></i>Nexora</div>' +
-      '<a class="nxb-mi" id="nxbHome" href="#/" role="menuitem">الرئيسية<svg class="nxb-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>' +
-      '<a class="nxb-mi" id="nxbCourses" href="#/" role="menuitem">الكورسات<svg class="nxb-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>' +
-      '<a class="nxb-mi" id="nxbProfile" href="#/profile" role="menuitem">حسابك<svg class="nxb-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>' +
+      '<a class="nxb-mi" id="nxbHome" href="#/">الرئيسية<svg class="nxb-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>' +
+      '<a class="nxb-mi" id="nxbCourses" href="#/">الكورسات<svg class="nxb-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>' +
+      '<a class="nxb-mi" id="nxbProfile" href="#/profile">حسابك<svg class="nxb-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>' +
       '<div class="nxb-sep"></div>' +
-      '<button class="nxb-mi nxb-out" id="nxbLogout" type="button" role="menuitem">تسجيل خروج</button>' +
-    '</aside>';
+      '<button class="nxb-mi nxb-out" id="nxbLogout" type="button">تسجيل خروج</button>' +
+    '</div>';
   while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
   const menu = document.getElementById("nxMenu"), scrim = document.getElementById("nxbScrim");
   let lastFocus = null, closeT = null;
@@ -1618,7 +1621,7 @@ async function init() {
 <script src="code-editor.js?v=5"></script>
 <link rel="stylesheet" href="ui-interactions.css?v=6">
 <script src="ui-interactions.js?v=6"></script>
-<script>init();</script>
+<script>if(document.readyState==="loading")addEventListener("DOMContentLoaded",init);else init();</script>
 </body>
 </html>
 
