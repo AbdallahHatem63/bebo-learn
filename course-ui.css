@@ -14,7 +14,7 @@
 .nx-editor .btn-solid,.nx-editor button.btn-solid{color:#04120d;background:linear-gradient(100deg,#7cf5c6,#38bdf8);border-color:transparent}
 .nx-editor select,.nx-editor input,.nx-editor textarea{color:var(--ink);background:var(--panel2);border-color:var(--line)}
 .nx-editor label,.nx-editor span,.nx-editor small,.nx-editor p{color:inherit}
-.nx-ed-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nx-ed-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-22px;z-index:3;background:var(--panel);padding:8px 0}
 .nx-ed-head-actions{display:flex;gap:8px}
 .nx-editor.full{inset:0;width:auto;max-width:none;border-radius:0;z-index:210}
 .nx-editor.full .nx-ed-grid{flex:1}
