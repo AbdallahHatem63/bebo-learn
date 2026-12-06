@@ -27,3 +27,9 @@ button,a,input,textarea,select{touch-action:manipulation}
 @keyframes nx-ed-slide-l{from{transform:translateX(-105%);opacity:.3}to{transform:translateX(0);opacity:1}}
 @media(max-width:700px){#fab,#nxEditorFab{left:max(12px,env(safe-area-inset-left));right:auto}#panel{right:auto;left:8px}.nx-editor{right:auto;left:8px}#app{padding-bottom:190px}}
 @media(prefers-reduced-motion:reduce){.nx-editor{animation:none}}
+/* Left-to-right languages: tools move to bottom-right so they never cover left-aligned content. */
+html[dir=ltr] #fab,html[dir=ltr] #nxEditorFab{left:auto;right:max(16px,env(safe-area-inset-right))}
+html[dir=ltr] #panel{left:auto;right:16px;transform-origin:bottom right}
+html[dir=ltr] .nx-editor{left:auto;right:16px;animation-name:nx-ed-slide-r}
+@media(max-width:700px){html[dir=ltr] #fab,html[dir=ltr] #nxEditorFab{left:auto;right:max(12px,env(safe-area-inset-right))}html[dir=ltr] #panel{left:auto;right:8px}html[dir=ltr] .nx-editor{left:auto;right:8px}}
+@keyframes nx-ed-slide-r{from{transform:translateX(105%);opacity:.3}to{transform:translateX(0);opacity:1}}
