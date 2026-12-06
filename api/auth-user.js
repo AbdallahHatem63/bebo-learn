@@ -43,7 +43,9 @@ export default async function handler(req, res) {
     const key = nxKey(username);
     if (!NX_SHAPE.test(username)) return res.status(200).json({ ok: false, error: "shape" });
     if (RESERVED.includes(key)) return res.status(200).json({ ok: false, error: "reserved" });
-    if (await findUser(key)) return res.status(200).json({ ok: false, error: "taken" });
+    const holder = await findUser(key);
+    // the same person re-submitting their own pending signup is not a collision
+    if (holder && A.norm(holder.email) !== A.norm(b.email)) return res.status(200).json({ ok: false, error: "taken" });
     return res.status(200).json({ ok: true });
   }
 

@@ -423,7 +423,7 @@ function renderSignup(err) {
       if (mode === "up") {
         const country = window.NXCountry?.getSignupCountry();
         if (!country) { btn.disabled = false; er.textContent = "اختار دولتك الأول."; return; }
-        const chk = await authCall("auth-user", { action: "check", username: uname });
+        const chk = await authCall("auth-user", { action: "check", username: uname, email });
         if (!chk.ok) { btn.disabled = false; er.textContent = chk.error === "reserved" ? "اسم المستخدم ده محجوز، اختار اسم تاني." : chk.error === "taken" ? "اسم المستخدم ده متاخد، اختار اسم تاني." : "اسم المستخدم 3–20 حرف: حروف وأرقام و_ و. بس."; return; }
         const r = await authCall("auth-start", { purpose: "signup", email, password: pass, first, last, country, username: uname });
         if (!r.ok) { btn.disabled = false; if (r.error === "locked") return lockShow(er, Date.now() + (r.wait || 300) * 1000, waitLabel(r.wait || 300)); if (waitErr(r)) return waitRender(er, r); er.textContent = authErr(r.error); return; }
