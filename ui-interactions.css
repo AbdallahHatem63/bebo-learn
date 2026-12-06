@@ -6,7 +6,7 @@
 .nx-tool-scrim{position:fixed;inset:0;background:#0009;z-index:200;backdrop-filter:blur(3px)}
 .nx-tool-scrim[hidden]{display:none!important}
 .nx-editor{z-index:210;box-sizing:border-box;max-height:calc(100dvh - 32px)}
-.nx-ed-head{position:sticky;top:-1px;z-index:2;background:#101820;padding:4px 0 10px;flex:none}
+.nx-ed-head{position:sticky;top:-1px;z-index:2;background:var(--panel,#101820);padding:4px 0 10px;flex:none}
 .nx-ed-head #nxEdClose{min-width:90px;min-height:44px}
 .nx-menu-close{margin:0 0 14px;align-self:flex-start;min-height:44px}
 .nx-surface-open{overflow:hidden}
