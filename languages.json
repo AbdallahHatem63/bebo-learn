@@ -27,8 +27,8 @@
    "native": "Español",
    "dir": "ltr",
    "countries": "ES MX AR CO CL PE",
-   "site": false,
-   "lessons": false,
+   "site": true,
+   "lessons": true,
    "machine": true
   },
   {
