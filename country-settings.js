@@ -10,6 +10,21 @@
 */
 (function () {
   "use strict";
+  /* Test mode chip: shown only while the test account (test.html) is active. */
+  (function () {
+    let on = false; try { on = localStorage.getItem("nx_test") === "1"; } catch (e) {}
+    if (!on || /test\.html$/.test(location.pathname)) return;
+    const mk = () => {
+      if (document.getElementById("nxTestChip")) return;
+      const d = document.createElement("div"); d.id = "nxTestChip"; d.dir = "rtl";
+      d.style.cssText = "position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:2147483000;background:#facc15;color:#000;font:700 12px system-ui,Tahoma,sans-serif;padding:5px 12px;border-radius:999px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap";
+      d.innerHTML = '<span>🧪 وضع الاختبار</span><a href="test.html" style="color:#000;text-decoration:underline">صفحة الاختبار</a><a href="#" id="nxTestOut" style="color:#000;text-decoration:underline">خروج</a>';
+      document.body.appendChild(d);
+      document.getElementById("nxTestOut").onclick = (e) => { e.preventDefault(); try { ["nx_test", "nx_test_p", "nx_country", "nx_lang"].forEach((k) => localStorage.removeItem(k)); } catch (x) {} location.href = "./"; };
+    };
+    if (document.body) mk(); else document.addEventListener("DOMContentLoaded", mk);
+  })();
+
   /* The GitHub Pages copy has no /api and no shared accounts: send everyone to the full site. */
   if (/\.github\.io$/.test(location.hostname)) { location.replace("https://bebo-learn.vercel.app/" + location.search + location.hash); return; }
   const API = "https://bebo-learn.vercel.app/api/";
