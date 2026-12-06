@@ -354,7 +354,9 @@ function renderSignup(err) {
   const closeAuth = function () {
     const m = document.getElementById("nxAuthModal"); if (m) m.remove();
     document.removeEventListener("keydown", authKeys, true);
-    if (prevFocus && prevFocus.focus && document.contains(prevFocus)) prevFocus.focus();
+    const back = (prevFocus && prevFocus.focus && prevFocus !== document.body && document.contains(prevFocus))
+      ? prevFocus : document.querySelector('a[href="#/signin"], #signinBtn');
+    if (back && back.focus) back.focus();
   };
   const authKeys = function (e) {
     const m = document.getElementById("nxAuthModal"); if (!m) return;
