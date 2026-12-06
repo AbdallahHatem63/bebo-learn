@@ -901,17 +901,33 @@ document.addEventListener("click", (e) => {
   if (/^#\/(l|q|exam)\//.test(href) || href === "#/profile") { e.preventDefault(); showGate(); }
 }, true);
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+/* Supabase is only needed once the app boots, so it loads after the first paint */
+window.NXSupabase = function () {
+  if (window.supabase) return Promise.resolve();
+  if (window.__nxSbP) return window.__nxSbP;
+  window.__nxSbP = new Promise(function (res, rej) {
+    var s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
+    s.crossOrigin = "anonymous";
+    s.onload = function () { res(); };
+    s.onerror = function () { window.__nxSbP = null; rej(new Error("supabase")); };
+    document.head.appendChild(s);
+  });
+  return window.__nxSbP;
+};
 async function init() {
   if (NX_TEST) {
     user = { id: "nx-test", email: "test@local", user_metadata: { full_name: "حساب اختبار" } };
     try { const r = JSON.parse(localStorage.getItem("nx_test_p") || "null"); if (r) mergeP(r); } catch (e) {}
     P.name = P.name || "حساب اختبار";
+    try { await window.NXSupabase(); } catch (e) {}
     try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }) : null; } catch (e) { sb = null; }
     await window.NXCountry?.applyLocale(sb);
     route();
     return;
   }
   app.innerHTML = '<div class="center"><p class="muted" style="text-align:center">جارِ التحميل...</p></div>';
+  try { if (isWeb()) await window.NXSupabase(); } catch (e) {}
   if (isWeb() && window.supabase) {
     try {
       sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true } });

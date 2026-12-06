@@ -260,7 +260,6 @@ html.light{--panel:#ffffff;--panel2:#eef1f5;--menu1:#ffffff;--menu2:#f1f3f7;--ac
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: https:; connect-src 'self' https://dyuhpapzvwoelzlnjddn.supabase.co https://nexora-eg-web.vercel.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <!--
   Third-party notices for the two UI pieces added below.
   Chat composer adapted from Astryx "Chat Composer" (ChatComposerShowcase.tsx),
@@ -567,7 +566,7 @@ html.light{--panel:#ffffff;--panel2:#eef1f5;--menu1:#ffffff;--menu2:#f1f3f7;--ac
 <script src="code-editor.js?v=5" defer></script>
 <link rel="stylesheet" href="ui-interactions.css?v=6">
 <script src="ui-interactions.js?v=6" defer></script>
-<script>if(document.readyState==="loading")addEventListener("DOMContentLoaded",init);else init();</script>
+<script>if(document.readyState==="loading")addEventListener("DOMContentLoaded",function(){init()});else init();</script>
 </body>
 </html>
 
