@@ -139,6 +139,7 @@
   html[dir=ltr] .opt,html[dir=ltr] .about{text-align:start}
   html[dir=ltr] .fhead h1{text-align:left!important}
   html[dir=ltr] .nxb-menu{right:auto;left:0;border-left:0;border-right:1px solid var(--line);box-shadow:30px 0 70px -34px #000}
+  html[dir=ltr] .nxb-menu:not(.on){transform:translateX(-105%)}
   html[dir=ltr] .nx-out-tx{right:auto;left:0}
   html.nx-i18n-wait body{visibility:hidden}`;
   function label() { const l = byCode[active]; return active === "ar" ? "ع" : (l ? l.code.toUpperCase() : active); }
