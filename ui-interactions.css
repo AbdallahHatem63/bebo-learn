@@ -1,6 +1,9 @@
 /* Stable tool positions and one visible interactive surface. */
 #fab{left:auto;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;z-index:90}
-#nxEditorFab{left:auto;right:max(16px,env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom));width:56px;height:56px;z-index:90}
+#nxEditorFab{left:auto;right:max(16px,env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom));width:56px;height:56px;z-index:90;border:0;border-radius:50%;padding:0;color:#000;background:linear-gradient(135deg,#7cf5c6,#38bdf8);display:grid;place-items:center;box-shadow:0 10px 40px rgba(56,189,248,.45);font:0/0 ui-monospace,monospace;line-height:0;transition:transform var(--dur-1,.3s) var(--ease-out,ease)}
+#nxEditorFab:hover{transform:scale(1.06)}
+#nxEditorFab:active{transform:scale(.95)}
+#nxEditorFab svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #panel{left:auto;right:16px;top:auto;bottom:calc(88px + env(safe-area-inset-bottom));width:min(410px,calc(100vw - 32px));height:min(580px,calc(100dvh - 112px));max-height:calc(100dvh - 32px);z-index:210;transform-origin:bottom right}
 #panel:not(.open){visibility:hidden}
 .nx-tool-scrim{position:fixed;inset:0;background:#0009;z-index:200;backdrop-filter:blur(3px)}
