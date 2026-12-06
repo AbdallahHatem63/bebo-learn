@@ -3,7 +3,7 @@ window.NXLoadEditor = function () {
   if (window.__nxEdP) return window.__nxEdP;
   window.__nxEdP = new Promise(function (res, rej) {
     var s = document.createElement("script");
-    s.src = "code-editor.js?v=9";
+    s.src = "code-editor.js?v=10";
     s.onload = function () { res(); };
     s.onerror = function () { window.__nxEdP = null; rej(new Error("editor")); };
     document.head.appendChild(s);
@@ -878,7 +878,8 @@ addMsg("أهلًا! أنا مساعدك. اسألني عن أي حاجة مش ف
 
 /* ---------- التنقل ---------- */
 async function route() {
-  if (location.hash === "#/editor") { /* full-screen editor page */
+  if (!window.__nxRouted) { window.__nxRouted = 1; if (location.hash === "#/editor") history.replaceState(null, "", location.pathname + location.search + "#/"); } /* a stale #/editor from a reload or bookmark never opens the editor */
+  if (location.hash === "#/editor") { /* full-screen editor page, only when the user navigates here */
     try { await window.NXLoadEditor(); window.NXEditor.openFull(); } catch (e) { location.hash = "#/"; }
     return;
   }
