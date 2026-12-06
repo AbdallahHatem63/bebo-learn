@@ -10,12 +10,12 @@
  function country(){try{return localStorage.getItem('nx_country')||'EG';}catch{return 'EG';}}
  async function load(){
   const cc=country().toUpperCase(),group=window.NXCountry?.localeFor(cc)||'ar-eg';
-  const wanted=cc==='EG'?'ar-eg':'ar-'+cc.toLowerCase();
+  const ul=window.NXLang?.lessonLocale?.()||'';const wanted=ul||(cc==='EG'?'ar-eg':'ar-'+cc.toLowerCase());
   if(attempted===wanted)return;
   attempted=wanted;
   try{
    if(!manifest){let r=await fetch('course-locales/manifest.json?v='+C.version);if(!r.ok)throw Error('manifest unavailable');manifest=await r.json();}
-   const locale=manifest.available.includes(wanted)?wanted:manifest.available.includes(group)?group:'ar-eg';
+   const locale=manifest.available.includes(wanted)?wanted:ul?'ar-eg':manifest.available.includes(group)?group:'ar-eg';
    reset();active='ar-eg';
    if(locale!=='ar-eg'){
     let r=await fetch('course-locales/lessons-'+locale+'.json?v='+C.version);if(!r.ok)throw Error('overlay unavailable');let pack=await r.json();
@@ -29,7 +29,7 @@
  window.NXLessonLocale={
   refresh(){if(pending)return pending;pending=load().finally(()=>pending=null);return pending;},
   active:()=>active,
-  note:()=>active==='ar-eg'&&country()!=='EG'?'شرح الدروس ظاهر بالمصري مؤقتًا، لأن نسخة لهجة بلدك لسه مش جاهزة. الكود والمحتوى التعليمي واحد.':'',
+  note:()=>!(window.NXLang&&NXLang.current()!=='ar')&&active==='ar-eg'&&country()!=='EG'?'شرح الدروس ظاهر بالمصري مؤقتًا، لأن نسخة لهجة بلدك لسه مش جاهزة. الكود والمحتوى التعليمي واحد.':'',
   source:()=>base
  };
 })();

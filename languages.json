@@ -1,0 +1,6 @@
+{
+  "note": "Language registry. To add a language: drop site-locales/<code>.json, optionally course-locales/lessons-<code>.json, and add one entry here (code, English name, native name, dir, countries). Arabic dialects are handled by country-settings.js and are only for Arabic.",
+  "languages": [
+    {"code": "en", "name": "English", "native": "English", "dir": "ltr", "countries": "GB US IE CA AU NZ", "site": true, "lessons": false, "machine": true}
+  ]
+}

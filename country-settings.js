@@ -371,6 +371,7 @@
     const loc = localeFor(cc || "EG");
     if (window.NXI18N) window.NXI18N.set(loc);
     const rtl = loc !== "en";
+    if (window.NXLang) { window.NXLang.applyDir(); window.NXLang.recheck && window.NXLang.recheck(); return loc; }
     document.documentElement.lang = loc;
     document.documentElement.dir = rtl ? "rtl" : "ltr";
     return loc;
