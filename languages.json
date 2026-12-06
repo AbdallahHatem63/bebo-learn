@@ -37,8 +37,8 @@
    "native": "Türkçe",
    "dir": "ltr",
    "countries": "TR",
-   "site": false,
-   "lessons": false,
+   "site": true,
+   "lessons": true,
    "machine": true
   },
   {
