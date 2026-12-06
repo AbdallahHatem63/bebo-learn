@@ -546,7 +546,7 @@ const app = document.getElementById("app");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const vk = (lid) => (LANGS[lid] && LANGS[lid].v) ? lid + "-v" + LANGS[lid].v : lid;
-const courseOf = (lid) => lid === "html" ? window.NX_HTML_COURSE : lid === "css" ? window.NX_CSS_COURSE : lid === "js" ? window.NX_JS_COURSE : lid === "react" ? window.NX_REACT_COURSE : null;
+const courseOf = (lid) => lid === "html" ? window.NX_HTML_COURSE : lid === "css" ? window.NX_CSS_COURSE : lid === "js" ? window.NX_JS_COURSE : lid === "react" ? window.NX_REACT_COURSE : lid === "backend" ? window.NX_BACKEND_COURSE : null;
 const lk = (lid, i) => courseOf(lid)?.lessons[i]?.progressKey || vk(lid) + "/" + i;
 const qCount = (lid) => (QUIZ[lid] || []).reduce((s, p) => s + p.length, 0);
 const ghIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.200 1.8 1.200 1 1.800 2.800 1.300 3.400 1 .1-.8.4-1.300.8-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.8 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.4.8 1.100.8 2.200v3.200c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg>';
@@ -945,6 +945,7 @@ function renderLang(fid, lid) {
   if(lid === "css" && window.nxCssLang) return nxCssLang(fid);
   if(lid === "js" && window.nxJsLang) return nxJsLang(fid);
   if(lid === "react" && window.nxReactLang) return nxReactLang(fid);
+  if(lid === "backend" && window.nxBackendLang) return nxBackendLang(fid);
   const f = fieldOf(fid), L = LANGS[lid];
   ctx = "المتعلم في صفحة لغة " + L.name;
   let next = L.lessons.findIndex((_, i) => !P.lessons[lk(lid, i)]);
@@ -1015,6 +1016,7 @@ function renderLesson(fid, lid, n) {
   if(lid === "css" && window.nxCssLesson) return nxCssLesson(fid,n);
   if(lid === "js" && window.nxJsLesson) return nxJsLesson(fid,n);
   if(lid === "react" && window.nxReactLesson) return nxReactLesson(fid,n);
+  if(lid === "backend" && window.nxBackendLesson) return nxBackendLesson(fid,n);
   const f = fieldOf(fid), L = LANGS[lid];
   const i = n - 1, [title, text, code, task, out] = L.lessons[i];
   ctx = `المتعلم دلوقتي في لغة ${L.name}، الدرس ${n}: ${title}. الشرح: ${text}`;
@@ -1055,6 +1057,7 @@ function renderQuiz(fid, lid, n) {
   if(lid === "css" && window.nxCssQuiz) return nxCssQuiz(fid,n);
   if(lid === "js" && window.nxJsQuiz) return nxJsQuiz(fid,n);
   if(lid === "react" && window.nxReactQuiz) return nxReactQuiz(fid,n);
+  if(lid === "backend" && window.nxBackendQuiz) return nxBackendQuiz(fid,n);
   const f = fieldOf(fid), L = LANGS[lid], i = n - 1, last = n === L.lessons.length;
   ctx = `المتعلم بيجاوب سؤال بعد درس ${L.lessons[i][0]} في ${L.name}`;
   app.innerHTML = `${nav()}<div style="--ac:${f.c}">
@@ -1078,6 +1081,7 @@ function renderExam(fid, lid) {
   if(lid === "css" && window.nxCssExam) return nxCssExam(fid);
   if(lid === "js" && window.nxJsExam) return nxJsExam(fid);
   if(lid === "react" && window.nxReactExam) return nxReactExam(fid);
+  if(lid === "backend" && window.nxBackendExam) return nxBackendExam(fid);
   const f = fieldOf(fid), L = LANGS[lid];
   ctx = "المتعلم بيمتحن في " + L.name;
   const items = shuffle([].concat(...QUIZ[lid].map((p) => p)));
@@ -1331,7 +1335,7 @@ async function route() {
   const authed = isAuthed();
   fab.style.display = panel.style.display = authed ? "" : "none";
   if (!authed) { if (pendRestore()) return; return routeGuest(p); }
-  if (p[2] === 'html' || p[2] === 'css' || p[2] === 'js' || p[2] === 'react' || p[0] === 'f' || p[0] === 'profile' || !p[0]) { try { await window.NXLoadHTML?.(); await window.NXLoadCSS?.(); await window.NXLoadJS?.(); await window.NXLoadReact?.(); await window.NXLessonLocale?.refresh(); } catch(e) { app.innerHTML=nav()+'<section class="study-card"><h1>تحميل الدروس ماكملش</h1><p>اتأكد من الإنترنت وجرب تفتح الدرس تاني.</p><a class="btn" href="#/f/web">ارجع للمسار</a></section>';return; } }
+  if (p[2] === 'html' || p[2] === 'css' || p[2] === 'js' || p[2] === 'react' || p[2] === 'backend' || p[0] === 'f' || p[0] === 'profile' || !p[0]) { try { await window.NXLoadHTML?.(); await window.NXLoadCSS?.(); await window.NXLoadJS?.(); await window.NXLoadReact?.(); await window.NXLoadBackend?.(); await window.NXLessonLocale?.refresh(); } catch(e) { app.innerHTML=nav()+'<section class="study-card"><h1>تحميل الدروس ماكملش</h1><p>اتأكد من الإنترنت وجرب تفتح الدرس تاني.</p><a class="btn" href="#/f/web">ارجع للمسار</a></section>';return; } }
   if (p[0] === "signin" || p[0] === "signup") { history.replaceState(null, "", "#/"); return route(); }
   const own = fieldOf(P.field);
   if (p[0] === "profile") return renderProfile();
