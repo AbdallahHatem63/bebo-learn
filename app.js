@@ -10,6 +10,8 @@ window.NXLoadEditor = function () {
   });
   return window.__nxEdP;
 };
+/* the theme row keeps the drawer open: stop the click before any outside handler sees it */
+document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("#nxbTheme")) e.stopImmediatePropagation(); }, true);
 window.NXEditor = {
   open: function () { var args = arguments; window.NXLoadEditor().then(function () { window.NXEditor.open.apply(window.NXEditor, args); }).catch(function () {}); },
   close: function () {}

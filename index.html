@@ -484,7 +484,7 @@ html.light{--panel:#ffffff;--panel2:#eef1f5;--menu1:#ffffff;--menu2:#f1f3f7;--ac
 
   .nxb-scrim{position:fixed;inset:0;z-index:70;background:rgba(var(--b),.55);backdrop-filter:blur(2px);opacity:0;transition:opacity var(--dur-2) var(--ease-out)}
   .nxb-scrim.on{opacity:1}
-  .nxb-menu{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(320px,86vw);display:flex;flex-direction:column;gap:6px;padding:20px 16px;overflow:auto;
+  .nxb-menu{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(320px,86vw);display:flex;flex-direction:column;gap:6px;padding:20px 16px;overflow:auto;scrollbar-gutter:stable;
     background:linear-gradient(180deg,var(--menu1),var(--menu2));border-left:1px solid var(--line);box-shadow:-30px 0 70px -34px #000;
     transform:translateX(100%);transition:transform var(--dur-2) var(--ease-out)}
   .nxb-menu.on{transform:none}
