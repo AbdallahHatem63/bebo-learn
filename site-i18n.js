@@ -121,14 +121,14 @@
 
   /* ---------- switcher ---------- */
   const CSS = `
-  #nxLangBtn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:inherit;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-inline:8px;line-height:1.2}
-  #nxLangBtn:hover{background:rgba(255,255,255,.14)}
-  #nxLangPanel{position:fixed;inset:0;z-index:100000;background:rgba(5,8,20,.72);display:flex;align-items:flex-end;justify-content:center}
-  #nxLangPanel .box{background:#12162b;color:#eef;width:min(520px,100%);max-height:78vh;border-radius:18px 18px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(255,255,255,.14)}
-  #nxLangPanel input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:inherit;font:inherit;box-sizing:border-box}
+  #nxLangBtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--glass);color:inherit;border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-inline:8px;line-height:1.2}
+  #nxLangBtn:hover{background:var(--line)}
+  #nxLangPanel{position:fixed;inset:0;z-index:100000;background:var(--panelGlass);display:flex;align-items:flex-end;justify-content:center}
+  #nxLangPanel .box{background:var(--panel);color:var(--ink);width:min(520px,100%);max-height:78vh;border-radius:18px 18px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+  #nxLangPanel input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:inherit;font:inherit;box-sizing:border-box}
   #nxLangPanel .list{overflow:auto;display:flex;flex-direction:column;gap:6px}
-  #nxLangPanel .it{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;font:inherit;cursor:pointer;text-align:start}
-  #nxLangPanel .it.on{border-color:#7cf5c6;background:rgba(124,245,198,.12)}
+  #nxLangPanel .it{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:inherit;font:inherit;cursor:pointer;text-align:start}
+  #nxLangPanel .it.on{border-color:var(--accentText);background:rgba(124,245,198,.12)}
   #nxLangPanel .it small{opacity:.65;font-size:12px}
   #nxLangPanel .hd{display:flex;justify-content:space-between;align-items:center;font-weight:800}
   #nxLangPanel .hd button{background:none;border:0;color:inherit;font-size:22px;cursor:pointer}
