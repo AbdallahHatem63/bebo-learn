@@ -165,6 +165,7 @@ async function afterAuth() {
   if (!user) return;
   await loadP();
   await window.NXCountry?.applyLocale(sb);
+  const am = document.getElementById("nxAuthModal"); if (am) am.remove();
   location.hash = "#/";
   route();
 }
