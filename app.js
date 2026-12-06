@@ -1036,6 +1036,8 @@ async function init() {
     root.classList.toggle("light", light);
     try { localStorage.setItem("nx_theme", light ? "light" : "dark"); } catch (e) {}
     themeSync();
+  const themeRow = menu.querySelector("#nxbTheme");
+  if (themeRow) ["click", "mousedown", "touchstart"].forEach(function (ev) { themeRow.addEventListener(ev, function (e) { e.stopPropagation(); }, true); });
   });
   themeSync();
 
