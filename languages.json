@@ -57,8 +57,8 @@
    "native": "فارسی",
    "dir": "rtl",
    "countries": "IR",
-   "site": false,
-   "lessons": false,
+   "site": true,
+   "lessons": true,
    "machine": true
   },
   {
