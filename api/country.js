@@ -47,7 +47,7 @@ export default async function handler(req, res) {
     const cc = String(b.country || "").trim().toUpperCase();
     if (!validCountry(cc)) return res.status(400).json({ error: "country" });
     const cur = shape(meta, now);
-    if (!cur.can_change) return res.status(429).json({ error: "cooldown", ...cur });
+    if (!cur.can_change) return res.status(429).json({ ...cur, ok: false, error: "cooldown" });
     // app_metadata is replaced wholesale by a PUT, and it carries the sign-in providers, so merge first.
     const g = await A.sb("/auth/v1/admin/users/" + u.id, { method: "GET" });
     if (!g.ok || !g.json) return res.status(500).json({ error: "server" });

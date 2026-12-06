@@ -273,7 +273,7 @@
         body: JSON.stringify(body),
       });
       const j = await r.json().catch(() => ({}));
-      return r.ok && j.ok ? j : { ok: false, ...j };
+      return r.ok && j.ok ? j : { ...j, ok: false };
     } catch (e) { return { ok: false, error: "net" }; }
   }
 
