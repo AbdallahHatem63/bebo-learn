@@ -8,3 +8,9 @@
 @keyframes nx-ed-slide{from{transform:translateX(105%);opacity:.3}to{transform:translateX(0);opacity:1}}
 @media(max-width:700px){.nx-ed-fab{left:auto;right:16px;bottom:24px;width:54px;height:54px}.nx-editor{left:auto;right:8px;top:8px;bottom:8px;width:calc(100vw - 16px)}}
 @media(prefers-reduced-motion:reduce){.nx-editor{animation:none}}
+/* the editor panel is always a dark slab, so its own controls must not take the page theme colours */
+.nx-editor .btn,.nx-editor button{color:#e5edf3;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.nx-editor .btn:hover,.nx-editor button:hover{background:rgba(255,255,255,.16)}
+.nx-editor .btn-solid,.nx-editor button.btn-solid{color:#04120d;background:linear-gradient(100deg,#7cf5c6,#38bdf8);border-color:transparent}
+.nx-editor select,.nx-editor input,.nx-editor textarea{color:#e5edf3;background:#0b1219;border-color:rgba(255,255,255,.18)}
+.nx-editor label,.nx-editor span,.nx-editor small,.nx-editor p{color:inherit}
