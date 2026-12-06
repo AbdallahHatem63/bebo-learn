@@ -901,6 +901,7 @@ async function route() {
 function routeGuest(p) {
   ctx = "";
   if (p[0] === "signin" || p[0] === "signup") {
+    if (!sb) { nxAuthReady().then(function () { if (isAuthed()) return route(); if (!sb) return renderPublic(); routeGuest(p); }).catch(function () { renderPublic(); }); return; }
     if (!document.querySelector("#app > section.nx-public")) renderPublic();
     history.replaceState(null, "", "#/");
     renderSignup();
@@ -974,6 +975,31 @@ window.NXSupabase = function () {
   });
   return window.__nxSbP;
 };
+/* auth is its own async step: nothing waits on it to paint the page */
+async function nxAuthReady() {
+  if (sb) return sb;
+  if (window.__nxAuthP) return window.__nxAuthP;
+  window.__nxAuthP = (async function () {
+    try { if (isWeb()) await window.NXSupabase(); } catch (e) {}
+    if (!isWeb() || !window.supabase) return null;
+    try {
+      sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true } });
+      const { data } = await sb.auth.getSession();
+      user = data.session ? data.session.user : null;
+      if (user) { await loadP(); await window.NXCountry?.applyLocale(sb); }
+      if (location.search) history.replaceState(null, "", location.pathname + location.hash);
+    } catch (e) { sb = null; }
+    return sb;
+  })();
+  return window.__nxAuthP;
+}
+function hasStoredSession() {
+  try { for (var i = 0; i < localStorage.length; i++) { if (/^sb-.*-auth-token/.test(localStorage.key(i) || "")) return true; } } catch (e) {}
+  return false;
+}
+function authCallback() {
+  return /[?&](code|error|error_description)=/.test(location.search) || /#.*(access_token|refresh_token|error)=/.test(location.hash);
+}
 async function init() {
   if (NX_TEST) {
     user = { id: "nx-test", email: "test@local", user_metadata: { full_name: "حساب اختبار" } };
@@ -986,17 +1012,15 @@ async function init() {
     if (window.NXBootHide) window.NXBootHide();
     return;
   }
-  /* keep the static hero painted while the session restores: no blank frame, no second hero render */
-  try { if (isWeb()) await window.NXSupabase(); } catch (e) {}
-  if (isWeb() && window.supabase) {
-    try {
-      sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true } });
-      const { data } = await sb.auth.getSession();
-      user = data.session ? data.session.user : null;
-      if (user) { await loadP(); await window.NXCountry?.applyLocale(sb); }
-      if (location.search) history.replaceState(null, "", location.pathname + location.hash);
-    } catch (e) { sb = null; }
+  /* a visitor with no stored session paints at once: the auth round-trip loads after the page is idle */
+  if (isWeb() && !hasStoredSession() && !authCallback()) {
+    route();
+    if (window.NXBootHide) window.NXBootHide();
+    var late = function () { nxAuthReady().then(function () { if (user) route(); }).catch(function () {}); };
+    if (window.requestIdleCallback) requestIdleCallback(late, { timeout: 4000 }); else setTimeout(late, 2000);
+    return;
   }
+  await nxAuthReady();
   route();
   if (window.NXBootHide) window.NXBootHide();
 }
