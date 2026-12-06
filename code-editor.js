@@ -13,7 +13,7 @@
  function run(){stop();out.replaceChildren();drafts[mode]=input.value;const code=input.value;
  if(!defaults.hasOwnProperty(mode)){note('اللغة دي مش مفعّلة هنا. محتاجة بيئة تشغيل مخصصة أو سيرفر، ومش هنشغّلها بلغة غلط.');return;}
  if(mode==='html'||mode==='css'){
-  const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.setAttribute('referrerpolicy','no-referrer');f.title='معاينة الكود المعزولة';
+  const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-forms');f.setAttribute('referrerpolicy','no-referrer');f.title='معاينة الكود المعزولة';
   const assets=new URL('course-assets/',location.href).href;
   const policy='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' https:; style-src \'unsafe-inline\' https:; img-src https: data: blob: '+assets+'; font-src https: data:; connect-src https:; media-src https: data: '+assets+'; frame-src \'none\'; form-action \'none\'; base-uri \'none\'">';
   if(mode==='css')f.srcdoc='<!doctype html><html lang="ar" dir="rtl"><head>'+policy+'<meta charset="utf-8"><style>'+code+'</style></head><body><h1>صفحة تجرب عليها CSS</h1><p>لون النص وحجمه ومسافاته بإيدك.</p><div class="box">ده عنصر class اسمه box</div><button>زر تجريبي</button></body></html>';

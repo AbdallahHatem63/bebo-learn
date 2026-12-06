@@ -1090,6 +1090,2089 @@ window.NX_HTML_COURSE = {
       "progressKey": "html-v5/bridge-02"
     },
     {
+      "title": "form: أول استمارة ليها بداية ونهاية",
+      "goal": "تجمع حقل وزر وتفهم الفرق بين شكل الفورم ومعالجة البيانات.",
+      "outcome": "استمارة اقتراح كتاب بتعرض قيمة الاقتراح محليًا من غير إرسال أو حفظ.",
+      "sections": [
+        [
+          "الفورم بيحل مشكلة إيه؟",
+          "صفحة المكتبة بتعرض معلومات، لكن لما تحب تسأل الزائر عن كتاب يقترحه محتاج مكان يدخّل فيه الإجابة. عنصر form بيجمع عناصر الإدخال اللي تخص نفس المهمة. هنبدأ بحقل واحد وزر واضح بدل استمارة طويلة. الفورم مش صندوق سحري بيعمل حساب أو قاعدة بيانات، هو جزء الواجهة اللي بيجمع القيم ويحدد طريقة تقديمها."
+        ],
+        [
+          "اكتب حدود المهمة",
+          "افتح form وحط جواه label وinput وزر button، وبعدهم اقفل form. متحطش form جوه form تاني. الحقل هنا ليه name اسمه book، ودي تسمية البيانات، بينما label بيوضح للإنسان المطلوب. هنفهم ربط label بالحقل في الدرس الجاي. الزر type=\"submit\" معناه تقديم الاستمارة، مش مجرد شكل قابل للضغط."
+        ],
+        [
+          "الإرسال الحقيقي محتاج جهة تستقبل",
+          "في موقع متصل بسيرفر، action بيحدد عنوان الاستقبال وmethod بتحدد طريقة الطلب. المتصفح يقدر ينشئ طلب HTTP، لكن HTML لوحدها مبتعالجش البيانات ومبتحفظهاش في قاعدة بيانات. إحنا مش موفرين باك إند في الملف ده. المساعد الجاهز بلغة JavaScript بيوقف الإرسال ويعرض معاينة محلية. متدخلش بيانات حقيقية."
+        ],
+        [
+          "جرّب دورة كاملة",
+          "احفظ المثال باسم index.html وافتحه، اكتب اسم كتاب وهمي واضغط اعرض المعاينة. هتشوف book وقيمته تحت الاستمارة من غير تغيير الصفحة. ده أثر المساعد الجاهز مش قدرة HTML على التخزين. حدّث الصفحة وهتلاحظ إن المعاينة اختفت. المطلوب دلوقتي تفهم حدود form وتجرب الحقل والزر، مش تحفظ كود المساعد."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>form: أول استمارة ليها بداية ونهاية</title></head><body>\n<h1>form: أول استمارة ليها بداية ونهاية</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"book\">كتاب تقترحه</label><input id=\"book\" name=\"book\"><button type=\"submit\">اعرض المعاينة</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ استمارة مستقلة لاقتراح اسم نادي، فيها حقل وزر معاينة.",
+          "hint": "اجمع الوصف والحقل والزر داخل form.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"club\">اسم النادي</label><input id=\"club\" name=\"club\"><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "تكتب اسمًا وتضغط الزر فتظهر قيمة club محليًا من غير تنقل."
+        },
+        {
+          "prompt": "خلّي استمارة الكتاب تجمع اسم الكتاب واسم الكاتب كقيمتين.",
+          "hint": "كل input محتاج name مختلف.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p><label for=\"book\">الكتاب</label><input id=\"book\" name=\"book\"></p><p><label for=\"author\">الكاتب</label><input id=\"author\" name=\"author\"></p><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "المعاينة فيها book وauthor وقيمة كل واحد."
+        }
+      ],
+      "checks": [
+        "أحدد بداية ونهاية form من غير تداخل.",
+        "أشرح ليه المعاينة مش قاعدة بيانات."
+      ],
+      "questions": [
+        [
+          "المعاينة ظهرت. هل اتسجل اقتراح على سيرفر؟",
+          [
+            "أيوه تلقائيًا",
+            "لا، المثال محلي بس",
+            "أيوه لو اسمه index"
+          ],
+          1,
+          "المساعد بيمنع الإرسال. وجود form مش دليل على وجود باك إند."
+        ],
+        [
+          "أنهي تركيب نتجنبه؟",
+          [
+            "حقل وزر داخل form",
+            "form داخل form",
+            "label قبل input"
+          ],
+          1,
+          "النماذج المتداخلة غير صحيحة. خلي لكل مهمة form مستقلة."
+        ]
+      ],
+      "progressKey": "html-v5/forms-01"
+    },
+    {
+      "title": "label: اسم الحقل جزء من استخدامه",
+      "goal": "تربط وصف ظاهر بكل حقل وتختبر الربط.",
+      "outcome": "بطاقة قارئ بحقلين، الضغط على وصف كل حقل ينقل التركيز له.",
+      "sections": [
+        [
+          "وصف يفضل موجود",
+          "الزائر لازم يعرف الحقل عايز إيه قبل الكتابة وبعدها. label هو الاسم الظاهر للحقل، مش مجرد جملة شكلها قريب منه. placeholder ممكن يعرض مثالًا مؤقتًا، لكنه بيختفي لما تكتب ومش بديل عن الاسم. هنبني بطاقة قارئ باسم ومدينة، وكل حقل له وصف واضح يفضل ظاهر طول الوقت."
+        ],
+        [
+          "الربط بالحروف بالظبط",
+          "اكتب id مميز على input، واكتب نفس القيمة في for على label. لو الحقل id=\"reader\" يبقى الوصف for=\"reader\"، مش name ولا نوع الحقل. قيمة id لازم تكون فريدة داخل الصفحة. name له دور تاني: مفتاح القيمة في بيانات الفورم. ممكن الاتنين يبقوا نفس الكلمة، لكن وظيفتهم مش واحدة."
+        ],
+        [
+          "اختبر الربط بدل شكله",
+          "اضغط على كلمة اسم القارئ. لو الربط صحيح مؤشر الكتابة هيروح للحقل المقصود. بعد كده استخدم Tab للتنقل، واكتب قيمة وهمية في كل حقل. أدوات المساعدة تقدر تستخدم الاسم المرتبط لتوضيح وظيفة الحقل. قرب النص من المربع بصريًا لوحده مش بيعمل العلاقة دي في HTML."
+        ],
+        [
+          "لما تضيف حقل تالت",
+          "انسخ البنية مش الهوية: غيّر id وfor مع بعض وخلي name مناسب للبيانات الجديدة. لو نسخت reader لحقل المدينة، الضغط على الوصف ممكن يروح لأول عنصر بدل اللي تقصده. المساعد تحت المثال بيعاين القيم محليًا فقط. وجود أوصاف صحيحة بيحسن استخدام الفورم، لكنه مش بيضيف إرسال أو حفظ."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>label: اسم الحقل جزء من استخدامه</title></head><body>\n<h1>label: اسم الحقل جزء من استخدامه</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p><label for=\"reader\">اسم القارئ</label><input id=\"reader\" name=\"reader\"></p><p><label for=\"city\">المدينة</label><input id=\"city\" name=\"city\" placeholder=\"مثال: الإسماعيلية\"></p><button type=\"submit\">عاين البطاقة</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ بطاقة استعارة مستقلة باسم القارئ وعنوان الكتاب، وكل وصف يركز حقله.",
+          "hint": "طابق كل for مع id فريد.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p><label for=\"borrower\">اسم القارئ</label><input id=\"borrower\" name=\"borrower\"></p><p><label for=\"title\">عنوان الكتاب</label><input id=\"title\" name=\"title\"></p><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "الضغط على كل label يركز الحقل الصحيح، والمعاينة تعرض القيمتين."
+        },
+        {
+          "prompt": "صلح وصف مدينة for بتاعه town لكن الحقل id بتاعه city، وسيب name كما هي.",
+          "hint": "for بيرتبط بالهوية مش اسم البيانات.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"city\">المدينة</label><input id=\"city\" name=\"town\"><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "الضغط على المدينة يركز الحقل، ومفتاح المعاينة town."
+        }
+      ],
+      "checks": [
+        "أفرق بين for وid وname.",
+        "أختبر الوصف بالنقر مش بالنظر بس."
+      ],
+      "questions": [
+        [
+          "حقل id=\"city\" وname=\"town\". قيمة for المناسبة؟",
+          [
+            "town",
+            "city",
+            "text"
+          ],
+          1,
+          "for بيربط بالـ id، مش مفتاح البيانات."
+        ],
+        [
+          "ليه placeholder مش بديل كافي؟",
+          [
+            "بيختفي مع الكتابة ومش اسم دائم",
+            "بيحفظ البيانات",
+            "بيمنع العربي"
+          ],
+          0,
+          "الوصف الدائم يفضل واضح بعد كتابة القيمة."
+        ]
+      ],
+      "progressKey": "html-v5/forms-02"
+    },
+    {
+      "title": "input text: بيانات قصيرة من سطر واحد",
+      "goal": "تفصل بين هوية الحقل واسمه وقيمته والمثال.",
+      "outcome": "بطاقة لقب قارئ فيها لقب ومدينة وحدود طول واضحة.",
+      "sections": [
+        [
+          "اختار نوع يناسب المعلومة",
+          "اسم شخص أو لقب أو مدينة بيانات نصية قصيرة. input type=\"text\" معمول لسطر واحد، وinput عنصر فاضي ملوش وسم قفل. كتابة النوع بوضوح مفيدة للتعلم حتى لو text هو الافتراضي. متستخدمش textarea لمجرد إنك عايز مربع أعرض. عرض الحقل موضوع تصميم، وطبيعة البيانات هي اللي تحدد نوعه."
+        ],
+        [
+          "أربع معلومات مش نفس الحاجة",
+          "label اسم مفهوم للزائر، وid بيربطه بالحقل، وname مفتاح البيانات، وvalue قيمة ابتدائية فعلية. أما placeholder فمجرد مثال جوه الحقل الفاضي ومش بيتحول لقيمة لما تعاين. جرّب تسيب اللقب فاضي وشوف إن المثال الرمادي مش اتسجل كلقب. خليك واضح في الأسماء بدل field1 وfield2."
+        ],
+        [
+          "حدود طول لها سبب",
+          "هنطلب لقب من 3 إلى 20 حرف باستخدام minlength وmaxlength ومعاهم required عشان الفراغ ميبقاش مقبول. minlength لوحدها مش بتخلي الحقل مطلوب. اكتب حرفين بنفسك وجرب التقديم، وبعدها اكتب لقبًا أطول. المتصفح ممكن يمنع الزيادة عن maxlength أثناء الكتابة. القيود دي تجربة واجهة، والسيرفر الحقيقي لازم يراجعها تاني."
+        ],
+        [
+          "ابنِ بطاقة قابلة للاختبار",
+          "المدينة ليها value ابتدائية تقدر تغيرها، واللقب فيه placeholder بس. اكتب لقبًا تجريبيًا واضغط معاينة، ثم غيّر المدينة وعاين تاني. المساعد بيعرض القيم محليًا ومبيحفظش بطاقة. لو شلت name من حقل هيفضل ظاهر وقابل للكتابة لكن مش هيظهر كقيمة مسماة في المعاينة."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>input text: بيانات قصيرة من سطر واحد</title></head><body>\n<h1>input text: بيانات قصيرة من سطر واحد</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p><label for=\"nickname\">لقب القارئ، من 3 إلى 20 حرف</label><input type=\"text\" id=\"nickname\" name=\"nickname\" required minlength=\"3\" maxlength=\"20\" placeholder=\"مثال: قارئ صغير\"></p><p><label for=\"city\">المدينة</label><input type=\"text\" id=\"city\" name=\"city\" value=\"الإسماعيلية\"></p><button type=\"submit\">عاين البطاقة</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "اعمل بطاقة مستقلة لعنوان قصة مطلوب من 4 إلى 40 حرف.",
+          "hint": "استخدم required وحدود الطول.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"story\">عنوان القصة، 4 إلى 40 حرف</label><input type=\"text\" id=\"story\" name=\"story\" required minlength=\"4\" maxlength=\"40\"><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "3 حروف مكتوبة يدويًا تتمنع، و4 أو أكتر تتقبل لحد 40."
+        },
+        {
+          "prompt": "اعمل حقل مدينة بمثال رمادي من غير قيمة ابتدائية.",
+          "hint": "placeholder غير value.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"city\">المدينة</label><input type=\"text\" id=\"city\" name=\"city\" placeholder=\"مثال: القاهرة\"><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "الحقل يبدأ فاضي، والمعاينة من غير كتابة متعرضش القاهرة كقيمة."
+        }
+      ],
+      "checks": [
+        "أميز value عن placeholder.",
+        "أضيف name للقيمة المطلوبة ضمن البيانات."
+      ],
+      "questions": [
+        [
+          "الحقل قابل للكتابة لكنه مش في المعاينة. أول فحص؟",
+          [
+            "name",
+            "lang",
+            "عنوان الصفحة"
+          ],
+          0,
+          "FormData بيجمع الحقول ذات الاسم المستوفية لشروط الجمع."
+        ],
+        [
+          "minlength=\"3\" لوحدها معناها؟",
+          [
+            "الحقل مطلوب",
+            "لو كتبت نصًا لازم يحقق الحد، لكن الفراغ ممكن يتقبل",
+            "منع المسافات"
+          ],
+          1,
+          "required تطلب وجود قيمة، وحد الطول له دور تاني."
+        ]
+      ],
+      "progressKey": "html-v5/forms-03"
+    },
+    {
+      "title": "email: عنوان تواصل مش مجرد نص",
+      "goal": "تستخدم نوع البريد وتفهم حدود فحص المتصفح.",
+      "outcome": "استمارة نشرة تجريبية ترفض صيغة ناقصة وتعاين البريد محليًا.",
+      "sections": [
+        [
+          "المعلومة لها شكل متوقع",
+          "لو بتجمع بريد للنشرة استخدم type=\"email\" بدل text. المتصفح بيفهم إن المطلوب عنوان بريد وبيفحص شكله عند التقديم. على بعض أجهزة الموبايل ممكن يعرض لوحة مفاتيح أنسب فيها @ بسهولة، لكن شكل اللوحة مش ثابت. هنطلب بريدًا تجريبيًا فقط، ومش هنشترك فعلًا في خدمة أو نبعت رسالة."
+        ],
+        [
+          "مطلوب ولا اختياري؟",
+          "نوع email لوحده بيسمح بالحقل الفاضي. أضف required لو البريد ضروري للمهمة واكتب ده في الوصف. autocomplete=\"email\" بيوضح للمتصفح معنى الحقل، لكنه مش ضمان إنه هيملأه. dir=\"ltr\" على الحقل مناسب لقراءة عنوان إنجليزي جوه الصفحة العربية من غير قلب اتجاه الصفحة كلها."
+        ],
+        [
+          "صيغة سليمة مش ملكية مؤكدة",
+          "عنوان شكله سليم مش دليل إن صندوق البريد موجود أو يخص الشخص. التحقق من الملكية محتاج نظامًا يرسل رسالة تحقق ويتابع الرد. HTML مبتبعتش رسالة لمجرد وجود حقل email. متزودش pattern عشوائي يستبعد عناوين سليمة. ابدأ بفحص النوع المدمج، وراجع البيانات على السيرفر لما تبني الاستقبال الحقيقي."
+        ],
+        [
+          "اختبارين واضحين",
+          "اكتب reader من غير @ واضغط الزر. المفروض المتصفح يوقف التقديم ويطلب صيغة مناسبة. بعدها جرّب reader@example.com فتظهر المعاينة. العنوان ده بيانات وهمية مش رابط خدمة بنعتمد عليها. مفيش رسالة اتبعتت ومفيش اشتراك اتحفظ، حتى لو المعاينة ظهرت. المساعد الجاهز منع الإرسال وعرض القيمة بس."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>email: عنوان تواصل مش مجرد نص</title></head><body>\n<h1>email: عنوان تواصل مش مجرد نص</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"newsletter-email\">بريد النشرة، مطلوب</label><input type=\"email\" id=\"newsletter-email\" name=\"email\" required autocomplete=\"email\" dir=\"ltr\" placeholder=\"reader@example.com\"><button type=\"submit\">عاين البريد</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ استمارة تواصل مستقلة فيها اسم وبريد مطلوب.",
+          "hint": "استخدم text للاسم وemail للبريد.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p><label for=\"contact-name\">الاسم</label><input id=\"contact-name\" name=\"name\" required></p><p><label for=\"contact-email\">البريد</label><input type=\"email\" id=\"contact-email\" name=\"email\" required dir=\"ltr\"></p><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "reader لوحده يتمنع، وreader@example.com مع اسم يعرض القيمتين."
+        },
+        {
+          "prompt": "اعمل بريدًا اختياريًا يقبل الفراغ ويرفض كلمة مش عنوان بريد.",
+          "hint": "شيل required وسيب النوع email.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"backup\">بريد إضافي، اختياري</label><input type=\"email\" id=\"backup\" name=\"backup\" dir=\"ltr\"><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "الفاضي مقبول، لكن hello لوحدها توقف التقديم."
+        }
+      ],
+      "checks": [
+        "أفصل required عن نوع الحقل.",
+        "معتبرش قبول الصيغة إثبات ملكية."
+      ],
+      "questions": [
+        [
+          "قبول reader@example.com يثبت إيه؟",
+          [
+            "الصندوق موجود",
+            "الشخص مالك الصندوق",
+            "الصيغة عدت الفحص المحلي"
+          ],
+          2,
+          "التحقق المحلي مش إثبات وجود أو ملكية البريد."
+        ],
+        [
+          "بريد اختياري سليم نكتبه إزاي؟",
+          [
+            "email من غير required",
+            "text required",
+            "password"
+          ],
+          0,
+          "النوع يفحص القيمة المكتوبة، وغياب required يسمح بالفراغ."
+        ]
+      ],
+      "progressKey": "html-v5/forms-04"
+    },
+    {
+      "title": "password: إخفاء العرض مش تأمين الحساب",
+      "goal": "تبني واجهة كلمة مرور تدريبية من غير وعود أمان غلط.",
+      "outcome": "واجهة إنشاء كلمة مرور وهمية بحد أدنى، ومعاينتها تخفي القيمة.",
+      "sections": [
+        [
+          "هنجرب ببيانات وهمية",
+          "type=\"password\" بيعرض الحروف كنقط أو رموز بدل النص الواضح. ده مفيد عشان اللي واقف جنبك ميقراهاش بسهولة، لكنه مش تشفير للقيمة ولا حماية من كود الصفحة. استخدم كلمة وهمية للتمرين ومتكتبش كلمة مرور حساب حقيقي. إحنا بنبني واجهة فقط، مش نظام تسجيل مستخدمين."
+        ],
+        [
+          "حدد غرض الحقل",
+          "في إنشاء حساب استخدم autocomplete=\"new-password\" عشان المتصفح يفهم إنك بتختار كلمة جديدة. في تسجيل الدخول القيمة المناسبة بتكون current-password. هنضيف required وminlength=\"8\" ونكتب الحد في الوصف قبل الخطأ. حد الطول هنا قاعدة تدريب، مش دليل إن الكلمة قوية أو صعب تخمينها. كلمة متكررة طويلة ممكن تفضل ضعيفة."
+        ],
+        [
+          "HTML مبتقارنش حقلين لوحدها",
+          "لو أضفت حقل تأكيد كلمة المرور، HTML القياسية مش هتعرف إن القيمتين لازم يتطابقوا لمجرد تشابه أسمائهم. المقارنة محتاجة JavaScript لتحسين التجربة وكمان تحقق على السيرفر. في المثال هنكتفي بحقل واحد واضح. متعرضش رسالة إن الحساب اتعمل لأننا معندناش باك إند ولا تخزين آمن ولا جلسة دخول."
+        ],
+        [
+          "جرب الحد من غير كشف القيمة",
+          "اكتب 4 حروف واضغط، وبعدها جرّب كلمة وهمية أطول من 8 حروف. المساعد الجاهز بيخفي قيمة أي حقل password في المعاينة. وجود النقاط والمساعد مش بديل عن HTTPS ومعالجة آمنة وتخزين مناسب على السيرفر في موقع حقيقي. متحاولش تحفظ كلمات المرور في HTML أو في رابط الصفحة."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>password: إخفاء العرض مش تأمين الحساب</title></head><body>\n<h1>password: إخفاء العرض مش تأمين الحساب</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"practice-password\">كلمة مرور وهمية، 8 حروف على الأقل</label><input type=\"password\" id=\"practice-password\" name=\"password\" required minlength=\"8\" autocomplete=\"new-password\"><button type=\"submit\">اختبر القبول محليًا</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ واجهة حساب تدريبية مستقلة باسم مستخدم وكلمة وهمية 10 حروف على الأقل.",
+          "hint": "خلي type لكلمة المرور password، ومعاينة المثال هتخفيها.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p><label for=\"username\">اسم تجريبي</label><input id=\"username\" name=\"username\" required autocomplete=\"username\"></p><p><label for=\"pw\">كلمة وهمية، 10 حروف على الأقل</label><input id=\"pw\" name=\"password\" type=\"password\" required minlength=\"10\" autocomplete=\"new-password\"></p><button type=\"submit\">اختبر الواجهة</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "9 حروف مكتوبة يدويًا تتمنع، و10 تتقبل، والمعاينة متعرضش الكلمة نفسها."
+        },
+        {
+          "prompt": "حوّل حقل كلمة جديدة لحقل دخول تجريبي بكلمة حالية، من غير ادعاء تسجيل دخول.",
+          "hint": "غيّر autocomplete والوصف، وخلي required.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"login-password\">كلمة حالية وهمية للتدريب</label><input type=\"password\" id=\"login-password\" name=\"password\" required autocomplete=\"current-password\"><button type=\"submit\">عاين محليًا</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "autocomplete بقيمة current-password، ومفيش رسالة بتدعي نجاح الدخول."
+        }
+      ],
+      "checks": [
+        "أشرح الفرق بين النقاط والتشفير.",
+        "أستخدم كلمات وهمية ومخفيهاش في المصدر كحل أمان."
+      ],
+      "questions": [
+        [
+          "هل password بيشفّر القيمة قبل إرسالها؟",
+          [
+            "أيوه",
+            "لا، هو بيخفي عرض الحروف",
+            "بس لو required موجودة"
+          ],
+          1,
+          "الأمان محتاج اتصال ومعالجة وتخزين مناسبين، مش نوع الحقل وحده."
+        ],
+        [
+          "حقل تأكيد إضافي هيتقارن تلقائيًا بالأول؟",
+          [
+            "أيوه لو اسمه confirm",
+            "أيوه لو جنب الأول",
+            "لا، محتاج منطق مقارنة وتحقق على السيرفر"
+          ],
+          2,
+          "HTML مفيهاش قاعدة مدمجة لمساواة قيمتي الحقلين."
+        ]
+      ],
+      "progressKey": "html-v5/forms-05"
+    },
+    {
+      "title": "number: رقم له مدى وخطوة",
+      "goal": "تحدد قيمًا عددية مناسبة بدل استخدام الحقل لأي سلسلة أرقام.",
+      "outcome": "حقل كمية كتب من 1 إلى 5 بخطوة صحيحة، من غير حساب سعر.",
+      "sections": [
+        [
+          "رقم للحساب ولا معرّف؟",
+          "عدد الكتب قيمة عددية ينفع نقارنها ونجمعها، فـ type=\"number\" مناسب. رقم الهاتف أو كود العضوية سلسلة رموز حتى لو كلها أرقام، وممكن تبدأ بصفر، فمش لازم تستخدم number ليها. الحقل العددي ممكن يعرض أسهم زيادة ونقص حسب المتصفح. هنستخدمه لاختيار كمية استعارة تجريبية مش لحجز فعلي."
+        ],
+        [
+          "ارسم المدى المسموح",
+          "min=\"1\" وmax=\"5\" بيحددوا الحدود الشاملة، وrequired بيمنع الفراغ. value=\"1\" قيمة بداية قابلة للتغيير. اكتب الحدود في label عشان القارئ يعرفها قبل ما يغلط. المتصفح ممكن يسمحلك تكتب 7 مؤقتًا، لكن يرفض التقديم. ده مختلف عن منع الضغط على زرار في لوحة المفاتيح."
+        ],
+        [
+          "الخطوة جزء من المعنى",
+          "step=\"1\" مناسب لكتب كاملة، لأن نص كتاب مش كمية منطقية للاستعارة. للكميات العشرية زي أوزان ممكن تختار step=\"0.5\" لو ده المطلوب، أو any لو أي كسر مسموح. الخطوة بتتحسب من min لو موجودة. متفترضش إن النوع العددي بيقبل كل كسر لمجرد إنك قدرت تكتبه."
+        ],
+        [
+          "اختبر الحدود بنفسك",
+          "جرّب 0 و6 و2.5 ثم 3 في المثال. التقديم المفروض يقبل 3 فقط من القيم دي. المعاينة بتعرض القيمة تحت اسم quantity، ومش بتخصم مخزون أو بتحجز كتب. التحقق الحقيقي من الكمية المتاحة لازم يحصل على السيرفر وقت العملية، لأن مخزون الكتب ممكن يتغير ولأن فحص المتصفح قابل للتجاوز."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>number: رقم له مدى وخطوة</title></head><body>\n<h1>number: رقم له مدى وخطوة</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"quantity\">عدد الكتب، من 1 إلى 5 كتب كاملة</label><input type=\"number\" id=\"quantity\" name=\"quantity\" min=\"1\" max=\"5\" step=\"1\" value=\"1\" required><button type=\"submit\">عاين الكمية</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ استمارة مستقلة لعدد حضور ورشة من 1 إلى 12 شخص كامل.",
+          "hint": "min وmax وstep بتشرح حدودك، وrequired تطلب القيمة.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"seats\">عدد الحضور، من 1 إلى 12</label><input type=\"number\" id=\"seats\" name=\"seats\" min=\"1\" max=\"12\" step=\"1\" required><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "0 و13 و1.5 يتمنعوا، و12 تتقبل. مفيش حجز فعلي."
+        },
+        {
+          "prompt": "اعمل كمية تدريبية من 0.5 إلى 3 بخطوة نصف وحدة.",
+          "hint": "استخدم step=\"0.5\" وmin=\"0.5\".",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"weight\">وزن تجريبي، 0.5 إلى 3 بخطوة نصف</label><input type=\"number\" id=\"weight\" name=\"weight\" min=\"0.5\" max=\"3\" step=\"0.5\" required><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "1.5 مقبولة، و1.2 مرفوضة عند التقديم."
+        }
+      ],
+      "checks": [
+        "أميز الكمية عن رقم الهوية أو الهاتف.",
+        "أختبر قيمة خارج المدى وقيمة بخطوة غلط."
+      ],
+      "questions": [
+        [
+          "ليه رقم الهاتف مش اختيار مناسب لـ number؟",
+          [
+            "لأنه معرّف ممكن يبدأ بصفر ومش كمية للحساب",
+            "عشان number ممنوع في الفورم",
+            "عشان الهاتف لازم textarea"
+          ],
+          0,
+          "اختار النوع حسب معنى البيانات، مش شكلها بس."
+        ],
+        [
+          "min=1 وmax=5 وstep=1. أنهي قيمة صالحة؟",
+          [
+            "2.5",
+            "0",
+            "4"
+          ],
+          2,
+          "4 داخل المدى وعلى الخطوة الصحيحة."
+        ]
+      ],
+      "progressKey": "html-v5/forms-06"
+    },
+    {
+      "title": "date: تاريخ واضح بدل نص متلخبط",
+      "goal": "تستخدم قيمة تاريخ معيارية وتحدد نطاقًا ثابتًا للتجربة.",
+      "outcome": "استمارة اختيار يوم لورشة تجريبية خلال يناير 2030، مع اختبار حدود الشهر.",
+      "sections": [
+        [
+          "التاريخ مش جملة حرة",
+          "بدل ما المستخدم يكتب 3/4 ويتلخبط يوم ولا شهر، استخدم type=\"date\". المتصفح ممكن يعرض منتقي أيام أو حقول حسب الجهاز. إحنا هنختار يوم لورشة وهمية في يناير 2030 عشان نطاق التدريب ثابت، مش مربوط بتاريخ النهارده. مفيش ميعاد بيتحجز على سيرفر في المثال."
+        ],
+        [
+          "القيمة وشكل العرض",
+          "في كود HTML، value وmin وmax للتاريخ بتتكتب بالشكل YYYY-MM-DD زي 2030-01-15. المتصفح ممكن يعرض التاريخ للمستخدم حسب لغته وإعداداته، وده مش معناه إنك تكتب value بترتيب محلي مختلف. القيمة اللي بتظهر في المعاينة هي الصيغة المعيارية، مش بالضرورة نفس تنسيق العرض داخل الحقل."
+        ],
+        [
+          "حدد حدودًا صادقة",
+          "هنستخدم min لأول يناير وmax لآخره، ومعاهم required. الحدود شاملة، يعني أول وآخر يوم مسموحين. دي قيود على إدخال التاريخ، مش جدول توافر حقيقي. HTML مش بتعرف إن يوم معين اتملأ أو إن موظفًا مش متاح. في منتج حقيقي الباك إند بيعيد فحص اليوم والسعة قبل تأكيد الحجز."
+        ],
+        [
+          "اختبر بدل ما تثق في التقويم",
+          "اختار يومًا داخل يناير وعاين القيمة، ثم جرّب تاريخًا قبل النطاق أو بعده لو المتصفح بيسمح بالكتابة. التقديم لازم يتمنع للقيمة الخارجة حتى لو شكل التقويم مختلف. بعد كده غيّر value في المصدر واحفظ وحدّث عشان تشوف القيمة الابتدائية. التاريخ مفيهوش وقت أو منطقة زمنية، دول احتياج مختلف."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>date: تاريخ واضح بدل نص متلخبط</title></head><body>\n<h1>date: تاريخ واضح بدل نص متلخبط</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"workshop-day\">يوم الورشة التجريبية، خلال يناير 2030</label><input type=\"date\" id=\"workshop-day\" name=\"day\" min=\"2030-01-01\" max=\"2030-01-31\" value=\"2030-01-15\" required><button type=\"submit\">عاين اليوم</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ استمارة مستقلة لاختيار يوم زيارة تجريبية من 10 إلى 20 فبراير 2030.",
+          "hint": "اكتب الحدود بصيغة سنة ثم شهر ثم يوم.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"visit\">يوم الزيارة، من 10 إلى 20 فبراير 2030</label><input type=\"date\" id=\"visit\" name=\"visit\" min=\"2030-02-10\" max=\"2030-02-20\" required><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "10 و20 فبراير مقبولين، و9 و21 مرفوضين. المعاينة مش تأكيد حجز."
+        },
+        {
+          "prompt": "خلي تاريخ بداية قراءة اختياري وبقيمة ابتدائية 5 مارس 2030.",
+          "hint": "استخدم value بصيغتها المعيارية، ومتضفش required.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"start\">بداية القراءة، اختيارية</label><input type=\"date\" id=\"start\" name=\"start\" value=\"2030-03-05\"><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "اليوم الابتدائي صحيح، وتقدر تمسحه وتقدم الحقل فاضي."
+        }
+      ],
+      "checks": [
+        "أكتب value للتاريخ بصيغة YYYY-MM-DD.",
+        "مخلطش قبول التاريخ بتأكيد توافر موعد."
+      ],
+      "questions": [
+        [
+          "قيمة HTML المناسبة ليوم 7 أبريل 2030؟",
+          [
+            "07/04/2030",
+            "2030-04-07",
+            "04-07"
+          ],
+          1,
+          "الصيغة المعيارية في خصائص التاريخ سنة ثم شهر ثم يوم."
+        ],
+        [
+          "min وmax يضمنوا إيه؟",
+          [
+            "إن فيه مقعد متاح",
+            "إن اليوم داخل المدى عند فحص المتصفح",
+            "إن الموعد اتحفظ"
+          ],
+          1,
+          "التوافر والحفظ مسؤولية نظام استقبال ومعالجة، مش خصائص التاريخ."
+        ]
+      ],
+      "progressKey": "html-v5/forms-07"
+    },
+    {
+      "title": "checkbox: اختيارات مستقلة ومعنى القيمة الغايبة",
+      "goal": "تبني اختيارات متعددة وتفهم checked وvalue وغياب غير المختار.",
+      "outcome": "استمارة اهتمامات قراءة تقبل أكتر من نوع وتعرض المختار بس.",
+      "sections": [
+        [
+          "كل مربع قرار لوحده",
+          "لو الزائر بيحب القصص والعلوم في نفس الوقت، checkbox أنسب من اختيار واحد إجباري. كل مربع بيتحدد أو يتشال بشكل مستقل. هنضيف اهتمامين واختيارًا اختياريًا للتذكير. سيب التذكير غير محدد كبداية عشان الاختيار يبقى واعي. التجربة محلية ومش هتبعت تنبيه أو تسجل موافقة على خدمة حقيقية."
+        ],
+        [
+          "اسم المجموعة وقيمة الاختيار",
+          "هنستخدم name=\"interest\" للمربعين وvalue مختلفة: stories وscience. التسمية المشتركة بتقول إنهم قيم من نفس النوع، لكنها مش بتجبر المتصفح يختار واحد بس مع checkbox. كل مربع له id فريد وlabel مرتبطة به. لما تختار الاتنين، المساعد هيعرض interest مرتين بقيمتين، وده سلوك مقصود مش خطأ."
+        ],
+        [
+          "غير المختار مش بيتبعت كـ false",
+          "checkbox اللي مش متحدد مش بيدخل في بيانات الفورم المعتادة. لو كل الاهتمامات مش متعلمة، المفتاح interest مش هيظهر أصلًا في المعاينة. value هي القيمة اللي بتتجمع لو المربع متحدد، مش النص اللي جنب المربع. لو نسيت value، المتصفح بيستخدم on عادةً، ودي مش وصف مفيد لنوع الاهتمام."
+        ],
+        [
+          "افهم checked وrequired",
+          "checked من غير قيمة بتحدد حالة البداية، ومش لازم تستخدمها في كل اختيار. كتابة checked=\"false\" مش بتلغيها، لأن وجود الخاصية كفاية. required على checkbox واحدة بيطلب تحديد نفس المربع، مش اختيار أي مربع من المجموعة. شرط اختار اهتمامًا واحدًا على الأقل محتاج منطق إضافي. المساعد هنا بيعاين فقط ومبيحفظش اختيارك."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>checkbox: اختيارات مستقلة ومعنى القيمة الغايبة</title></head><body>\n<h1>checkbox: اختيارات مستقلة ومعنى القيمة الغايبة</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p>اختار اهتماماتك، ينفع أكتر من واحد:</p><p><input type=\"checkbox\" id=\"stories\" name=\"interest\" value=\"stories\"><label for=\"stories\">قصص</label></p><p><input type=\"checkbox\" id=\"science\" name=\"interest\" value=\"science\"><label for=\"science\">علوم</label></p><p><input type=\"checkbox\" id=\"reminder\" name=\"reminder\" value=\"yes\"><label for=\"reminder\">أرغب في تذكير تجريبي</label></p><button type=\"submit\">عاين الاختيارات</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ قائمة تجهيز مستقلة: دفتر وقلم وزجاجة، ينفع تختار أي عدد.",
+          "hint": "نفس name مسموح، لكن value وid مختلفين.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p><input type=\"checkbox\" id=\"notebook\" name=\"item\" value=\"notebook\"><label for=\"notebook\">دفتر</label></p><p><input type=\"checkbox\" id=\"pen\" name=\"item\" value=\"pen\"><label for=\"pen\">قلم</label></p><p><input type=\"checkbox\" id=\"bottle\" name=\"item\" value=\"bottle\"><label for=\"bottle\">زجاجة</label></p><button type=\"submit\">عاين التجهيز</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "اختيار دفتر وقلم يظهر قيمتين باسم item، والزجاجة الغايبة مش بتظهر."
+        },
+        {
+          "prompt": "أضف مربع إقرار تدريبي مطلوب، يبدأ من غير تحديد.",
+          "hint": "required بتطلب نفس المربع. متكتبش checked=\"false\".",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><input type=\"checkbox\" id=\"read\" name=\"read\" value=\"yes\" required><label for=\"read\">قريت تعليمات التمرين</label><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "التقديم يتمنع وهو مش محدد، وبعد تحديده تظهر read: yes."
+        }
+      ],
+      "checks": [
+        "أختبر اختيار صفر وواحد واتنين.",
+        "أفهم إن غياب المفتاح غير إرساله بقيمة false."
+      ],
+      "questions": [
+        [
+          "مربع مش متحدد. بيظهر في البيانات بإيه؟",
+          [
+            "false تلقائيًا",
+            "0 تلقائيًا",
+            "مش بيظهر ضمن بيانات الفورم المعتادة"
+          ],
+          2,
+          "المربعات غير المحددة مش من الحقول اللي بيتجمع اسمها وقيمتها."
+        ],
+        [
+          "checked=\"false\" على checkbox بتعمل إيه كبداية؟",
+          [
+            "بتحددها لأن الخاصية موجودة",
+            "بتلغي التحديد",
+            "بتخليها radio"
+          ],
+          0,
+          "checked خاصية منطقية، وجودها معناه تشغيلها بغض النظر عن نص القيمة."
+        ]
+      ],
+      "progressKey": "html-v5/forms-08"
+    },
+    {
+      "title": "radio: اختيار واحد من مجموعة",
+      "goal": "تبني مجموعة اختيارات متنافية وتفهم دور name المشترك.",
+      "outcome": "استمارة اختيار طريقة استلام كتاب تقبل خيارًا واحدًا فقط وتعرضه محليًا.",
+      "sections": [
+        [
+          "متى radio مش checkbox؟",
+          "لو السؤال له إجابة واحدة بس، زي طريقة استلام الكتاب من المكتبة أو توصيله، استخدم radio. checkbox بيسمح بأكتر من اختيار، وradio بيختار واحد من المجموعة. هنبني اختيارين: استلام من المكتبة وتوصيل تجريبي. ده اختيار واجهة بس، ومفيش طلب توصيل حقيقي بيتسجل."
+        ],
+        [
+          "name المشترك هو اللي يربط المجموعة",
+          "كل radio في نفس المجموعة لازم ياخد نفس name، وكل واحد ياخد value مختلفة. لو غيرت name لواحد منهم هيبقى خارج المجموعة ويقدر المستخدم يحدد الاتنين. id لازم يفضل فريد لكل زر عشان label ترتبط بالزر الصح. الاسم المشترك مش بيتعارض مع الـ id الفريد، لأن الاتنين لهم وظيفتين مختلفتين."
+        ],
+        [
+          "الاختيار الابتدائي والمطلوب",
+          "checked على واحد بيخليه محدد من البداية، وده مناسب لو في اختيار افتراضي منطقي. لو مفيش اختيار منطقي، سيب الكل من غير تحديد وحط required على واحد من المجموعة، فالمتصفح يطلب اختيار واحد منهم. بمجرد ما يتحدد زر في المجموعة، مفيش طريقة بالواجهة العادية لإلغاء التحديد غير اختيار زر تاني."
+        ],
+        [
+          "وصف المجموعة وتجربتها",
+          "الأسئلة اللي ليها أكتر من زر محتاجة سؤال واضح فوقها، وفي الدرس اللي جاي هتتعلم fieldset وlegend لده بشكل صحيح. دلوقتي اكتب السؤال في p. جرّب تختار الأول ثم التاني وشوف إن الأول بيتلغي. المعاينة هتعرض قيمة واحدة بس تحت اسم pickup. لو ما اخترتش حاجة والمجموعة مش required، المفتاح مش هيظهر."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>radio: اختيار واحد من مجموعة</title></head><body>\n<h1>radio: اختيار واحد من مجموعة</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p>طريقة استلام الكتاب:</p><p><input type=\"radio\" id=\"pickup-library\" name=\"pickup\" value=\"library\" required><label for=\"pickup-library\">استلام من المكتبة</label></p><p><input type=\"radio\" id=\"pickup-delivery\" name=\"pickup\" value=\"delivery\"><label for=\"pickup-delivery\">توصيل تجريبي</label></p><button type=\"submit\">عاين الاختيار</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ سؤال مستقل عن مستوى القراءة: مبتدئ ومتوسط ومتقدم، واختيار واحد مطلوب.",
+          "hint": "نفس name لكل الأزرار، وvalue مختلفة.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p>مستوى القراءة:</p><p><input type=\"radio\" id=\"l1\" name=\"level\" value=\"beginner\" required><label for=\"l1\">مبتدئ</label></p><p><input type=\"radio\" id=\"l2\" name=\"level\" value=\"middle\"><label for=\"l2\">متوسط</label></p><p><input type=\"radio\" id=\"l3\" name=\"level\" value=\"advanced\"><label for=\"l3\">متقدم</label></p><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "التقديم من غير اختيار يتمنع، وبعد الاختيار تظهر قيمة واحدة باسم level."
+        },
+        {
+          "prompt": "خلّي خيار المتوسط محدد من البداية.",
+          "hint": "استخدم checked على الزر المناسب فقط.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p>مستوى القراءة:</p><p><input type=\"radio\" id=\"l1\" name=\"level\" value=\"beginner\"><label for=\"l1\">مبتدئ</label></p><p><input type=\"radio\" id=\"l2\" name=\"level\" value=\"middle\" checked><label for=\"l2\">متوسط</label></p><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "المتوسط محدد عند فتح الصفحة، واختيار المبتدئ يلغي تحديده."
+        }
+      ],
+      "checks": [
+        "أستخدم نفس name لكل مجموعة radio.",
+        "أفرق بين checkbox وradio من نوع السؤال."
+      ],
+      "questions": [
+        [
+          "أزرار radio مختلفة الاسم. إيه اللي هيحصل؟",
+          [
+            "هتبقى مجموعة واحدة",
+            "ممكن تحدد أكتر من واحد لأنهم مجموعات منفصلة",
+            "مش هتظهر"
+          ],
+          1,
+          "name المشترك هو اللي بيعمل المجموعة المتنافية."
+        ],
+        [
+          "سؤال إجابته واحدة فقط. أنهي نوع أنسب؟",
+          [
+            "checkbox",
+            "radio",
+            "password"
+          ],
+          1,
+          "radio معمول لاختيار واحد من عدة اختيارات."
+        ]
+      ],
+      "progressKey": "html-v5/forms-09"
+    },
+    {
+      "title": "select: قائمة اختيار من خيارات معروفة",
+      "goal": "تبني قائمة منسدلة بخيارات واضحة وتفهم الفرق بين النص المعروض والقيمة.",
+      "outcome": "استمارة اختيار قسم الكتب بقائمة منسدلة تعرض القيمة الداخلية للقسم.",
+      "sections": [
+        [
+          "إمتى القائمة المنسدلة أنسب؟",
+          "لو الخيارات كتير وشايلة مساحة، زي أقسام المكتبة، select بتوفر مكان وبتحصر الإجابة في قيم معروفة. لو خيارين أو تلاتة بس، radio أوضح لأن الخيارات ظاهرة. هنبني قائمة بأقسام: قصص وعلوم وتاريخ. القائمة بتحكم الاختيار على مستوى الواجهة، لكن السيرفر الحقيقي لازم يتأكد إن القيمة المبعوتة مسموحة."
+        ],
+        [
+          "select وoption بيشتغلوا مع بعض",
+          "select هو الحقل الأساسي وله id وname، وكل option جواه خيار. النص بين وسمي option هو اللي يظهر للمستخدم، وvalue هي اللي بتتجمع في البيانات. لو شلت value، المتصفح بيستخدم نص الخيار كقيمة. اكتب value ثابتة بالإنجليزي عشان متتغيرش لما تعدل النص العربي المعروض."
+        ],
+        [
+          "خيار تلميح من غير قيمة",
+          "عشان تجبر المستخدم يختار فعلًا، حط أول option بقيمة فاضية value=\"\" ونص زي اختار القسم، وخلي select required. لو ما اخترتش، التقديم هيتمنع لأن القيمة الفاضية مش مقبولة. من غير الخيار ده، أول خيار هيبقى محدد تلقائيًا وممكن المستخدم يبعته من غير ما ينتبه. selected على option بيحدد الخيار الابتدائي."
+        ],
+        [
+          "اختبر وفرّق بين الاتنين",
+          "جرّب تقدم من غير اختيار، ثم اختار علوم وعاين. هتلاقي category: science مش كلمة علوم. ده بيوضح إن النص للمستخدم والقيمة للنظام. ممكن تضيف multiple لاختيار أكتر من خيار، بس ده غالبًا مش مريح في الموبايل، فاختار checkbox لو الاختيارات قليلة. المعاينة هنا محلية ومفيش حفظ."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>select: قائمة اختيار من خيارات معروفة</title></head><body>\n<h1>select: قائمة اختيار من خيارات معروفة</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"category\">قسم الكتب</label><select id=\"category\" name=\"category\" required><option value=\"\">اختار القسم</option><option value=\"stories\">قصص</option><option value=\"science\">علوم</option><option value=\"history\">تاريخ</option></select><button type=\"submit\">عاين القسم</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ قائمة مستقلة لاختيار لغة كتاب: عربي وإنجليزي وفرنسي، والاختيار مطلوب.",
+          "hint": "ابدأ بخيار تلميح قيمته فاضية.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"lang\">لغة الكتاب</label><select id=\"lang\" name=\"lang\" required><option value=\"\">اختار اللغة</option><option value=\"ar\">عربي</option><option value=\"en\">إنجليزي</option><option value=\"fr\">فرنسي</option></select><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "من غير اختيار يتمنع، وبعد اختيار إنجليزي تظهر lang: en."
+        },
+        {
+          "prompt": "خلّي قسم التاريخ هو الخيار الابتدائي بدل التلميح.",
+          "hint": "استخدم selected على option المناسب.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"cat\">القسم</label><select id=\"cat\" name=\"cat\"><option value=\"stories\">قصص</option><option value=\"history\" selected>تاريخ</option></select><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "القائمة تفتح وعليها تاريخ، والمعاينة تعرض cat: history."
+        }
+      ],
+      "checks": [
+        "أفرق بين نص الخيار وvalue.",
+        "أحط خيار تلميح فاضي مع required."
+      ],
+      "questions": [
+        [
+          "اخترت علوم والمعاينة عرضت science. ليه؟",
+          [
+            "value هي اللي بتتجمع مش النص",
+            "المتصفح ترجم الكلمة",
+            "النص مش بيتحفظ لأنه عربي"
+          ],
+          0,
+          "النص المعروض للمستخدم، وvalue هي بيانات الحقل."
+        ],
+        [
+          "عايز تمنع التقديم من غير اختيار. تعمل إيه؟",
+          [
+            "option فاضي قيمته فاضية مع required",
+            "selected على كل الخيارات",
+            "تشيل name"
+          ],
+          0,
+          "القيمة الفاضية مع required بتخلي الحقل غير مكتمل."
+        ]
+      ],
+      "progressKey": "html-v5/forms-10"
+    },
+    {
+      "title": "textarea: نص طويل من أكتر من سطر",
+      "goal": "تستخدم textarea لتعليق طويل وتحدد حدودًا مناسبة.",
+      "outcome": "نموذج رأي في كتاب بتعليق من 10 إلى 200 حرف ومعاينة للنص المكتوب.",
+      "sections": [
+        [
+          "ليه textarea مش input؟",
+          "تعليق أو رأي أو وصف بيحتاج أكتر من سطر، وinput type=\"text\" معمول لسطر واحد وبيشيل فواصل الأسطر. textarea بيستقبل نص متعدد الأسطر. هنبني نموذج رأي في كتاب. اللي يفرق بين الاتنين طبيعة الإجابة، مش بس حجم المربع على الشاشة."
+        ],
+        [
+          "textarea له وسم قفل ومحتواه هو القيمة الابتدائية",
+          "على عكس input، textarea بيتقفل بوسم نهاية، وأي نص بين الوسمين بيبقى القيمة الابتدائية. لو سيبت مسافات أو أسطر بين الوسمين بيتحسبوا من القيمة. اكتب الوسمين في نفس السطر للحقل الفاضي. rows وcols بيحددوا حجم مبدئي، لكن عرض الحقل الحقيقي في التصميم بيتظبط بـ CSS بعدين."
+        ],
+        [
+          "حدود الطول والتلميح",
+          "minlength وmaxlength بيشتغلوا مع textarea زي input. هنطلب من 10 إلى 200 حرف، وrequired للمنع من الفراغ. placeholder مثال مؤقت مش بديل للوصف. المتصفح غالبًا بيسمح بتكبير الحقل من الزاوية، وده تحكم للمستخدم في العرض مش في البيانات. متفترضش إن الحد على الواجهة بيمنع تجاوزه من خارج الصفحة."
+        ],
+        [
+          "جرّب أكتر من سطر",
+          "اكتب رأيًا من سطرين واضغط معاينة. المعاينة هتعرض النص بفواصل الأسطر. بعدها جرّب 5 حروف فقط، وهتتمنع بسبب minlength. التعليق ده متوقع منه إنه بيانات مستخدم، فلما تعرضه في صفحة حقيقية لازم تتعامل معاه كنص مش كود HTML. المساعد هنا بيعرضه كنص في pre، ومفيش حفظ."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>textarea: نص طويل من أكتر من سطر</title></head><body>\n<h1>textarea: نص طويل من أكتر من سطر</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"opinion\">رأيك في الكتاب، من 10 إلى 200 حرف</label><br><textarea id=\"opinion\" name=\"opinion\" rows=\"5\" cols=\"40\" required minlength=\"10\" maxlength=\"200\" placeholder=\"اكتب رأيك هنا\"></textarea><br><button type=\"submit\">عاين الرأي</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ استمارة مستقلة لرسالة اقتراح من 20 إلى 300 حرف.",
+          "hint": "استخدم textarea مع minlength وmaxlength وrequired.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"msg\">رسالة اقتراح، من 20 إلى 300 حرف</label><br><textarea id=\"msg\" name=\"msg\" rows=\"6\" cols=\"40\" required minlength=\"20\" maxlength=\"300\"></textarea><br><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "رسالة 10 حروف تتمنع، ورسالة 20 حرف أو أكتر تتعرض كاملة."
+        },
+        {
+          "prompt": "اعمل حقل ملاحظات بنص ابتدائي بيقول لا توجد ملاحظات.",
+          "hint": "النص الابتدائي بيتكتب بين وسمي textarea.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"notes\">ملاحظات</label><br><textarea id=\"notes\" name=\"notes\" rows=\"3\" cols=\"30\">لا توجد ملاحظات</textarea><br><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "الحقل يفتح وفيه النص الابتدائي، وتقدر تعدله وتعاينه."
+        }
+      ],
+      "checks": [
+        "أكتب textarea بوسم قفل.",
+        "أفرق بين textarea وinput من حيث الأسطر."
+      ],
+      "questions": [
+        [
+          "فين تكتب القيمة الابتدائية لـ textarea؟",
+          [
+            "في خاصية value",
+            "بين وسمي الفتح والقفل",
+            "في placeholder"
+          ],
+          1,
+          "محتوى العنصر هو القيمة الابتدائية."
+        ],
+        [
+          "نص رأي من عدة أسطر. إيه العنصر الأنسب؟",
+          [
+            "input type=\"text\"",
+            "textarea",
+            "select"
+          ],
+          1,
+          "textarea معمول للنص متعدد الأسطر."
+        ]
+      ],
+      "progressKey": "html-v5/forms-11"
+    },
+    {
+      "title": "button: الزر ونوعه ودوره داخل الفورم",
+      "goal": "تفرق بين أنواع الأزرار وتتجنب تقديم الفورم بالغلط.",
+      "outcome": "استمارة بزرين: زر معاينة وزر مسح، مع زر عادي مش بيقدم الفورم.",
+      "sections": [
+        [
+          "الزر جوه الفورم افتراضيًا بيقدم",
+          "أي button داخل form من غير type بيتصرف كأنه submit. ده سبب شائع لتقديم الفورم بالغلط لما تضيف زر مساعد. اكتب type دايمًا بوضوح. submit بيقدم الفورم، وreset بيرجع القيم الابتدائية، وbutton بيعمل لا شيء بنفسه وغالبًا بيحتاج JavaScript بعدين. هنجرب الأنواع التلاتة على استمارة بسيطة."
+        ],
+        [
+          "button مقابل input type=\"submit\"",
+          "عنصر button ينفع يحتوي نص وعناصر داخلية، بينما input type=\"submit\" نص زره في value بس. الاتنين بيقدموا الفورم لو كانوا submit. في الكورس هنستخدم button عشان أوضح وأسهل في الصياغة. نص الزر لازم يقول الفعل بوضوح، زي عاين الرسالة، مش كلمة مبهمة زي ok."
+        ],
+        [
+          "reset: مفيد بس بحذر",
+          "زر reset بيمسح اللي المستخدم كتبه ويرجعه للقيم الابتدائية بضغطة واحدة. ممكن يكون مزعج لو ضغط عليه بالغلط، فمتحطوش جنب زر التقديم من غير سبب. لو بتحطه، خلي نصه واضح زي مسح الحقول. تجربة المعاينة هنا بتوضح إن reset مش بيعرض معاينة، هو بس بيعيد الحقل لحالته الأولى."
+        ],
+        [
+          "زر عادي من غير سلوك",
+          "type=\"button\" مش بيعمل تقديم ولا مسح. لو ضغطت عليه مفيش حاجة هتحصل، وده طبيعي لإن السلوك محتاج JavaScript. استخدمه لما تحتاج زر مش مفروض يقدم الفورم، وتأكد إنك مش بتوعد المستخدم بحاجة مش شغالة. في المثال التدريبي هنكتب نص الزر بوضوح إنه زر عادي من غير تأثير، ومفيش ادعاء بحفظ أو إرسال."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>button: الزر ونوعه ودوره داخل الفورم</title></head><body>\n<h1>button: الزر ونوعه ودوره داخل الفورم</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"note\">ملاحظة</label><input id=\"note\" name=\"note\"><p><button type=\"submit\">عاين الملاحظة</button><button type=\"reset\">مسح الحقول</button><button type=\"button\">زر عادي من غير تأثير</button></p></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ استمارة مستقلة بزر معاينة وزر مسح للحقل.",
+          "hint": "اكتب type لكل زر بوضوح.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"word\">كلمة</label><input id=\"word\" name=\"word\" value=\"مرحبا\"><p><button type=\"submit\">عاين الكلمة</button><button type=\"reset\">رجّع الكلمة</button></p></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "المعاينة تظهر مع submit، وreset يرجع الحقل لكلمة مرحبا."
+        },
+        {
+          "prompt": "صلّح زر مساعد بيقدم الفورم بالغلط من غير ما تحذفه.",
+          "hint": "الزر داخل form من غير type بيبقى submit.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"q\">سؤال</label><input id=\"q\" name=\"q\"><button type=\"button\">مساعدة</button><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "الضغط على مساعدة مش بيعرض معاينة، والضغط على عاين بيعرضها."
+        }
+      ],
+      "checks": [
+        "أكتب type لكل زر داخل form.",
+        "أفرق بين submit وreset وbutton."
+      ],
+      "questions": [
+        [
+          "زر من غير type داخل form بيتصرف إزاي؟",
+          [
+            "زي button عادي",
+            "زي submit",
+            "زي reset"
+          ],
+          1,
+          "النوع الافتراضي للزر داخل الفورم هو submit."
+        ],
+        [
+          "عايز زر مش بيقدم الفورم. تكتب إيه؟",
+          [
+            "type=\"button\"",
+            "type=\"submit\"",
+            "type=\"password\""
+          ],
+          0,
+          "النوع button مش بيقدم ولا بيمسح."
+        ]
+      ],
+      "progressKey": "html-v5/forms-12"
+    },
+    {
+      "title": "validation: قواعد المتصفح قبل التقديم",
+      "goal": "تجمع قواعد required وpattern وtype وحدود الطول في استمارة وتفهم حدودها.",
+      "outcome": "استمارة تسجيل مكتبة تدريبية بقواعد واضحة ورسائل شرح مفهومة، من غير ادعاء أمان.",
+      "sections": [
+        [
+          "التحقق بيجاوب على سؤال: البيانات مكتملة؟",
+          "المتصفح عنده قواعد مدمجة بتفحص الحقول قبل التقديم: required للمطلوب، type للشكل، min وmax للأرقام والتواريخ، minlength وmaxlength للنص. لو حقل فشل، المتصفح بيوقف التقديم ويرشد المستخدم للحقل. ده بيحسن التجربة وبيوفر على المستخدم الانتظار، لكن مش مصدر الحقيقة الوحيد. هنبني استمارة تسجيل بأربع قواعد مختلفة."
+        ],
+        [
+          "pattern لشكل محدد بتعبير نمطي",
+          "pattern بياخد تعبيرًا نمطيًا يتحقق من النص. مثلًا كود عضوية من 3 حروف إنجليزي كبيرة وبعدها 4 أرقام: [A-Z]{3}[0-9]{4}. لازم تكتب في title أو label شرح الشكل المطلوب بلغة بشرية، لأن رسالة الخطأ الافتراضية مش بتشرح النمط. المتصفح بيطابق النص كله، فمتحطش ^ و$ تاني. وpattern تشتغل مع النصوص مش مع number أو date."
+        ],
+        [
+          "قواعد مش بتغني عن السيرفر",
+          "أي حد يقدر يفتح أدوات المطور ويشيل required أو يبعت طلب مباشر من غير الصفحة أصلًا. عشان كده في منتج حقيقي السيرفر لازم يعيد فحص كل قيمة قبل ما يحفظ أي حاجة. إحنا هنا معندناش باك إند، فالمثال بيعاين فقط ومبيحفظش. التحقق في المتصفح بيخدم المستخدم، والتحقق في السيرفر بيحمي النظام. الاتنين لهم دور."
+        ],
+        [
+          "اختبر الحالات الصح والغلط",
+          "جرّب تسيب كل حاجة فاضية وشوف المتصفح بيوقف عند أول حقل ناقص. بعدها اكتب كود عضوية ناقص زي AB12 وشوف الرفض. بعدين اكتب ABC1234 وأكمل باقي الحقول. اختبار الحالة الغلط جزء من التعلم، مش بس الحالة الناجحة. لو عايز تعطل الفحص مؤقتًا لتجربة، novalidate على form بيعمل ده، بس متستخدمهوش كحل لمشكلة في القواعد."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>validation: قواعد المتصفح قبل التقديم</title></head><body>\n<h1>validation: قواعد المتصفح قبل التقديم</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p><label for=\"member-name\">الاسم، مطلوب</label><input id=\"member-name\" name=\"name\" required minlength=\"2\"></p><p><label for=\"member-code\">كود العضوية، 3 حروف إنجليزي كبيرة و4 أرقام</label><input id=\"member-code\" name=\"code\" required pattern=\"[A-Z]{3}[0-9]{4}\" title=\"3 حروف إنجليزي كبيرة وبعدها 4 أرقام، مثال ABC1234\" dir=\"ltr\"></p><p><label for=\"member-age\">السن، من 10 إلى 90</label><input type=\"number\" id=\"member-age\" name=\"age\" min=\"10\" max=\"90\" required></p><button type=\"submit\">عاين التسجيل</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ استمارة مستقلة لكود كتاب: حرفين إنجليزي صغير وبعدهم 3 أرقام، مطلوب.",
+          "hint": "pattern بيطابق النص كله، واكتب شرح الشكل في title.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><label for=\"book-code\">كود الكتاب، حرفين صغيرين و3 أرقام</label><input id=\"book-code\" name=\"code\" required pattern=\"[a-z]{2}[0-9]{3}\" title=\"حرفين إنجليزي صغيرين وبعدهم 3 أرقام، مثال ab123\" dir=\"ltr\"><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "ab12 تتمنع، وab123 تتقبل، والفراغ يتمنع."
+        },
+        {
+          "prompt": "ضيف قاعدة سن من 8 إلى 15 لاستمارة نادي أطفال مع اسم مطلوب.",
+          "hint": "استخدم min وmax مع required.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p><label for=\"kid\">اسم الطفل</label><input id=\"kid\" name=\"kid\" required></p><p><label for=\"kid-age\">السن، من 8 إلى 15</label><input type=\"number\" id=\"kid-age\" name=\"age\" min=\"8\" max=\"15\" required></p><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "7 و16 يتمنعوا، و8 و15 يتقبلوا، والاسم الفاضي يتمنع."
+        }
+      ],
+      "checks": [
+        "أكتب قواعد المتصفح وأشرح للمستخدم الشكل المطلوب.",
+        "أعرف إن التحقق في المتصفح مش بديل لتحقق السيرفر."
+      ],
+      "questions": [
+        [
+          "ليه لازم السيرفر يعيد الفحص حتى لو الصفحة فيها required؟",
+          [
+            "لأن قواعد الصفحة ممكن تتجاوز",
+            "لأن required مبتشتغلش",
+            "لأن السيرفر بيصلح HTML"
+          ],
+          0,
+          "الطلب ممكن يتبعت من غير الصفحة أو بعد تعديل أدوات المطور."
+        ],
+        [
+          "pattern=\"[A-Z]{3}[0-9]{4}\" هيقبل أنهي قيمة؟",
+          [
+            "abc1234",
+            "ABC1234",
+            "AB1234"
+          ],
+          1,
+          "3 حروف كبيرة وبعدها 4 أرقام بالظبط."
+        ]
+      ],
+      "progressKey": "html-v5/forms-13"
+    },
+    {
+      "title": "GET مقابل POST: طريقة وصول البيانات",
+      "goal": "تفهم الفرق بين GET وPOST وتشوف شكل بيانات GET من غير إرسال فعلي.",
+      "outcome": "استمارة بحث بتعرض شكل الرابط اللي هيطلع لو method=get، ومن غير أي طلب شبكة.",
+      "sections": [
+        [
+          "method بتقول الطلب هيتبعت إزاي",
+          "في form، method بتحدد طريقة طلب HTTP، وaction بيحدد العنوان. GET بيحط البيانات في الرابط نفسه بعد علامة سؤال، زي ?q=قصص. POST بيحط البيانات في جسم الطلب، مش في الرابط. القيم الافتراضية GET لو ما كتبتش method. اختار بحسب وظيفة الطلب، مش بحسب إيه اللي يبان أحلى."
+        ],
+        [
+          "GET لقراءة وبحث",
+          "البحث والفلترة والتنقل عادة بتستخدم GET لأن الرابط ممكن يتحفظ ويتشارك ويتفتح تاني. بيانات الرابط بتظهر في شريط العنوان وفي السجل، فمتحطش فيها كلمة مرور أو بيانات حساسة. المثال هيعرض الشكل المتوقع للرابط محليًا باستخدام مساعد JavaScript، بدون ما يفتح صفحة أو يبعت حاجة لأي مكان."
+        ],
+        [
+          "POST لتغيير وبيانات أكتر",
+          "إنشاء حساب أو إرسال رسالة أو أي عملية بتغير حاجة على السيرفر بتستخدم POST في العادة. ده بيمنع إعادة التنفيذ بالغلط لما حد يفتح الرابط تاني. بس POST مش بيعمل تشفير بنفسه ومش بيأمن البيانات، ومحتاج HTTPS وسيرفر بيعالج الطلب. HTML لوحدها مش بتستقبل POST ولا بتحفظه. إحنا مش بنبني الباك إند هنا."
+        ],
+        [
+          "قارن بين الاتنين بإيدك",
+          "غيّر method في المصدر من get لـ post وشوف إن المساعد بيعرض إن الرابط مش هيحمل القيم. جرّب كلمة بحث عربية وشوف ترميزها في الرابط. المعاينة كلها محلية، ومفيش بحث حقيقي بيحصل. لما تتعلم باك إند بعدين هتربط action بكود بيرد على الطلب، لكن النهارده هدفك تفهم الفرق وتكتب HTML صح."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>GET مقابل POST: طريقة وصول البيانات</title></head><body>\n<h1>GET مقابل POST: طريقة وصول البيانات</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form id=\"search-form\" action=\"/search\" method=\"get\"><label for=\"q\">كلمة البحث</label><input id=\"q\" name=\"q\"><button type=\"submit\">عاين رابط GET</button></form>\n<pre id=\"url-preview\"></pre>\n<script>\n// معاينة شكل الرابط محليًا من غير طلب شبكة.\nconst sf=document.getElementById(\"search-form\");\nsf.addEventListener(\"submit\",()=>{\n  const method=sf.method.toUpperCase();\n  const query=new URLSearchParams(new FormData(sf)).toString();\n  document.getElementById(\"url-preview\").textContent=method===\"GET\"?\"الرابط المتوقع: \"+sf.getAttribute(\"action\")+\"?\"+query:\"POST: القيم في جسم الطلب، مش في الرابط.\";\n});\n</script>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ استمارة مستقلة لفلترة الكتب باسم الكاتب بـ GET.",
+          "hint": "اكتب action وmethod=\"get\" واسم الحقل author.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form action=\"/books\" method=\"get\"><label for=\"author\">اسم الكاتب</label><input id=\"author\" name=\"author\"><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "المعاينة تعرض author، وmethod مكتوبة get."
+        },
+        {
+          "prompt": "اكتب استمارة اقتراح كتاب بـ POST مع تنبيه إن مفيش باك إند هنا.",
+          "hint": "اكتب method=\"post\" واشرح الحد في فقرة.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form action=\"/suggest\" method=\"post\"><label for=\"suggestion\">اقتراح</label><input id=\"suggestion\" name=\"suggestion\"><button type=\"submit\">عاين</button></form><p>ملحوظة: التقديم الحقيقي محتاج سيرفر يستقبل POST.</p>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "method مكتوبة post، والملاحظة بتوضح إن مفيش حفظ بدون باك إند."
+        }
+      ],
+      "checks": [
+        "أفرق بين GET وPOST من مكان ظهور البيانات.",
+        "أتجنب البيانات الحساسة في الرابط."
+      ],
+      "questions": [
+        [
+          "استمارة بحث عايز المستخدم يشارك نتيجتها برابط. الأنسب؟",
+          [
+            "GET",
+            "POST",
+            "password"
+          ],
+          0,
+          "GET بيحط القيم في الرابط فيسهل مشاركته وفتحه تاني."
+        ],
+        [
+          "POST لوحدها بتحفظ البيانات في قاعدة بيانات؟",
+          [
+            "أيوه",
+            "لا، لازم سيرفر يستقبل ويعالج",
+            "أيوه لو required موجودة"
+          ],
+          1,
+          "method بتحدد شكل الطلب بس، والمعالجة مسؤولية السيرفر."
+        ]
+      ],
+      "progressKey": "html-v5/forms-14"
+    },
+    {
+      "title": "fieldset وlegend: تجميع الحقول المرتبطة",
+      "goal": "تجمع حقولًا مرتبطة تحت عنوان مفهوم بدل مجموعة متناثرة.",
+      "outcome": "استمارة بيانات قارئ بمجموعتين: بيانات شخصية وتفضيلات، ومجموعة radio بعنوان واضح.",
+      "sections": [
+        [
+          "الحقول المرتبطة تتجمع",
+          "لما الاستمارة يبقى فيها أكتر من مجموعة معلومات، زي بيانات شخصية وتفضيلات، فصلهم بـ fieldset. المتصفح بيرسم إطار حواليهم، وأدوات القراءة بتفهم إن الحقول دي مجموعة. ده مفيد جدًا لمجموعات radio وcheckbox لأن السؤال بيبقى مرتبط بالمجموعة كلها. هنبني استمارة قارئ بمجموعتين."
+        ],
+        [
+          "legend هو عنوان المجموعة",
+          "legend لازم يكون أول عنصر داخل fieldset، ويشرح المجموعة بجملة قصيرة زي بيانات القارئ. قارئ الشاشة بيقرأ legend مع كل حقل داخل المجموعة، فمتخليهوش كلمة مبهمة. متستخدمش legend لتنسيق فقط، اختار نص بيفيد المعنى. وفي radio، legend بيحل مشكلة السؤال اللي كنا بنكتبه في p قبل الأزرار."
+        ],
+        [
+          "fieldset مش بديل للفورم",
+          "fieldset بيجمع حقول جوه form، وبعدين الفورم هو اللي بيتقدم. ممكن تحط أكتر من fieldset في نفس الفورم، وكلهم بيتقدموا مع بعض. لو حطيت disabled على fieldset كل الحقول جواه بتتعطل وبتتشال من البيانات. ده سلوك مفيد، بس جرّبه بحذر. الاتنين لهم وظيفة دلالية: المجموعة مش بتغير شكل البيانات المتجمعة."
+        ],
+        [
+          "اختبر القراءة بالـ Tab",
+          "افتح المثال واتنقل بين الحقول بـ Tab. هتلاحظ إن كل مجموعة ليها عنوان وإطار واضح. جرّب تشيل legend وشوف إن المجموعة فقدت اسمها. وجرّب تعدل الشكل بعدين بـ CSS لما تتعلمه. المعاينة بتعرض القيم المسماة بس، من غير الإطار أو العنوان، لأن دول مش بيانات بتتبعت."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>fieldset وlegend: تجميع الحقول المرتبطة</title></head><body>\n<h1>fieldset وlegend: تجميع الحقول المرتبطة</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><fieldset><legend>بيانات القارئ</legend><p><label for=\"reader-name\">الاسم</label><input id=\"reader-name\" name=\"name\" required></p></fieldset><fieldset><legend>طريقة الاستلام</legend><p><input type=\"radio\" id=\"pick-lib\" name=\"pickup\" value=\"library\" required><label for=\"pick-lib\">من المكتبة</label></p><p><input type=\"radio\" id=\"pick-del\" name=\"pickup\" value=\"delivery\"><label for=\"pick-del\">توصيل تجريبي</label></p></fieldset><button type=\"submit\">عاين البيانات</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "اعمل مجموعة مستقلة عنوانها مستوى القراءة، فيها اختيارين radio.",
+          "hint": "legend أول عنصر داخل fieldset.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><fieldset><legend>مستوى القراءة</legend><p><input type=\"radio\" id=\"easy\" name=\"level\" value=\"easy\" required><label for=\"easy\">سهل</label></p><p><input type=\"radio\" id=\"hard\" name=\"level\" value=\"hard\"><label for=\"hard\">صعب</label></p></fieldset><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "المجموعة لها عنوان، والاختيار يطلع قيمة واحدة باسم level."
+        },
+        {
+          "prompt": "قسم استمارة اسم وبريد لمجموعتين: بيانات أساسية وتواصل.",
+          "hint": "كل مجموعة fieldset وlegend.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><fieldset><legend>بيانات أساسية</legend><p><label for=\"n\">الاسم</label><input id=\"n\" name=\"name\"></p></fieldset><fieldset><legend>تواصل</legend><p><label for=\"m\">البريد</label><input type=\"email\" id=\"m\" name=\"email\" dir=\"ltr\"></p></fieldset><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "فيه مجموعتين لكل واحدة legend، والمعاينة تعرض name وemail."
+        }
+      ],
+      "checks": [
+        "أجمع radio في fieldset بعنوان legend.",
+        "أفرق بين fieldset كتجميع والفورم كتقديم."
+      ],
+      "questions": [
+        [
+          "فين مكان legend؟",
+          [
+            "أول عنصر داخل fieldset",
+            "بعد form",
+            "داخل label"
+          ],
+          0,
+          "legend بيعنون مجموعة fieldset."
+        ],
+        [
+          "شلنا legend. إيه اللي اتأثر؟",
+          [
+            "اسم المجموعة اتفقد",
+            "البيانات اتحذفت",
+            "الزر اتعطل"
+          ],
+          0,
+          "legend بيدي المجموعة اسمها، مش بيدخل في بيانات الحقول."
+        ]
+      ],
+      "progressKey": "html-v5/forms-15"
+    },
+    {
+      "title": "ملخص عملي: استمارة تسجيل مكتبة كاملة",
+      "goal": "تجمع كل أنواع الحقول في استمارة واحدة مفهومة ومتحقق منها.",
+      "outcome": "استمارة تسجيل مكتبة متكاملة بمجموعتين، حقول مطلوبة وقواعد تحقق، وزر معاينة محلي.",
+      "sections": [
+        [
+          "ابدأ بالخريطة قبل الكود",
+          "قبل ما تكتب أي وسم، اكتب على ورقة المعلومات المطلوبة: الاسم، البريد، تاريخ الميلاد، القسم المفضل، طريقة الاستلام، تعليق، وموافقة على التعليمات. بعدين فكر في نوع كل معلومة: نص، بريد، تاريخ، قائمة، اختيار واحد، نص طويل، مربع موافقة. اختيار النوع قبل الكتابة بيقلل التعديل بعدين وبيخلي الاستمارة أقصر وأوضح."
+        ],
+        [
+          "رتّب الاستمارة في مجموعتين",
+          "المجموعة الأولى للبيانات الشخصية: الاسم والبريد وتاريخ الميلاد. المجموعة التانية للتفضيلات: القسم وطريقة الاستلام والتعليق. كل مجموعة fieldset ولها legend. كل حقل له label مربوطة وid فريد وname مناسب. الزر الأخير type=\"submit\" ونصه بيقول الفعل. الترتيب ده بيمشي مع ترتيب تفكير المستخدم، من الأسهل للأصعب."
+        ],
+        [
+          "حط القواعد على قد الحاجة",
+          "الاسم والبريد مطلوبين، وتاريخ الميلاد محدد بنطاق معقول، والقسم مطلوب بخيار تلميح، والتعليق اختياري بحد أقصى للطول. مربع الموافقة مطلوب. متحطش قواعد أكتر من اللازم لأن ده بيرهق المستخدم. وتذكر إن الفحص ده في المتصفح فقط، والسيرفر الحقيقي لازم يعيد الفحص. ومفيش حفظ هنا، المساعد بيعاين محليًا."
+        ],
+        [
+          "اختبر الاستمارة كلها",
+          "جرّب تقدم فاضية وشوف المتصفح بيوقف عند أول حقل. بعدين املأ بيانات وهمية صحيحة وعاين. غيّر القسم وشوف القيمة الداخلية. شيل الموافقة وجرب تاني. بعد كده افتح الملف بدون مساعد المعاينة وفكر: لو عايز تحفظ البيانات فعلًا، إيه اللي ناقص؟ الإجابة: سيرفر وقاعدة بيانات، وده موضوع كورسات الباك إند اللي جاية."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>ملخص عملي: استمارة تسجيل مكتبة كاملة</title></head><body>\n<h1>ملخص عملي: استمارة تسجيل مكتبة كاملة</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form action=\"/register\" method=\"post\"><fieldset><legend>بيانات القارئ</legend><p><label for=\"full-name\">الاسم</label><input id=\"full-name\" name=\"name\" required minlength=\"2\"></p><p><label for=\"reader-email\">البريد</label><input type=\"email\" id=\"reader-email\" name=\"email\" required dir=\"ltr\" autocomplete=\"email\"></p><p><label for=\"birthday\">تاريخ الميلاد</label><input type=\"date\" id=\"birthday\" name=\"birthday\" min=\"1930-01-01\" max=\"2020-12-31\" required></p></fieldset><fieldset><legend>تفضيلات القراءة</legend><p><label for=\"fav\">القسم المفضل</label><select id=\"fav\" name=\"favorite\" required><option value=\"\">اختار القسم</option><option value=\"stories\">قصص</option><option value=\"science\">علوم</option><option value=\"history\">تاريخ</option></select></p><p><input type=\"radio\" id=\"recv-lib\" name=\"receive\" value=\"library\" required><label for=\"recv-lib\">استلام من المكتبة</label></p><p><input type=\"radio\" id=\"recv-del\" name=\"receive\" value=\"delivery\"><label for=\"recv-del\">توصيل تجريبي</label></p><p><label for=\"comment\">تعليق، اختياري</label><br><textarea id=\"comment\" name=\"comment\" rows=\"3\" cols=\"35\" maxlength=\"200\"></textarea></p></fieldset><p><input type=\"checkbox\" id=\"agree\" name=\"agree\" value=\"yes\" required><label for=\"agree\">قريت التعليمات</label></p><button type=\"submit\">عاين التسجيل</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+      "tasks": [
+        {
+          "prompt": "ابنِ استمارة مستقلة لحجز مقعد في ورشة: اسم وبريد وعدد من 1 إلى 4 وموافقة.",
+          "hint": "استخدم text وemail وnumber وcheckbox مع label لكل حقل.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><p><label for=\"w-name\">الاسم</label><input id=\"w-name\" name=\"name\" required></p><p><label for=\"w-mail\">البريد</label><input type=\"email\" id=\"w-mail\" name=\"email\" required dir=\"ltr\"></p><p><label for=\"w-seats\">عدد المقاعد، من 1 إلى 4</label><input type=\"number\" id=\"w-seats\" name=\"seats\" min=\"1\" max=\"4\" required></p><p><input type=\"checkbox\" id=\"w-ok\" name=\"ok\" value=\"yes\" required><label for=\"w-ok\">موافق على التعليمات</label></p><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "كل حقل مطلوب بيمنع، والعدد 5 مرفوض، والمعاينة تعرض 4 قيم."
+        },
+        {
+          "prompt": "ابنِ استمارة تقييم كتاب مقسمة لمجموعتين بعنوان legend، وفيها radio وselect وtextarea.",
+          "hint": "قسم الحقول لمجموعتين مرتبطتين.",
+          "solution": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>حل التمرين</title></head><body>\n<h1>حل التمرين</h1><p>تجربة محلية ببيانات وهمية، مفيش إرسال أو حفظ على سيرفر.</p>\n<form><fieldset><legend>الكتاب</legend><p><label for=\"b-type\">النوع</label><select id=\"b-type\" name=\"type\" required><option value=\"\">اختار</option><option value=\"story\">قصة</option><option value=\"science\">علمي</option></select></p></fieldset><fieldset><legend>التقييم</legend><p><input type=\"radio\" id=\"r1\" name=\"rate\" value=\"good\" required><label for=\"r1\">جيد</label></p><p><input type=\"radio\" id=\"r2\" name=\"rate\" value=\"bad\"><label for=\"r2\">ضعيف</label></p><p><label for=\"r-note\">ملاحظة</label><br><textarea id=\"r-note\" name=\"note\" rows=\"3\" cols=\"30\"></textarea></p></fieldset><button type=\"submit\">عاين</button></form>\n<pre id=\"result\" aria-live=\"polite\"></pre>\n<script>\n// مساعد معاينة جاهز، مش مطلوب تحفظه في درس HTML.\ndocument.querySelectorAll('form').forEach(form => {\n form.addEventListener('submit', event => {\n  event.preventDefault();\n  const lines=[];\n  for(const [name,value] of new FormData(form)) {\n   const secret=Array.from(form.elements).some(el=>el.name===name && el.type==='password');\n   lines.push(name+': '+(secret?'[مخفي في المعاينة]':value));\n  }\n  document.getElementById('result').textContent='معاينة محلية فقط، مش تأكيد حفظ:\\n'+(lines.join('\\n')||'مفيش قيم مسماة متختارة.');\n });\n});\n</script></body></html>",
+          "criteria": "فيه مجموعتين بعناوين، والنوع والتقييم مطلوبين، وكلهم يظهروا في المعاينة."
+        }
+      ],
+      "checks": [
+        "أبني استمارة كاملة من أنواع حقول مناسبة.",
+        "أعرف إن حفظ البيانات محتاج باك إند."
+      ],
+      "questions": [
+        [
+          "إيه اللي ناقص عشان تسجيل المكتبة يتحفظ فعلًا؟",
+          [
+            "سيرفر وقاعدة بيانات",
+            "label أكتر",
+            "لون للزر"
+          ],
+          0,
+          "HTML بتبني الواجهة، والحفظ مسؤولية باك إند."
+        ],
+        [
+          "أنهي بنية أنسب لسؤال طريقة الاستلام؟",
+          [
+            "radio بنفس name داخل fieldset وlegend",
+            "input نص حر",
+            "checkbox بأسماء مختلفة"
+          ],
+          0,
+          "اختيار واحد من مجموعة محتاج radio مشترك الاسم وعنوان للمجموعة."
+        ]
+      ],
+      "progressKey": "html-v5/forms-16"
+    },
+    {
+      "title": "table: بيانات ليها صفوف وأعمدة",
+      "goal": "تبني جدول بسيط وتفرق بين عنوان الخلية وقيمتها.",
+      "outcome": "جدول استعارات ظاهر فيه اسم الكتاب وعدد النسخ، وتقدر تضيف له صف جديد من غير ما تلخبط الأعمدة.",
+      "sections": [
+        [
+          "إمتى المحتوى يبقى جدول؟",
+          "تخيّل إنك بتسجل كتب المكتبة وعدد النسخ من كل كتاب. عندك نفس نوع المعلومات بيتكرر: اسم وبعده عدد. دي بيانات جدولية لأن معنى كل قيمة مرتبط بصف وعمود. أما ترتيب صورة جنب فقرة أو قائمة روابط جنب محتوى فده تخطيط صفحة، ومش شغل table. اسأل نفسك: لو كتبت عنوان كل عمود، هل كل صف يجاوب عن نفس الأسئلة؟ لو آه، الجدول غالبًا مناسب."
+        ],
+        [
+          "ابني من بره لجوه",
+          "ابدأ بعنصر table يضم الجدول كله، وجواه tr لكل صف. داخل الصف اكتب خلية لكل عمود. th خلية عنوان، زي الكتاب والنسخ، وtd خلية بيانات، زي رحلة القمر و3. متحطش نص البيانات مباشرة داخل table، ومتكتبش td من غير صف يحتويها. المسافات البادئة هتخليك تشوف بسرعة أي خلايا تبع أي صف."
+        ],
+        [
+          "اقرأ الصف قبل ما تزود صف",
+          "في المثال عندك عمودان، يبقى كل صف بيانات فيه خليتان بالترتيب نفسه. انسخ صف البيانات، غيّر اسم الكتاب وعدد نسخه، ثم احفظ وحدّث. لو خليت العدد قبل الاسم في صف واحد، المتصفح مش هيعرف إنك بدلتهم بالغلط. هو هيعرض الكود زي ما كتبته. قارن كل خلية بعنوان العمود اللي فوقها، وجرّب عددًا من رقمين عشان تتأكد إنك مش بتعتمد على طول النص."
+        ],
+        [
+          "الشكل يساعدك تشوف البنية",
+          "الحدود والمسافات في المثال جاية من CSS صغيرة داخل style، مش من خاصية border قديمة على table. من غير CSS الجدول لسه جدول، لكن حدوده ممكن متبانش. خلي هدفك الأول ترتيب البيانات ومعنى الخلايا، وبعدها الشكل. الأعداد هنا نص ثابت في المستند: HTML مش بتحسب الإجمالي ولا بتسحب عدد النسخ من قاعدة بيانات. تغيير العدد بيحصل بتعديل المصدر لحد ما نضيف برمجة مناسبة."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>table: بيانات ليها صفوف وأعمدة</title>\n<style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px;text-align:start}caption{font-weight:bold;text-align:start;padding:8px}thead{background:#eee}</style>\n</head>\n<body>\n<h1>استعارات المكتبة</h1>\n<table>\n  <tr><th>الكتاب</th><th>النسخ</th></tr>\n  <tr><td>رحلة القمر</td><td>3</td></tr>\n  <tr><td>حديقة الكلمات</td><td>12</td></tr>\n</table>\n</body>\n</html>",
+      "tasks": [
+        {
+          "prompt": "ابني جدولًا مستقلًا لمخزون مقصف: عمود للمنتج وعمود للكمية وصفان للبيانات.",
+          "hint": "ابدأ بصف عناوين فيه th، وبعده صفان فيهما td.",
+          "solution": "<table>\n<tr><th>المنتج</th><th>الكمية</th></tr>\n<tr><td>عصير</td><td>10</td></tr>\n<tr><td>مياه</td><td>20</td></tr>\n</table>",
+          "criteria": "الجدول فيه 3 صفوف، وكل صف فيه خليتان؛ كل كمية تحت عنوان الكمية."
+        },
+        {
+          "prompt": "أضف كتابًا ثالثًا للمثال، ثم اشرح ليه صفحة فيها صورتان جنب بعض مش سبب كافي لاستخدام table.",
+          "hint": "عدّ الخلايا في الصف الجديد، وفكر هل عندك بيانات مترابطة فعلًا.",
+          "solution": "<table>\n  <tr><th>الكتاب</th><th>النسخ</th></tr>\n  <tr><td>رحلة القمر</td><td>3</td></tr>\n  <tr><td>حديقة الكلمات</td><td>12</td></tr>\n  <tr><td>أطلس صغير</td><td>5</td></tr>\n</table>\n<!-- الصف الجديد بنفس ترتيب الأعمدة. ترتيب الصور عمل تخطيط، مش علاقة صفوف وأعمدة. -->",
+          "criteria": "بقى فيه 4 صفوف شاملة العناوين، والصف الجديد بنفس ترتيب الأعمدة. تقدر تفرق بين جدول بيانات وتخطيط."
+        }
+      ],
+      "checks": [
+        "أقدر أشرح table وtr وth وtd بمثال.",
+        "كل صف بيانات بيطابق ترتيب عناوين الأعمدة."
+      ],
+      "questions": [
+        [
+          "خلية مكتوب فيها عدد النسخ 12. أنهي عنصر يناسبها؟",
+          [
+            "tr",
+            "td",
+            "table"
+          ],
+          1,
+          "دي قيمة داخل صف، مش عنوان ولا حاوية الجدول كله."
+        ],
+        [
+          "ليه مش بنستخدم table عشان نقسم الصفحة لعمود قائمة وعمود محتوى؟",
+          [
+            "لأنها مخصصة لعلاقات البيانات في صفوف وأعمدة",
+            "لأنها ممنوعة في HTML",
+            "لأنها لا تعرض نصوصًا"
+          ],
+          0,
+          "اختيار العنصر يكون حسب معنى المحتوى. تخطيط الصفحة يتعمل بـ CSS."
+        ]
+      ],
+      "progressKey": "html-v5/tables-01"
+    },
+    {
+      "title": "caption: اسم واضح للجدول",
+      "goal": "تربط عنوانًا وصفيًا بالجدول نفسه بدل ما تسيبه نصًا بعيدًا.",
+      "outcome": "جدول مواعيد له عنوان مرتبط بيه يوضح النشاط والفترة المقصودة.",
+      "sections": [
+        [
+          "السؤال اللي الجدول بيجاوب عنه",
+          "عنوان زي بيانات مش كفاية لو الصفحة فيها أكتر من جدول. القارئ محتاج يعرف البيانات عن إيه وفي أي فترة. caption بتدي الجدول اسمًا مرتبطًا بيه في البنية، وده مفيد للقارئ ولأدوات الإتاحة. اكتب عنوانًا محددًا زي مواعيد نادي القراءة في أسبوع الافتتاح. مش لازم تكرر أسماء الأعمدة، لأنها هتفضل موجودة جوه الجدول."
+        ],
+        [
+          "مكان caption وترتيبها",
+          "حط caption كأول عنصر داخل table، قبل الصفوف أو مجموعاتها، واستخدم واحدة للجدول. متحطهاش داخل tr أو داخل th. هي بتوصف الجدول كله، مش خلية واحدة. في المثال هتظهر فوق الجدول لأن ده الوضع المعتاد، لكن موقعها المرئي ممكن يتغير بـ CSS من غير ما نغير معناها. عنوان الصفحة h1 لسه موجود؛ caption بتسمي جدولًا بعينه، مش الصفحة كلها."
+        ],
+        [
+          "اختار معلومات كفاية من غير حشو",
+          "لو الجدول عن حصص يوم الجمعة بس، اذكر اليوم. لو عن نسخة تجريبية من جدول تدريب، وضّح ده. متحطش تعليمات طويلة جوه caption بدل شرح الصفحة. اكتب فقرة قريبة لو محتاج تشرح إن المواعيد محلية أو إن فيه تغيير محتمل، وخلي caption قصيرة ومفهومة بذاتها. في المثال اليوم والساعة أعمدة، واسم النشاط والفترة في العنوان. كل جزء بيكمل التاني."
+        ],
+        [
+          "جرب فصل العنوان عن الصفحة",
+          "اقرأ caption وبعدين عناوين الأعمدة والقيم. هل تقدر تفهم الجدول من غير الفقرة اللي فوقه؟ غيّر عنوان الصفحة وخلي caption زي ما هي: الجدول لازم يفضل له اسم واضح. لو مسحت caption وحطيت كلامها داخل p، النص هيفضل ظاهر لكن ارتباطه البنيوي بالجدول هيضيع. المطلوب مش مجرد نفس الشكل، المطلوب نفس المعنى في المصدر كمان."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>caption: اسم واضح للجدول</title>\n<style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px;text-align:start}caption{font-weight:bold;text-align:start;padding:8px}thead{background:#eee}</style>\n</head>\n<body>\n<h1>أنشطة المكتبة</h1>\n<p>المواعيد التالية للتدريب، وكل الأوقات محلية.</p>\n<table>\n<caption>مواعيد نادي القراءة في أسبوع الافتتاح</caption>\n<tr><th>اليوم</th><th>الساعة</th></tr>\n<tr><td>الأحد</td><td>5 مساءً</td></tr>\n<tr><td>الثلاثاء</td><td>6 مساءً</td></tr>\n</table>\n</body>\n</html>",
+      "tasks": [
+        {
+          "prompt": "ابني جدول مصروفات مستقلًا له caption محددة وعمودان للبند والمبلغ بالجنيه.",
+          "hint": "اذكر الفترة في caption، والوحدة في عنوان عمود المبلغ.",
+          "solution": "<table>\n<caption>مصروفات نادي القراءة لشهر يناير</caption>\n<tr><th>البند</th><th>المبلغ بالجنيه</th></tr>\n<tr><td>ورق</td><td>100</td></tr>\n<tr><td>أقلام</td><td>50</td></tr>\n</table>",
+          "criteria": "caption أول عنصر في table، والفترة والوحدة واضحتان من غير تخمين."
+        },
+        {
+          "prompt": "صحح البنية دي من غير تغيير البيانات: <table><tr><caption>المواعيد</caption><td>الأحد</td></tr></table>.",
+          "hint": "caption بتوصف الجدول كله، فمش مكانها جوه صف. أضف عنوانًا للعمود.",
+          "solution": "<table>\n<caption>أيام لقاءات القراءة</caption>\n<tr><th>اليوم</th></tr>\n<tr><td>الأحد</td></tr>\n</table>",
+          "criteria": "caption خارج tr وداخل table في أوله، وصف البيانات له عنوان عمود واضح."
+        }
+      ],
+      "checks": [
+        "أكتب caption مفهومة من غير الاعتماد على عنوان الصفحة.",
+        "أضع caption أول عنصر داخل table."
+      ],
+      "questions": [
+        [
+          "فين مكان caption الصحيح؟",
+          [
+            "داخل أول td",
+            "أول عنصر داخل table",
+            "بعد إغلاق table"
+          ],
+          1,
+          "هي عنوان للجدول نفسه، مش خلية ولا نص منفصل عنه."
+        ],
+        [
+          "عندك جدولان: حجوزات يناير وحجوزات فبراير. أنهي اختيار أوضح؟",
+          [
+            "caption في كل جدول باسم الشهر",
+            "h1 واحد اسمه بيانات يكفي",
+            "نفس caption باسم جدول للاتنين"
+          ],
+          0,
+          "التسمية المحددة بتميز الجدولين وبتوضح نطاق كل مجموعة بيانات."
+        ]
+      ],
+      "progressKey": "html-v5/tables-02"
+    },
+    {
+      "title": "thead وtbody: فصل العناوين عن البيانات",
+      "goal": "تقسم الجدول لمجموعات صفوف واضحة وتفهم الفرق بينها وبين حساب البيانات.",
+      "outcome": "جدول حضور منظم برأس وجسم، وإضافة متعلم جديد بتحصل في مكان معروف.",
+      "sections": [
+        [
+          "لما الصفوف تزيد",
+          "الجدول الصغير ممكن يتقري من غير مجموعات، لكن مع زيادة البيانات هتحتاج تميز رأس الجدول عن جسمه. thead بتجمع صفوف العناوين، وtbody بتجمع صفوف البيانات. الاتنين داخل table، وكل واحد جواه tr، وجوه الصف الخلايا. التجميع بيوضح البنية وبيسهل استهداف كل جزء بـ CSS أو JavaScript بعدين، لكنه مش بديل عن اختيار th للعناوين وtd للقيم."
+        ],
+        [
+          "اتبع ترتيبًا واضحًا",
+          "اكتب caption الأول، وبعده thead، وبعده tbody. للجدول رأس thead واحد، وممكن جسم واحد أو أكتر لو فيه مجموعات بيانات حقيقية. في البداية جسم واحد كفاية. متحطش td مباشرة داخل tbody من غير tr. المتصفح ممكن يضيف tbody تلقائيًا لبعض الجداول لو سبتها، فظهور مجموعة في أدوات المطور مش معناه إنك كتبتها. كتابتها بنفسك هتخلي نيتك أوضح."
+        ],
+        [
+          "انقل الصفوف من غير تغيير معناها",
+          "خد صف العناوين من الجدول القديم وحطه داخل thead، وخد صفوف الحضور وحطها داخل tbody. العنوان هيفضل th حتى لو نقلته من مكان لمكان. والعكس: وجود td داخل thead مش بيحوله تلقائيًا لعنوان. في المثال لون الرأس سببه CSS، مش قدرة خاصة بتلوين أي صف. لو شلت التنسيق، ترتيب البيانات والعناوين لازم يفضل مفهومًا."
+        ],
+        [
+          "التنظيم مش عملية حسابية",
+          "تقدر تضيف tfoot بعد tbody لو عندك ملخص مناسب، لكنه مش بيحسب الإجمالي لوحده. كتابة 2 داخل خلية معناها عرض الرقم اللي كتبته. المثال هنا من غير إجمالي عشان نركز على التجميع. بعد إضافة صف ثالث، راجع إنه داخل tbody وإن عدد خلاياه مطابق للرأس. HTML بتنظم العرض، مش بتحفظ الحضور على سيرفر ولا بتحدث العدد لما حد يحضر."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>thead وtbody: فصل العناوين عن البيانات</title>\n<style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px;text-align:start}caption{font-weight:bold;text-align:start;padding:8px}thead{background:#eee}</style>\n</head>\n<body>\n<h1>متابعة الحضور</h1>\n<table>\n<caption>حضور ورشة HTML الأولى</caption>\n<thead>\n<tr><th>الاسم</th><th>الحالة</th></tr>\n</thead>\n<tbody>\n<tr><td>منى</td><td>حاضرة</td></tr>\n<tr><td>عمر</td><td>حاضر</td></tr>\n</tbody>\n</table>\n</body>\n</html>",
+      "tasks": [
+        {
+          "prompt": "ابني جدولًا مستقلًا لنتائج فريقين: caption وthead وtbody وعمودان للفريق والنقاط.",
+          "hint": "خلي صف العناوين داخل thead وصفوف النتائج داخل tbody.",
+          "solution": "<table>\n<caption>نقاط مسابقة القراءة</caption>\n<thead><tr><th>الفريق</th><th>النقاط</th></tr></thead>\n<tbody>\n<tr><td>الأمل</td><td>8</td></tr>\n<tr><td>النور</td><td>6</td></tr>\n</tbody>\n</table>",
+          "criteria": "رأس واحد وجسم واضح، وtr يحيط بالخلايا في كل مجموعة، وكل نتيجة تحت عنوانها."
+        },
+        {
+          "prompt": "أضف صف حضور جديدًا للمثال، وحدد هل تحطّه في thead ولا tbody وليه.",
+          "hint": "المتعلم الجديد بيانات، مش عنوان عمود.",
+          "solution": "<table>\n<caption>حضور ورشة HTML الأولى</caption>\n<thead>\n<tr><th>الاسم</th><th>الحالة</th></tr>\n</thead>\n<tbody>\n<tr><td>منى</td><td>حاضرة</td></tr>\n<tr><td>عمر</td><td>حاضر</td></tr>\n<tr><td>ليلى</td><td>حاضرة</td></tr>\n</tbody>\n</table>\n<!-- الصف الجديد جوه tbody لأنه سجل حضور، مش عنوان عمود. -->",
+          "criteria": "tbody فيه 3 صفوف بيانات، وthead لسه فيه صف العناوين بس. لا تعتمد على اللون لتحديد نوع الخلية."
+        }
+      ],
+      "checks": [
+        "أعرف التسلسل table ثم مجموعة صفوف ثم tr ثم خلية.",
+        "أفرق بين تجميع البيانات وحسابها أو حفظها."
+      ],
+      "questions": [
+        [
+          "حطيت td داخل thead. هل بقت خلية عنوان تلقائيًا؟",
+          [
+            "آه لأن مكانها فوق",
+            "لا، استخدم th للدلالة على العنوان",
+            "هتتحذف من الصفحة"
+          ],
+          1,
+          "thead مجموعة صفوف. نوع الخلية نفسه لسه بيتحدد بـ th أو td."
+        ],
+        [
+          "إضافة tbody بتعمل إيه؟",
+          [
+            "بتحفظ الحضور في قاعدة بيانات",
+            "بتحسب عدد الحاضرين",
+            "بتجمع صفوف جسم الجدول بنيويًا"
+          ],
+          2,
+          "التجميع بنية في HTML. الحفظ والحساب محتاجين آليات برمجية منفصلة."
+        ]
+      ],
+      "progressKey": "html-v5/tables-03"
+    },
+    {
+      "title": "scope: عناوين تشرح كل خلية",
+      "goal": "تربط عناوين الصفوف والأعمدة بخلاياها في جدول بسيط، وتختبر الفهم من غير اعتماد على اللون.",
+      "outcome": "جدول إعارات تقدر تقرأ أي عدد فيه مع اسم الكتاب ونوع العدد، حتى من غير النظر للون الخلايا.",
+      "sections": [
+        [
+          "العلاقة أهم من الخط العريض",
+          "القارئ اللي شايف الجدول بيستنتج غالبًا عنوان العمود من مكانه. مستخدم قارئ الشاشة محتاج علاقات واضحة في البنية، مش مجرد نص عريض. استخدم th للعناوين وscope لتحديد اتجاه الخلايا اللي العنوان بيشرحها. في جدول بسيط له رأس عمود وأسماء صفوف، نقدر نوضح الاتجاهين من غير تعقيد. الشكل البصري لوحده مش بيضمن إن الجدول متاح."
+        ],
+        [
+          "عنوان العمود scope col",
+          "حط scope=\"col\" على th اللي بيشرح العمود تحته، زي المتاح والمعار. القيمة col مش اسم CSS، دي علاقة دلالية. في المثال رأس الجدول فيه الكتاب والمتاح والمعار. متحطش scope على td وتتوقع إنها تبقى عنوانًا؛ scope خاص بعناصر th. البيانات العددية لسه td، لأن دورها عرض قيمة مش تسمية مجموعة خلايا."
+        ],
+        [
+          "عنوان الصف scope row",
+          "داخل كل صف بيانات، اسم الكتاب عنوان للصف، فهنكتبه th مع scope=\"row\"، وبعده قيمتان في td. دلوقتي العدد 2 مرتبط بعمود المعار وبصف رحلة القمر. وجود th داخل tbody صحيح ومفيد هنا؛ tbody مش معناها إن كل خلاياه لازم تبقى td. جرّب تقرأ العدد بصوتك مع عنواني الصف والعمود، ولو مش واضح راجع ترتيب الخلايا."
+        ],
+        [
+          "ابدأ بجدول بسيط واختبره",
+          "لو البيانات محتاجة عناوين متداخلة ودمج كتير، فكر الأول هل تقسيمها لجدولين أوضح. بعض الجداول المعقدة بتحتاج ربطًا صريحًا بخصائص id وheaders، وscope البسيطة مش حل سحري لكل حالة. افتح المثال من غير ألوان، ثم جرّب التنقل داخل الجدول بقارئ شاشة لو متاح عندك. الاختصار يختلف حسب النظام والبرنامج، فراجع دليل أداتك. الاختبار البصري وحده مش إثبات كافي لدعم الإتاحة."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>scope: عناوين تشرح كل خلية</title>\n<style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px;text-align:start}caption{font-weight:bold;text-align:start;padding:8px}thead{background:#eee}</style>\n</head>\n<body>\n<h1>حالة إعارات الكتب</h1>\n<table>\n<caption>نسخ الكتب في فرع الحي</caption>\n<thead><tr><th scope=\"col\">الكتاب</th><th scope=\"col\">المتاح</th><th scope=\"col\">المعار</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">رحلة القمر</th><td>3</td><td>2</td></tr>\n<tr><th scope=\"row\">حديقة الكلمات</th><td>4</td><td>1</td></tr>\n</tbody>\n</table>\n</body>\n</html>",
+      "tasks": [
+        {
+          "prompt": "ابني جدول تقييم مستقلًا لطالبين وعمودين للقراءة والكتابة، مع اسم الطالب عنوان صف.",
+          "hint": "هتحتاج 3 خلايا في كل صف: الاسم، القراءة، الكتابة.",
+          "solution": "<table>\n<caption>تقييم مهارات نادي القراءة من 10</caption>\n<thead><tr><th scope=\"col\">الطالب</th><th scope=\"col\">القراءة</th><th scope=\"col\">الكتابة</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">سلمى</th><td>8</td><td>9</td></tr>\n<tr><th scope=\"row\">حسن</th><td>7</td><td>8</td></tr>\n</tbody>\n</table>",
+          "criteria": "كل عنوان عمود th وله scope col، وكل اسم طالب th وله scope row. تقدر تنسب كل درجة لطالب ومهارة."
+        },
+        {
+          "prompt": "في مثال الإعارات بدّل اسم الكتاب من td إلى عنوان صف مناسب، لو كان مكتوبًا كده: <tr><td>رحلة القمر</td><td>3</td><td>2</td></tr>. اشرح معنى 2.",
+          "hint": "أول خلية بتسمي الصف، وبقية الخلايا قيم.",
+          "solution": "<table>\n<caption>نسخ الكتب في فرع الحي</caption>\n<thead><tr><th scope=\"col\">الكتاب</th><th scope=\"col\">المتاح</th><th scope=\"col\">المعار</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">رحلة القمر</th><td>3</td><td>2</td></tr>\n<tr><th scope=\"row\">حديقة الكلمات</th><td>4</td><td>1</td></tr>\n</tbody>\n</table>\n<!-- 2 هو عدد النسخ المعارة من رحلة القمر، تحت عمود المعار. -->",
+          "criteria": "اسم الكتاب بقى th مع scope row، و2 لسه td. الشرح بيذكر عنوان الصف والعمود معًا."
+        }
+      ],
+      "checks": [
+        "أستخدم scope على th فقط وباتجاهها الصحيح.",
+        "أقدر أفسر قيمة باستخدام عنوان الصف وعنوان العمود.",
+        "أعرف إن مراجعة الإتاحة مش مجرد فحص شكل الجدول."
+      ],
+      "questions": [
+        [
+          "اسم الطالب في أول خلية من صف درجاته. أنهي اختيار أوضح دلاليًا؟",
+          [
+            "<th scope=\"row\">منى</th>",
+            "<td scope=\"col\">منى</td>",
+            "<strong>منى</strong> خارج الصف"
+          ],
+          0,
+          "الاسم عنوان للصف. th مع scope row بتحدد العلاقة بدل الاعتماد على الخط."
+        ],
+        [
+          "رأس عمود اسمه السعر بيشرح القيم اللي تحته. scope قيمتها إيه؟",
+          [
+            "row",
+            "col",
+            "price"
+          ],
+          1,
+          "col بتربط عنوان العمود بخلايا العمود، وrow خاصة بعنوان الصف."
+        ]
+      ],
+      "progressKey": "html-v5/tables-04"
+    },
+    {
+      "title": "colspan وrowspan: دمج محسوب للخلايا",
+      "goal": "تدمج خلايا لما البيانات تستدعي، وتحسب شبكة الجدول بعد الدمج.",
+      "outcome": "جدول ورش فيه قاعة واحدة ممتدة على صفين، وملاحظة ممتدة على عرض الجدول.",
+      "sections": [
+        [
+          "الدمج له سبب في البيانات",
+          "أحيانًا نفس القاعة بتستضيف ورشتين، وعايز تعرض اسمها مرة واحدة قدام الصفين. هنا rowspan بتخلي خلية تشغل أكتر من صف. ولو ملاحظة واحدة تخص عرض الجدول كله، colspan بتخلي خلية تشغل أكتر من عمود. الدمج مش وسيلة تزق المحتوى أو تعمل شكل صفحة. استخدمه لما العلاقة واضحة، وابدأ بأبسط جدول يشرح البيانات."
+        ],
+        [
+          "colspan بتمتد أفقيًا",
+          "لو الجدول فيه 3 أعمدة، خلية عليها colspan=\"3\" هتشغل عرض التلاتة في صفها. متضيفش بعدها خليتين كأنها لسه خلية واحدة عادية، وإلا عدد أماكن الصف هيزيد. القيمة عدد الأعمدة اللي الخلية بتغطيها بما فيها مكانها الأصلي. في المثال ملاحظة آخر الجدول td واحدة، لكنها بتغطي القاعة والورشة والموعد معًا."
+        ],
+        [
+          "rowspan بتمتد رأسيًا",
+          "خلية القاعة عليها rowspan=\"2\"، فمكانها محجوز في الصف الحالي والصف اللي بعده. عشان كده الصف التاني بيبدأ باسم الورشة، ومش بنكرر خلية القاعة. ارسم شبكة 3 أعمدة وصفين على ورقة: ظلل مكان الخلية الممتدة، وبعدها وزّع الخلايا الباقية. الاتجاه العربي ممكن يغير مكان البداية بصريًا، لكنه مش بيغير قاعدة عد الأماكن."
+        ],
+        [
+          "راجع الشبكة والإتاحة معًا",
+          "كل صف لازم يغطي نفس عدد الأعمدة بعد حساب الامتدادات. لو شفت خلية خارجة عن الشبكة، راجع span والخلايا الزايدة قبل أي CSS. الدمج الكتير بيصعّب ربط العناوين بالبيانات على بعض القراء، فلو محتاج مستويات عناوين معقدة ارجع لجدول أبسط أو ربط صريح مناسب. المثال متعمد يخلي أسماء الأعمدة بسيطة ويستخدم الدمج في بيانات واضحة، مش عناوين متداخلة."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>colspan وrowspan: دمج محسوب للخلايا</title><style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px}img,video,svg{max-width:100%;height:auto}figure{margin:16px 0}iframe{max-width:100%}</style></head><body>\n<h1>برنامج الورش</h1><table><caption>ورش قاعة النور</caption><thead><tr><th scope=\"col\">القاعة</th><th scope=\"col\">الورشة</th><th scope=\"col\">الموعد</th></tr></thead><tbody><tr><td rowspan=\"2\">النور</td><td>قراءة</td><td>10 صباحًا</td></tr><tr><td>كتابة</td><td>12 ظهرًا</td></tr><tr><td colspan=\"3\">الحضور قبل الموعد بعشر دقائق.</td></tr></tbody></table>\n</body></html>",
+      "tasks": [
+        {
+          "prompt": "ابني جدولًا مستقلًا بعمودين للمادة والموعد، وخلي ملاحظة آخره تغطي العمودين.",
+          "hint": "الصف الأخير فيه td واحدة بقيمة colspan تساوي 2.",
+          "solution": "<table><caption>مراجعة الأسبوع</caption><tr><th scope=\"col\">المادة</th><th scope=\"col\">الموعد</th></tr><tr><td>عربي</td><td>الأحد</td></tr><tr><td colspan=\"2\">أحضر كراستك.</td></tr></table>",
+          "criteria": "الملاحظة ممتدة تحت العمودين من غير خلية زائدة، وبقية الصفوف خليتان."
+        },
+        {
+          "prompt": "حوّل المثال لجدول من غير rowspan، بحيث اسم القاعة يتكرر في الصفين.",
+          "hint": "امسح الخاصية وأضف td للقاعة في الصف التاني.",
+          "solution": "<tr><td>النور</td><td>قراءة</td><td>10 صباحًا</td></tr>\n<tr><td>النور</td><td>كتابة</td><td>12 ظهرًا</td></tr>",
+          "criteria": "كل صف فيه 3 خلايا فعلية، والبيانات لم تتغير. تقدر تشرح ليه التكرار أحيانًا أوضح من الدمج."
+        }
+      ],
+      "checks": [
+        "أحسب الأماكن المشغولة بعد الدمج مش عدد الوسوم بس.",
+        "أعرف إمتى أبسط الجدول بدل زيادة الدمج."
+      ],
+      "questions": [
+        [
+          "خلية rowspan=\"2\" في أول صف. هل أكرر مكانها في الصف التالي؟",
+          [
+            "آه دائمًا",
+            "لا، المكان محجوز بالامتداد",
+            "أحذف الصف التالي"
+          ],
+          1,
+          "الخلية شاغلة مكانًا في الصفين، وتكرار خلية لنفس المكان يزود أعمدة الشبكة."
+        ],
+        [
+          "في جدول 4 أعمدة، ملاحظة تغطي الصف كله تحتاج إيه؟",
+          [
+            "colspan=\"4\"",
+            "rowspan=\"4\"",
+            "scope=\"4\""
+          ],
+          0,
+          "colspan بتحدد عدد الأعمدة المغطاة في نفس الصف."
+        ]
+      ],
+      "progressKey": "html-v5/media-01"
+    },
+    {
+      "title": "figure وfigcaption: صورة وسياقها",
+      "goal": "تجمع وسيطًا مستقلًا مع تعليق مرتبط بيه، وتفرق التعليق عن البديل النصي.",
+      "outcome": "بطاقة رسم توضيحي فيها صورة وتعليق ظاهر، وبديل نصي يؤدي وظيفة مختلفة.",
+      "sections": [
+        [
+          "المحتوى اللي ينفع تشير له",
+          "figure بتجمع وحدة محتوى مستقلة نسبيًا، زي رسم مع تعليق تقدر تشير له في الشرح. مش لازم كل img تدخل figure، ومش شرط figure تحتوي صورة أصلًا؛ ممكن تحتوي مثال كود أو رسم. اسأل: هل القطعة دي لها سياق مستقل ينفع يتفهم لو اتحركت من الفقرة؟ في المثال هنستخدم رسمًا تدريبيًا محفوظًا مع ملفات الكورس."
+        ],
+        [
+          "جهز المصدر المحلي",
+          "الملف course-assets/sample.svg موجود ضمن أصول التدريب. لو بتشتغل على جهازك، لازم تنسخ مجلد course-assets جنب ملف HTML بنفس ترتيب المسارات. كتابة المسار مش بتنشئ الصورة ولا بتنزلها من نفسها. افتح الملف مباشرة وشوفه قبل ما تصف محتواه. لو المسار غلط، راجع الاسم وحالة الحروف ومكان المجلد بدل ما تغير الوسوم عشوائيًا."
+        ],
+        [
+          "تعليق ظاهر وبديل له وظيفة",
+          "figcaption تعليق بيظهر لكل القراء، ومكانه أول figure أو آخرها. استخدم واحدًا للوحدة. alt على img بديل نصي يؤدي غرض الصورة لو مش متاحة أو المستخدم مش بيشوفها. التعليق ممكن يقول إن ده أصل تدريبي، بينما alt يصف الرسم الحقيقي ووظيفته. متنسخش نفس الجملة في الاتنين آليًا؛ ده ممكن يخلي التجربة مكررة ومش مفيدة."
+        ],
+        [
+          "اختبر محتوى الكلام",
+          "المثال بيستخدم تسمية عامة للأصل التدريبي لأن مفيش معنى تعليمي محدد مرسوم نفترضه. بعد فتح الأصل، عدّل alt لوصفه بدقة في مشروعك. لو الصورة زخرفية ومفيش معلومة بتضيفها، alt=\"\" مناسب بدل وصف زخرفة ملهاش دور. متسيبش الخاصية غايبة، ومتستخدمش اسم الملف كبديل. راجع التعليق لوحده والبديل لوحده: كل واحد لازم يكون له سبب."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>figure وfigcaption: صورة وسياقها</title><style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px}img,video,svg{max-width:100%;height:auto}figure{margin:16px 0}iframe{max-width:100%}</style></head><body>\n<h1>معرض التدريب</h1><figure><img src=\"course-assets/sample.svg\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"480\"><figcaption>شكل 1: أصل محلي بنستخدمه لتجربة إدراج الصور.</figcaption></figure>\n</body></html>",
+      "tasks": [
+        {
+          "prompt": "ابني وحدة معرض مستقلة فيها صورة الأصل المحلي وتعليق يوضح إنها مثال للتدريب.",
+          "hint": "استخدم figure ثم img وfigcaption، وافتح الأصل قبل كتابة وصف تفصيلي.",
+          "solution": "<figure><img src=\"course-assets/sample.svg\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"320\"><figcaption>مثال محلي للتدريب على تنظيم المعرض.</figcaption></figure>",
+          "criteria": "الصورة بتتحمل عند توفير مجلد الأصول، والتعليق داخل figure، والبديل مش مجرد اسم ملف."
+        },
+        {
+          "prompt": "اشرح الفرق بين alt وfigcaption في المثال، وحدد التعديل لو الصورة للزينة فقط.",
+          "hint": "مين بيشوف التعليق؟ وإيه المطلوب لو الصورة مش بتوصل معلومة؟",
+          "solution": "figcaption تعليق ظاهر مرتبط بالوحدة. alt بديل لوظيفة الصورة. للصورة الزخرفية: <img src=\"course-assets/sample.svg\" alt=\"\" width=\"320\">، مع حذف أي تعليق بلا فائدة.",
+          "criteria": "الشرح لا يصف alt كتعليق مضمون الظهور، ولا يدعي إن figcaption بديل تلقائي عن alt."
+        }
+      ],
+      "checks": [
+        "أفرق بين تعليق ظاهر وبديل نصي.",
+        "أوفر ملف الصورة محليًا ولا أعتبر المسار منشئًا للملف."
+      ],
+      "questions": [
+        [
+          "مكان figcaption المناسب؟",
+          [
+            "داخل head",
+            "أول أو آخر عنصر داخل figure",
+            "داخل خاصية alt"
+          ],
+          1,
+          "التعليق جزء من وحدة figure، ومش خاصية داخل الصورة."
+        ],
+        [
+          "صورة زخرفية لا تضيف معلومة. البديل الأنسب؟",
+          [
+            "حذف alt",
+            "alt باسم الملف",
+            "alt=\"\""
+          ],
+          2,
+          "البديل الفارغ بيوضح إن الصورة يمكن تجاوزها، بدل نطق اسم الملف أو وصف زائد."
+        ]
+      ],
+      "progressKey": "html-v5/media-02"
+    },
+    {
+      "title": "img وsrcset: اختيار حقيقي بين نسختين",
+      "goal": "تكتب srcset بواصفات عرض وsizes وتتحقق إن المتصفح اختار فعلًا.",
+      "outcome": "صفحة فيها نفس الصورة مرتين: مرة العرض المطلوب ٣٢٠ بكسل فتتاخد النسخة الصغيرة، ومرة ٦٤٠ فتتاخد الكبيرة، وتشوف الملف المختار في كل واحدة.",
+      "sections": [
+        [
+          "img بتحمّل مورد مش بتصنعه",
+          "src هو مكان الصورة، وalt بديلها النصي حسب دورها. عندنا نسختان من نفس الصورة: sample-small.png مقاسها 320×180 وحجمها ٩.٦ كيلوبايت، وsample-large.png مقاسها 1280×720 وحجمها ٧.٨ كيلوبايت. النسبة واحدة في الاتنين 16:9. لازم الملفين يتوفروا في course-assets، من غيرهم هتشوف 404. كتابة المسار مش بتنشئ الملف."
+        ],
+        [
+          "المقاس المرئي غير حجم الملف",
+          "width وheight بيحجزوا مكانًا بنسبة الأصل، وCSS بـ max-width:100% وheight:auto بتخلي الصورة ما تتعداش الحاوية. ده مش بيصغر الملف. الحجم بالبايت بيتقاس: في الزوج اللي عندنا الملف الأكبر أبعادًا طلع أقل بايتات بسبب ضغط مختلف، فالدرس إنك تقيس قبل ما تفترض توفيرًا. اللي بيتحسن أكيد هو إن المتصفح يقدر يختار ملفًا مناسبًا للعرض بدل ما يحمّل الأكبر دايمًا."
+        ],
+        [
+          "srcset بواصفات العرض w وsizes",
+          "srcset بتقدم المرشحين، وكل واحد معاه عرضه الحقيقي بالبكسل: 320w و1280w. العدد لازم يطابق عرض الملف الفعلي. sizes بتقول للمتصفح عرض الصورة المتوقع في التخطيط، مثل sizes=\"320px\" أو (max-width: 600px) 100vw, 640px. المتصفح يضرب العرض المطلوب في كثافة الشاشة ويختار أصغر مرشح يكفي. يعني لو المكان ٥٠٠ بكسل والكثافة 1، محتاج 500 بكسل، والـ320 مش كفاية، فياخد 1280. والـ320 بيكسب بس لما المكان ٣٢٠ أو أقل. متخلطش x وw في قائمة واحدة."
+        ],
+        [
+          "اتحقق بنفسك",
+          "افتح الصفحة، وافتح Network وفلتر Img، وشوف أنهي ملف اتحمل في كل صورة. وفي Console اكتب document.querySelectorAll(\"img\")[0].currentSrc. المثال بيستخدم sizes=\"320px\" للصورة الأولى وsizes=\"640px\" للتانية، فالمتوقع small ثم large على شاشة كثافتها 1. لو النتيجة مختلفة، راجع كثافة الشاشة (2x بتخلي الحاجة ضعف) والكاش. عطّل الكاش في الأدوات أثناء الاختبار."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>img وsrcset: اختيار حقيقي بين نسختين</title><style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px}img,video,iframe,svg{max-width:100%}figure{margin:16px 0}</style></head><body>\n<h1>اختيار الصورة حسب المكان</h1>\n<h2>مكان بعرض 320</h2>\n<img src=\"course-assets/sample-small.png\" srcset=\"course-assets/sample-small.png 320w, course-assets/sample-large.png 1280w\" sizes=\"320px\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"320\" height=\"180\" style=\"max-width:100%;height:auto\"><p id=\"out1\"></p>\n<h2>مكان بعرض 640</h2>\n<img src=\"course-assets/sample-small.png\" srcset=\"course-assets/sample-small.png 320w, course-assets/sample-large.png 1280w\" sizes=\"640px\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"640\" height=\"360\" style=\"max-width:100%;height:auto\"><p id=\"out2\"></p>\n<script>function show(){document.querySelectorAll(\"img\").forEach(function(im,n){document.getElementById(\"out\"+(n+1)).textContent=\"الملف المختار: \"+im.currentSrc.split(\"/\").pop()})}document.querySelectorAll(\"img\").forEach(function(im){im.addEventListener(\"load\",show)});if([].every.call(document.querySelectorAll(\"img\"),function(i){return i.complete}))show();</script>\n</body></html>",
+      "tasks": [
+        {
+          "prompt": "ابني صفحة مستقلة فيها صورة واحدة بـ srcset بالملفين وsizes=\"320px\" وسطر يوضح الملف المختار.",
+          "hint": "العرضين الحقيقيين 320 و1280.",
+          "solution": "<img src=\"course-assets/sample-small.png\" srcset=\"course-assets/sample-small.png 320w, course-assets/sample-large.png 1280w\" sizes=\"320px\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"320\" height=\"180\"><p id=\"o\"></p><script>var i=document.querySelector(\"img\");i.addEventListener(\"load\",function(){document.getElementById(\"o\").textContent=i.currentSrc.split(\"/\").pop()});</script>",
+          "criteria": "srcset فيها 320w و1280w، والمختار طلع sample-small.png على شاشة كثافتها 1."
+        },
+        {
+          "prompt": "غيّر sizes في مثالك لـ 640px، سجّل الملف المختار قبل وبعد التغيير، واشرح الفرق.",
+          "hint": "المكان بقى 640، والـ320 مش كفاية.",
+          "solution": "قبل: sample-small.png لأن المكان 320. بعد: sample-large.png لأن المكان 640 ومحتاج مرشحًا أكبر من 320.",
+          "criteria": "التسجيل مبني على تشغيل فعلي، والشرح بيربط الاختيار بالمكان والكثافة."
+        }
+      ],
+      "checks": [
+        "أكتب العرض الحقيقي لكل ملف في srcset.",
+        "أتحقق بـ currentSrc وNetwork وأفسر الاختيار."
+      ],
+      "questions": [
+        [
+          "sample-large.png عرضه 1280. كيف يتكتب في srcset؟",
+          [
+            "sample-large.png 1280w",
+            "sample-large.png 2x1280",
+            "sample-large.png large"
+          ],
+          0,
+          "واصف w هو عرض الملف الفعلي بالبكسل."
+        ],
+        [
+          "مكان بعرض 500 بكسل وكثافة 1، والمرشحان 320w و1280w. المتصفح ياخد إيه؟",
+          [
+            "ملف 320w",
+            "ملف 1280w",
+            "مفيش صورة"
+          ],
+          1,
+          "320 أقل من المطلوب، فأصغر مرشح يكفي هو 1280."
+        ]
+      ],
+      "progressKey": "html-v5/media-03"
+    },
+    {
+      "title": "picture: اختيار مصدر بشروط",
+      "goal": "تكتب ترتيب source وimg وتتحقق من المصدر المختار.",
+      "outcome": "صورة داخل picture بتستخدم النسخة الكبيرة على النوافذ العريضة والصغيرة غير كده.",
+      "sections": [
+        [
+          "ليه picture موجودة؟",
+          "picture بتسمح بتحديد مصادر بشروط media أو type، والمتصفح يختار أول source مناسبة حسب ترتيبها. مختلف عن srcset اللي بيسيب الاختيار للمتصفح بالكامل. هنا عندنا ملفان فعليان: sample-small.png (320×180) وsample-large.png (1280×720). والاختيار بينهم يتشاف في Network بـ currentSrc، لكن الفرق في البايتات لازم يتقاس: هنا sample-large.png طلع ٧.٨ كيلوبايت وsample-small.png ٩.٦ كيلوبايت."
+        ],
+        [
+          "img جزء أساسي",
+          "حط source قبل img. source مرشحاتها في srcset مش src. img هي عنصر الصورة اللي بيتعرض وبيحمل alt والأبعاد، وsrc فيها المسار الاحتياطي، هنا sample-small.png. لو مفيش source مناسبة، المتصفح يستخدم img. alt على img مش source."
+        ],
+        [
+          "افهم الشرط قبل النتيجة",
+          "في المثال source بـ media=\"(min-width: 700px)\" وsrcset الكبير. ده معناه: لو عرض النافذة 700 أو أكتر استخدم large، وغير كده المتصفح يرجع لـ img اللي هي small. ترتيب المصادر مهم لأن أول واحدة مطابقة هي اللي تتاخد. شرط media مش بيغير حجم الصورة المرئي، ده لـ CSS وwidth."
+        ],
+        [
+          "اتحقق بنفسك",
+          "افتح الصفحة في نافذة عرضها أقل من 700 وبعدين أكتر، مع تعطيل الكاش في Network وتحديث الصفحة بعد كل تغيير. اقرأ currentSrc للصورة أو شوف الطلب. لو الاتنين نفس الملف راجع العرض الفعلي للنافذة وتأكد إن الملفين موجودين مش 404."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>picture: اختيار مصدر بشروط</title><style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px}img,video,iframe,svg{max-width:100%}figure{margin:16px 0}</style></head><body>\n<h1>اختيار مصدر مشروط</h1><picture><source media=\"(min-width: 700px)\" srcset=\"course-assets/sample-large.png\"><img src=\"course-assets/sample-small.png\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"640\" height=\"360\" style=\"max-width:100%;height:auto\"></picture><p id=\"out\"></p><script>var i=document.querySelector(\"img\");function s(){document.getElementById(\"out\").textContent=\"الملف المختار: \"+i.currentSrc.split(\"/\").pop()}i.addEventListener(\"load\",s);if(i.complete)s();</script>\n</body></html>",
+      "tasks": [
+        {
+          "prompt": "ابني صفحة مستقلة بـ picture: source للنوافذ 900 أو أكتر بالنسخة الكبيرة، وimg احتياطية بالصغيرة.",
+          "hint": "source قبل img.",
+          "solution": "<picture><source media=\"(min-width: 900px)\" srcset=\"course-assets/sample-large.png\"><img src=\"course-assets/sample-small.png\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"640\" height=\"360\"></picture>",
+          "criteria": "source قبل img بـ media وsrcset، وimg فيها src وalt وأبعاد."
+        },
+        {
+          "prompt": "صحح الفكرة: وجود source وحدها داخل picture يغني عن img، وalt تتحط على source.",
+          "hint": "مين عنصر الصورة الفعلي؟",
+          "solution": "<picture><source media=\"(min-width: 700px)\" srcset=\"course-assets/sample-large.png\"><img src=\"course-assets/sample-small.png\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"640\" height=\"360\"></picture>",
+          "criteria": "img موجودة وبها alt وsrc، وsource بتقدم المرشحات فقط."
+        }
+      ],
+      "checks": [
+        "أكتب source قبل img وبديل الصورة على img.",
+        "أتحقق من الملف المختار بدل الافتراض."
+      ],
+      "questions": [
+        [
+          "مصدران مناسبان في picture. المتصفح يبدأ بمين؟",
+          [
+            "أول source مناسبة حسب ترتيبها",
+            "آخر source دائمًا",
+            "img ثم يتجاهل source"
+          ],
+          0,
+          "الترتيب بيحدد أول مصدر مطابق."
+        ],
+        [
+          "عرض النافذة 500 ومصدر شرطه min-width:700px. الملف المستخدم؟",
+          [
+            "large",
+            "img الاحتياطية (small)",
+            "لا شيء"
+          ],
+          1,
+          "الشرط مش متحقق فالمتصفح يرجع لـ img."
+        ]
+      ],
+      "progressKey": "html-v5/media-04"
+    },
+    {
+      "title": "loading lazy: تأجيل الصور البعيدة",
+      "goal": "تأجل تحميل صورة تحت الشاشة وتحافظ على مكانها من غير قفزات.",
+      "outcome": "صفحة فيها صورة أولى فورية وصورة بعد مساحة طويلة بتتحمل متأخرة، وتقدر تراقبها في تبويب Network.",
+      "sections": [
+        [
+          "ليه نأجل صورة؟",
+          "لو الصفحة فيها عشر صور، المتصفح ممكن يحمّلهم كلهم رغم إن القارئ مش هيوصل لأغلبهم. loading=\"lazy\" بتقول للمتصفح يأجل الصورة لحد ما تقرب من الشاشة. ده بيوفر طلبات في البداية، لكنه مش بيصغر الملف نفسه. وهو تلميح للمتصفح، مش أمر مضمون بتوقيت معين."
+        ],
+        [
+          "الصورة الأولى مش للتأجيل",
+          "الصورة اللي ظاهرة أول ما الصفحة تفتح لازم تتحمل بسرعة، فمتحطش عليها lazy. استخدم lazy للصور اللي تحت. القيمة الافتراضية eager يعني تحميل عادي. لو أجلت صورة ظاهرة فوق، ممكن القارئ يشوف فراغ لحظة. القاعدة: اسأل هل الصورة داخل أول شاشة؟ لو آه سيبها عادية."
+        ],
+        [
+          "احجز المكان بـ width وheight",
+          "لو الصورة اتحملت متأخر ومفيش أبعاد، الصفحة هتتحرك لما تظهر. حدد width وheight في img عشان المتصفح يحجز مساحة بنسبة الأصل. أبعاد sample.svg الفعلية 640×360، يعني نسبة 16:9، فبنكتبها زي ما هي. CSS بـ max-width:100% و height:auto بتخليه يضيق مع الشاشة. ده بيحل قفز المحتوى، لكن مالوش علاقة بسرعة الشبكة."
+        ],
+        [
+          "اختبر بدل ما تفترض",
+          "افتح المثال، وافتح أدوات المطور وتبويب Network، وبعدها مرر لتحت وشوف إمتى بيوصل طلب الصورة التانية. خد بالك: في ملف محلي وشبكة سريعة ممكن المتصفح يحمّل الصورة فورًا حتى مع lazy، وده مش خطأ لأن lazy تلميح مش أمر، والعتبة بتختلف حسب الشبكة والجهاز. عشان تشوف التأجيل بوضوح، حدد الشبكة على Slow 3G في الأدوات وحدّث. اللي مضمون إنك تعرف تقرا الطلبات: لو كل الصور اتحملت فورًا، ده مش دليل إن الخاصية غلط. وتوفير الملف course-assets/sample.svg جزء من التمرين: من غيره هتشوف 404."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>loading lazy: تأجيل الصور البعيدة</title><style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px}img,video{max-width:100%;height:auto}figure{margin:16px 0}.gap{height:3200px;background:#f2f2f2}</style></head><body>\n<h1>صفحة طويلة</h1><img src=\"course-assets/sample.svg\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"640\" height=\"360\"><div class=\"gap\"><p>مرّر لتحت.</p></div><img src=\"course-assets/sample.svg\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"640\" height=\"360\" loading=\"lazy\">\n</body></html>",
+      "tasks": [
+        {
+          "prompt": "ابني صفحة مستقلة فيها عنوان وصورتين: الأولى فوق عادية، والتانية بعد مساحة فاضية وعليها lazy.",
+          "hint": "استخدم div بارتفاع كبير بـ style بين الصورتين.",
+          "solution": "<h1>اختبار التأجيل</h1><img src=\"course-assets/sample.svg\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"640\" height=\"360\"><div style=\"height:3200px\"></div><img src=\"course-assets/sample.svg\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"640\" height=\"360\" loading=\"lazy\">",
+          "criteria": "الصورة التانية عليها lazy والأولى لا، وللاتنين أبعاد وبديل."
+        },
+        {
+          "prompt": "حدد الشبكة على Slow 3G في أدوات المطور، وسجّل إمتى وصل طلب الصورة التانية قبل وبعد التمرير، واشرح لو الفرق مش واضح.",
+          "hint": "الطلب في Network، والتلميح بيتطبق حسب العتبة.",
+          "solution": "بعد التحديث مع Slow 3G الصورة التانية بتتأخر لحد ما تقرب من الشاشة. لو وصلت فورًا، فالشبكة أو العتبة خلت المتصفح يستعجل، والخاصية نفسها موجودة في الوسم.",
+          "criteria": "التسجيل مبني على تشغيل فعلي، والشرح بيفرق بين تلميح المتصفح وسلوك مضمون."
+        }
+      ],
+      "checks": [
+        "أحط lazy على الصور البعيدة فقط.",
+        "أحجز مساحة الصورة بالأبعاد."
+      ],
+      "questions": [
+        [
+          "صورة غلاف في أول الصفحة. الأنسب؟",
+          [
+            "loading=\"lazy\"",
+            "تحميل عادي من غير lazy",
+            "حذف alt"
+          ],
+          1,
+          "الصورة الظاهرة فورًا لازم تتحمل بدري، والتأجيل ممكن يظهر فراغ."
+        ],
+        [
+          "وجود width وheight على صورة متأخرة بيفيد في إيه؟",
+          [
+            "يقلل حجم الملف",
+            "يحجز مكانها فمفيش قفز",
+            "يمنع الطلب"
+          ],
+          1,
+          "الأبعاد بتخلي المتصفح يعرف النسبة قبل التحميل."
+        ]
+      ],
+      "progressKey": "html-v5/media-05"
+    },
+    {
+      "title": "audio: مشغل صوت بنص بديل",
+      "goal": "تضيف مشغل صوت بأدوات تحكم ومحتوى بديل واضح.",
+      "outcome": "مشغل صوت يشغل ملف course-assets/sample.wav، وفقرة تفيد لو الملف مش متاح.",
+      "sections": [
+        [
+          "العنصر audio بيشغل ملف موجود",
+          "audio بيعرض مشغل صوت، وsrc مكان الملف. من غير controls مفيش أزرار ظاهرة. الملف هنا course-assets/sample.wav لازم يكون موجود جنب صفحتك. كتابة المسار مش بتنشئ الصوت. لو الملف ناقص هتلاقي مشغل معطل. توفير الملف جزء من التمرين، فتأكد إنه بيفتح لوحده في المتصفح الأول."
+        ],
+        [
+          "controls والتشغيل التلقائي",
+          "controls تظهر أزرار التشغيل والصوت. autoplay بيحاول يشغل الصوت لوحده، والمتصفحات غالبًا بتمنعه من غير تفاعل من المستخدم، ومزعج لقارئ الشاشة. متستخدموش للمحتوى العادي. preload بيلمح بالتحميل المسبق، وهو برضه تلميح مش أمر. الأساس: مشغل بسيط والمستخدم هو اللي يبدأ."
+        ],
+        [
+          "source وأكتر من صيغة",
+          "بدل src ممكن تحط source داخل audio بنوع type، والمتصفح يختار أول صيغة يدعمها. هنا عندنا صيغة واحدة wav، فاستخدام source اختياري. الصيغ الأكتر بتفيد لما تكون عندك ملفات فعلًا. wav ملف غير مضغوط غالبًا كبير، وده سبب إن مواقع كتير تستخدم صيغ مضغوطة. مش هنخترع ملفات مش موجودة."
+        ],
+        [
+          "محتوى بديل وإتاحة",
+          "الكلام بين وسمي audio بيظهر لو المتصفح مش بيدعم العنصر. حط فيه جملة قصيرة. لكن لو الصوت فيه كلام مهم، المستخدم الأصم محتاج نص مكتوب أو تفريغ قريب من المشغل. المشغل لوحده مش إتاحة كاملة. HTML هنا بتعرض الصوت بس، مفيش رفع أو حفظ تسجيلات من غير سيرفر."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>audio: مشغل صوت بنص بديل</title><style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px}img,video{max-width:100%;height:auto}figure{margin:16px 0}.gap{height:900px;background:#f2f2f2}</style></head><body>\n<h1>تسجيل تجريبي</h1><audio controls src=\"course-assets/sample.wav\">المتصفح لا يدعم تشغيل الصوت.</audio><p>التفريغ: نص مكتوب قريب من المشغل يوضح محتوى التسجيل.</p>\n</body></html>",
+      "tasks": [
+        {
+          "prompt": "ابني صفحة مستقلة فيها عنوان ومشغل صوت للملف المحلي وفقرة تفريغ تحتوي مكانًا للنص.",
+          "hint": "لا تستخدم autoplay، وتأكد من وجود الملف.",
+          "solution": "<h1>درس صوتي</h1><audio controls src=\"course-assets/sample.wav\">المتصفح لا يدعم الصوت.</audio><p>التفريغ: اكتب هنا ما يقوله التسجيل.</p>",
+          "criteria": "فيه controls، المسار محلي، من غير autoplay، وفي تفريغ."
+        },
+        {
+          "prompt": "صحح: <audio autoplay src=\"course-assets/sample.wav\"></audio> واشرح السبب.",
+          "hint": "المستخدم لازم يشوف التحكم ويبدأ بنفسه.",
+          "solution": "<audio controls src=\"course-assets/sample.wav\">المتصفح لا يدعم الصوت.</audio>",
+          "criteria": "أضاف controls وشال autoplay مع شرح إن التشغيل التلقائي مزعج وغالبًا ممنوع."
+        }
+      ],
+      "checks": [
+        "أوفر الملف الصوتي محليًا.",
+        "أضيف controls وتفريغ نصي."
+      ],
+      "questions": [
+        [
+          "audio من غير controls بيظهر إيه؟",
+          [
+            "مشغل كامل",
+            "مفيش أزرار ظاهرة للمستخدم",
+            "صورة"
+          ],
+          1,
+          "controls هي اللي بتظهر واجهة التحكم."
+        ],
+        [
+          "هل المشغل وحده كفاية للصوت اللي فيه كلام مهم؟",
+          [
+            "آه",
+            "لا، محتاج تفريغ نصي",
+            "فقط مع autoplay"
+          ],
+          1,
+          "النص بيخدم الصم ومن لا يقدر يسمع."
+        ]
+      ],
+      "progressKey": "html-v5/media-06"
+    },
+    {
+      "title": "video: فيديو بأبعاد وposter",
+      "goal": "تضيف فيديو بأدوات تحكم وصورة غلاف وتتحكم في حجمه.",
+      "outcome": "فيديو يشغل course-assets/sample.webm بصورة غلاف ومقاس مرن.",
+      "sections": [
+        [
+          "video زي audio مع صورة",
+          "video بيستخدم src وcontrols تمامًا زي audio، لكن بيعرض صورة. الملف course-assets/sample.webm لازم يكون موجود. webm صيغة مدعومة في أغلب المتصفحات الحديثة، لكن مش كلها بنفس الدرجة، فلو الجمهور واسع ممكن تضيف صيغة تانية لما تتوفر. أبعاد الفيديو الأصلية لازم تتفحص من الملف."
+        ],
+        [
+          "poster وpreload",
+          "poster صورة بتظهر قبل التشغيل، وممكن تستخدم sample.svg. من غيرها قد تظهر لقطة أولى أو فراغ حسب المتصفح. preload=\"metadata\" بيلمح بتحميل معلومات الفيديو بس. مش مضمون، لكنه خيار معقول لتوفير بيانات. متضيفش autoplay مع صوت: غالبًا هيتمنع."
+        ],
+        [
+          "المقاس والاستجابة",
+          "width وheight بيحجزوا مكانًا قبل ما الملف يوصل، فالصفحة مش بتنط فوق وتحت وانت بتقرأ. مع CSS بـ max-width:100% وheight:auto الفيديو بيصغر مع الشاشة من غير تشويه، لكن لو الأبعاد مش بنفس نسبة الملف هتلاقي حواف سودا أو صورة ممدودة. نسبة sample.webm هي 16:9، فمقاس زي 640×360 أو 480×270 سليم. جرّب تصغّر نافذة المتصفح وتشوف الفيديو بيحترم العرض، واعرف إن التحكم ده في الشكل بس، ومش بيقلل حجم الملف اللي الزائر بينزّله."
+        ],
+        [
+          "الفيديو محتاج بدايل",
+          "المشاهد الأصم أو اللي شبكته ضعيفة محتاج بديل حقيقي، مش أمل إن الفيديو هيتفهم لوحده. الترجمة بتتكتب في ملف VTT وبتتحط بعنصر track في الدرس الجاي، والتفريغ النصي بيساعد اللي مش قادر يشغّل الفيديو أصلًا. اكتب نصًا بين وسمَي الفيديو يشرح المحتوى أو يدّي رابط تحميل، لأنه بيظهر للمتصفحات القديمة. وما تفترضش إن HTML بتسجل أو ترفع فيديو؛ التسجيل والرفع والاستضافة محتاجين خدمة وباك إند."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>video: فيديو بأبعاد وposter</title><style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px}img,video{max-width:100%;height:auto}figure{margin:16px 0}.gap{height:900px;background:#f2f2f2}</style></head><body>\n<h1>فيديو تجريبي</h1><video controls width=\"480\" poster=\"course-assets/sample.svg\" preload=\"metadata\" src=\"course-assets/sample.webm\">المتصفح لا يدعم الفيديو.</video>\n</body></html>",
+      "tasks": [
+        {
+          "prompt": "ابني صفحة مستقلة فيها عنوان وفيديو محلي بأدوات تحكم وposter ومقاس مرن.",
+          "hint": "استخدم style=\"max-width:100%;height:auto\".",
+          "solution": "<h1>فيديو الدرس</h1><video controls width=\"480\" poster=\"course-assets/sample.svg\" preload=\"metadata\" style=\"max-width:100%;height:auto\" src=\"course-assets/sample.webm\">المتصفح لا يدعم الفيديو.</video>",
+          "criteria": "فيه controls وposter وsrc محلي، ويتصغر مع الحاوية."
+        },
+        {
+          "prompt": "اشرح الفرق بين poster وsrc في video.",
+          "hint": "واحد للصورة قبل التشغيل والتاني للمحتوى المتحرك.",
+          "solution": "poster صورة قبل التشغيل، وsrc ملف الفيديو نفسه. حذف poster لا يمنع التشغيل.",
+          "criteria": "الإجابة بتفرق بين الاتنين صح."
+        }
+      ],
+      "checks": [
+        "أضيف controls وposter.",
+        "أحدد المقاس من غير تشويه."
+      ],
+      "questions": [
+        [
+          "poster في video بيعمل إيه؟",
+          [
+            "يشغل الفيديو",
+            "صورة قبل التشغيل",
+            "ترجمة"
+          ],
+          1,
+          "poster صورة غلاف."
+        ],
+        [
+          "autoplay مع صوت غالبًا إيه؟",
+          [
+            "مضمون",
+            "ممنوع من المتصفح غالبًا",
+            "إجباري"
+          ],
+          1,
+          "المتصفحات بتقيد التشغيل التلقائي المزعج."
+        ]
+      ],
+      "progressKey": "html-v5/media-07"
+    },
+    {
+      "title": "track: ترجمة الفيديو من ملف VTT",
+      "goal": "تربط ملف WebVTT بفيديو وتتحقق من التوقيتات والاختيار.",
+      "outcome": "فيديو sample.webm بمدة ٣ ثواني وعليه ترجمة عربية من sample-ar.vtt، وتشوف نص الترجمة بيتغير مع التشغيل.",
+      "sections": [
+        [
+          "track بيربط نص بالتوقيت",
+          "track جوه video بيشاور على ملف توقيتات. المتصفح بيحمّل الملف ويعرض السطر المطابق للثانية اللي الفيديو واقف عندها. الملف هنا course-assets/sample-ar.vtt، والفيديو course-assets/sample.webm مقاسه 640×360 ومدته ٣ ثواني. الفيديو من غير track بيعرض صورة وصوت بس؛ الترجمة ملف منفصل لازم يتوفر مع المشروع، والمسار الغلط بيدي قائمة فاضية مش ترجمة مختفية."
+        ],
+        [
+          "اقرا ملف VTT اللي عندنا",
+          "الملف بيبدأ بسطر WEBVTT. بعد كده كل مقطع فيه سطر توقيت بالشكل 00:00.000 --> 00:01.500 وتحته النص. ملفنا فيه مقطعين: من صفر لـ ١.٥ ثانية «ده فيديو تدريبي قصير من إنتاجنا»، ومن ١.٥ لـ ٣ ثواني «جرّب التشغيل والإيقاف والترجمة». التوقيت نسبي لبداية الفيديو، فآخر مقطع لازم يخلص في حدود مدته. لو التوقيت عدّى المدة، النص ده عمره ما هيظهر مهما استنيت."
+        ],
+        [
+          "kind وlabel وsrclang وdefault",
+          "kind=\"subtitles\" ترجمة كلام بلغة تانية، وkind=\"captions\" للنص اللي بيشمل كمان المؤثرات الصوتية للمستخدم الأصم. فيه كمان descriptions وchapters وmetadata. srclang بيحدد لغة الملف، وlabel هو الاسم اللي القارئ بيشوفه في قائمة الترجمة. default بيلمح بتشغيل المسار تلقائيًا، لكن اختيار المستخدم بيغلب دايمًا. لو عندك أكتر من لغة، كل لغة track لوحدها والمستخدم بيختار من القائمة."
+        ],
+        [
+          "الاختبار والحدود",
+          "لو فتحت الصفحة من file مباشرة، بعض المتصفحات بتمنع تحميل ملف الترجمة لقيود أمان، فتشوف الفيديو من غير ترجمة. اختبر من سيرفر محلي أو من محرر الكورس. للتأكد برمجيًا: video.textTracks.length لازم تبقى ١، وtextTracks[0].cues فيها مقطعين بعد التحميل. وtrack مش بديل عن تفريغ نصي في الصفحة، لأن ناس كتير بتقرا أسرع من ما بتسمع، والتفريغ بيفيد كمان اللي مش شغال عنده صوت. وHTML ما بتولّدش ترجمة ولا بتترجم كلام لوحدها."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>track: ترجمة الفيديو من ملف VTT</title><style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px;max-width:820px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px}img,video,iframe,object,svg{max-width:100%}figure{margin:16px 0}iframe{display:block;margin:12px 0;border:1px solid #999}.gap{height:1100px;background:#f4f4f4;margin:12px 0;padding:8px}</style></head><body>\n<h1>فيديو بترجمة عربية</h1>\n<video id=\"v\" controls width=\"480\" poster=\"course-assets/sample.svg\"><source src=\"course-assets/sample.webm\" type=\"video/webm\"><track kind=\"subtitles\" srclang=\"ar\" label=\"العربية\" src=\"course-assets/sample-ar.vtt\" default>المتصفح لا يدعم الفيديو.</video>\n<p>التفريغ: ده فيديو تدريبي قصير من إنتاجنا. جرّب التشغيل والإيقاف والترجمة.</p>\n<p id=\"cue\" aria-live=\"polite\">النص الحالي: —</p>\n<script>var v=document.getElementById(\"v\"),o=document.getElementById(\"cue\");function u(){var t=v.textTracks[0];if(!t)return;var c=t.activeCues&&t.activeCues[0];o.textContent=\"النص الحالي: \"+(c?c.text:\"—\")}v.addEventListener(\"timeupdate\",u);</script>\n</body></html>",
+      "tasks": [
+        {
+          "prompt": "ابني صفحة مستقلة فيها فيديو محلي وtrack عربي بـ label وsrclang وdefault، وسطر يعرض النص الحالي.",
+          "hint": "اسمع event اسمه timeupdate.",
+          "solution": "<video id=\"v\" controls width=\"480\" src=\"course-assets/sample.webm\"><track kind=\"subtitles\" srclang=\"ar\" label=\"العربية\" src=\"course-assets/sample-ar.vtt\" default></video><p id=\"c\"></p><script>var v=document.getElementById(\"v\"),o=document.getElementById(\"c\");v.addEventListener(\"timeupdate\",function(){var c=v.textTracks[0].activeCues&&v.textTracks[0].activeCues[0];o.textContent=c?c.text:\"\"});</script>",
+          "criteria": "الترجمة بتظهر في القائمة، والنص بيتغير مع التشغيل."
+        },
+        {
+          "prompt": "الترجمة ظاهرة في القائمة لكن فاضية. اكتب قائمة تشخيص من ٣ خطوات.",
+          "hint": "فكر في الملف والتوقيت والوصول.",
+          "solution": "1) المسار بيفتح فعلًا؟ افتح course-assets/sample-ar.vtt في تبويب. 2) الملف يبدأ بـ WEBVTT والتوقيتات جوه مدة الفيديو؟ 3) الصفحة على سيرفر مش file؟ لو الثلاثة تمام، شوف Network والـ Console.",
+          "criteria": "القائمة بتفحص الوجود والتوقيت وطريقة الفتح بالترتيب."
+        }
+      ],
+      "checks": [
+        "أربط ملف VTT بفيديو وأكتب التوقيتات صح.",
+        "أتحقق برمجيًا من تحميل المقاطع.",
+        "أعرف إن التفريغ النصي مكمل مش بديل."
+      ],
+      "questions": [
+        [
+          "أول سطر مطلوب في ملف WebVTT؟",
+          [
+            "WEBVTT",
+            "<track>",
+            "#EXTM3U"
+          ],
+          0,
+          "ده توقيع الصيغة، وبعده المقاطع."
+        ],
+        [
+          "ترجمة لفيديو فيه مؤثرات صوتية مهمة لجمهور أصم. الأنسب؟",
+          [
+            "kind=\"captions\"",
+            "kind=\"metadata\"",
+            "kind=\"chapters\""
+          ],
+          0,
+          "captions بتشمل الكلام والمؤثرات، مش الكلام بس."
+        ]
+      ],
+      "progressKey": "html-v5/media-08"
+    },
+    {
+      "title": "iframe: مستند تاني جوه صفحتك",
+      "goal": "تضمّن مستندًا داخل إطار، وتحدد صلاحياته وتتحقق إنه اتعرض فعلًا.",
+      "outcome": "صفحة فيها إطاران: واحد srcdoc مقفول بـ sandbox، والتاني بيتحمل متأخر بـ loading=\"lazy\"، وتشوف الاتنين شغالين في المتصفح.",
+      "sections": [
+        [
+          "إيه اللي بيحصل لما تحط iframe",
+          "iframe بيفتح مستند HTML كامل جوه مستطيل في صفحتك. المستند ده له CSS وسكربتاته وعناوينه المستقلة، ومش بيورّث تنسيق الصفحة الأم. عشان كده بينفع لمحتوى جاي من خدمة تانية زي خريطة أو مشغل فيديو أو نموذج حجز. التكلفة إن كل إطار طلب إضافي ومستند كامل، وترتيبه في التخطيط أصعب. المحتوى الأساسي بتاع صفحتك يفضل في الصفحة نفسها، والإطار للجزء اللي ملكه حد تاني."
+        ],
+        [
+          "title والمقاس قبل أي حاجة",
+          "title على الإطار مش تحسين اختياري: قارئ الشاشة بيعلن الإطار باسمه، ومن غيره المستخدم يسمع «إطار» بلا معنى. اكتب الغرض زي «خريطة موقع المكتبة» مش الرابط. حدد width وheight أو استخدم CSS بنسبة ثابتة، لأن الإطار من غير مقاس بياخد عرضًا افتراضيًا مش مناسب. ولو الإطار تحت أول شاشة، loading=\"lazy\" بيأجل تحميله زي الصور، والتوفير هنا أكبر لأن المستند كله بيتأجل مش صورة واحدة."
+        ],
+        [
+          "sandbox: أضيق صلاحية تبدأ بيها",
+          "sandbox من غير أي قيمة بيقفل كل حاجة تقريبًا: مفيش سكربتات، مفيش فورمات، مفيش نوافذ منبثقة، ومفيش وصول لنفس الأصل. بتفتح اللي محتاجه بس بقيم زي allow-forms أو allow-scripts. خد بالك: allow-scripts مع allow-same-origin على محتوى من نفس أصلك معناها إن الإطار يقدر يشيل الـ sandbox نفسه، فمتحطهمش مع بعض إلا لو فاهم المخاطرة. وفيه مواقع بترفض التضمين أصلًا بترويسة X-Frame-Options أو سياسة CSP، وساعتها مفيش حل من عندك غير إنك تفتح الرابط في تبويب."
+        ],
+        [
+          "srcdoc والاختبار الفعلي",
+          "srcdoc بتاخد HTML كنص جوه الخاصية، فتقدر تعمل مثال شغال من غير ملف خارجي ولا رابط. علامات التنصيص جوه النص بتتكتب &quot;. الاختبار مش إن الكود اتكتب صح، الاختبار إن الإطار عرض محتواه: افتح الصفحة وشوف النص جوه المستطيل. ولو الإطار مقفول بـ sandbox من غير allow-same-origin، الصفحة الأم مش هتقدر تقرا محتواه بالجافاسكريبت، وده مقصود مش خطأ. والإطار ما بيحفظش ولا بيبعت بيانات لوحده؛ الحفظ محتاج باك إند. ملاحظة صريحة: معاينة المنصة بتقفل المستندات المضمنة جوه بعضها للحماية، فممكن تشوف مستطيلين فاضيين هنا. الاختبار الحقيقي للإطار في ملف مشروعك على جهازك أو من استضافتك."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>iframe: مستند تاني جوه صفحتك</title><style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px;max-width:820px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px}img,video,iframe,object,svg{max-width:100%}figure{margin:16px 0}iframe{display:block;margin:12px 0;border:1px solid #999}.gap{height:1100px;background:#f4f4f4;margin:12px 0;padding:8px}</style></head><body>\n<h1>إطارات في الصفحة</h1>\n<iframe title=\"بطاقة قاعة القراءة\" width=\"420\" height=\"150\" sandbox srcdoc=\"<h2 style=&quot;margin:0&quot;>قاعة القراءة</h2><p>مستند مستقل جوه إطار، معزول عن سكربتات الصفحة.</p>\"></iframe>\n<p>الإطار اللي فوق مقفول بـ sandbox، فالصفحة الأم مش بتقدر تقرا محتواه.</p>\n<div class=\"gap\"><p>مساحة طويلة قبل الإطار التاني.</p></div>\n<iframe title=\"محتوى إطار بيتحمل متأخر\" width=\"420\" height=\"120\" loading=\"lazy\" sandbox srcdoc=\"<p>الإطار ده اتحمل لما قربت من آخر الصفحة.</p>\"></iframe>\n</body></html>",
+      "tasks": [
+        {
+          "prompt": "ابني صفحة مستقلة فيها إطار srcdoc بعنوان واضح وصلاحية sandbox مقفولة، ومحتواه فقرة واحدة عن مواعيد المكتبة.",
+          "hint": "title + sandbox + width + height.",
+          "solution": "<h1>المواعيد</h1>\n<iframe title=\"مواعيد المكتبة\" width=\"420\" height=\"130\" sandbox srcdoc=\"<p>من الأحد للخميس، من ٩ لـ ٥.</p>\"></iframe>",
+          "criteria": "الإطار اتعرض فعليًا وفيه title وsandbox ومقاس."
+        },
+        {
+          "prompt": "إطار جاي من خدمة تانية ومحتاج يفتح فورم حجز بس. اكتب الوسم، واشرح إمتى تسيب sandbox من غير قيم.",
+          "hint": "ابدأ من غير قيم وافتح اللي محتاجه فقط.",
+          "solution": "<iframe src=\"https://example.com/booking\" title=\"حجز قاعة\" width=\"600\" height=\"400\" sandbox=\"allow-forms\"></iframe>\n<!-- لو مفيش فورم ولا سكربت مطلوب، سيبه sandbox من غير قيم. -->",
+          "criteria": "الصلاحية الوحيدة المفتوحة هي اللي ليها سبب، والوسم فيه title ومقاس."
+        }
+      ],
+      "checks": [
+        "أكتب title لكل إطار وأعرف أثره على قارئ الشاشة.",
+        "أبدأ بـ sandbox من غير قيم وأفتح الحد الأدنى.",
+        "أتحقق إن الإطار عرض محتواه مش بس إن الوسم مكتوب."
+      ],
+      "questions": [
+        [
+          "إطار من موقع تاني محتاج يفتح فورم بس. الأنسب؟",
+          [
+            "sandbox من غير قيم",
+            "sandbox=\"allow-forms\"",
+            "sandbox=\"allow-scripts allow-same-origin\""
+          ],
+          1,
+          "أضيق صلاحية تكفي: الفورم فقط، من غير سكربتات ولا وصول لنفس الأصل."
+        ],
+        [
+          "الصفحة الأم عايزة تقرا محتوى إطار srcdoc مقفول بـ sandbox من غير allow-same-origin. يحصل إيه؟",
+          [
+            "تقدر تقرا عادي",
+            "الوصول ممنوع لأن أصل الإطار مختلف",
+            "الإطار يتمسح من الصفحة"
+          ],
+          1,
+          "sandbox بيدي الإطار أصلًا معزولًا، فالمستند الأم مبيوصلش لمحتواه."
+        ]
+      ],
+      "progressKey": "html-v5/media-09"
+    },
+    {
+      "title": "object: تضمين مورد بمحتوى بديل",
+      "goal": "تستخدم object بحدوده وتعرف إمتى img أو iframe أو SVG مضمّن أوضح منه.",
+      "outcome": "صفحة فيها object بيعرض sample.svg، ومحتوى بديل ظاهر لما تكسر المسار، وتقدر تشرح ليه اخترت object هنا.",
+      "sections": [
+        [
+          "object عنصر تضمين عام",
+          "object بيضمّن مورد خارجي حسب نوعه: data مكان المورد وtype نوعه. كان الأساس أيام فلاش، ودلوقتي استخدامه ضيق لأن img وiframe وSVG المضمّن بيغطوا أغلب الحالات بوضوح أكبر. لسه مفيد لما تحتاج مورد مع محتوى بديل غني جوه الصفحة نفسها، زي رسم SVG بنص بديل فيه رابط تحميل. في التدريب بنستخدمه مع course-assets/sample.svg اللي مقاسه 640×360."
+        ],
+        [
+          "المحتوى البديل هو أبناء العنصر",
+          "أي حاجة بين <object> و</object> بتظهر لو المورد فشل، وممكن تكون نص أو صورة كاملة بعنوانها أو رابط. ده فرق حقيقي عن img اللي بديلها alt نص قصير بس. في المثال حطينا فقرة فيها رابط تحميل. اختبر البديل بجد: غيّر المسار لاسم غلط، احفظ، حدّث، وشوف الفقرة ظهرت. وبعدين رجّع المسار الصح. اللي مش بيتجرب ممكن يطلع مكسور من غير ما تعرف."
+        ],
+        [
+          "حدوده وإتاحته",
+          "دعم الأنواع المختلفة في object بيتفاوت بين المتصفحات، وعرض PDF مثلًا بيختلف من متصفح للتاني في الأدوات والمقاس. مفيش title إلزامي زي iframe، فالمسؤولية عليك تكتب بديلًا واضحًا ووصفًا للمحتوى. الرسم نفسه sample.svg جواه title وdesc وrole=\"img\"، فلما يتعرض في object الإتاحة بتعتمد على إزاي المتصفح بيعرض المستند المستقل ده، وده مش مضمون زي صورة عادية. متبنيش على وعود عامة، اختبر عندك. في معاينة المنصة هنا إدراج الموارد المضمنة مقفول لأسباب أمنية، فالمحتوى البديل هو اللي هيظهر بدل الرسم؛ اختبر عرض الرسم نفسه في ملف مشروعك على جهازك أو من استضافتك."
+        ],
+        [
+          "إزاي تختار الأداة",
+          "صورة عادية؟ img، أبسط وأخف. صفحة HTML كاملة؟ iframe. محتاج مورد بمحتوى بديل غني؟ object ممكن. محتاج تتحكم في الرسم بـ CSS أو تضيف عليه تفاعل؟ SVG مضمّن. والمقاس: width وheight على object بيحجزوا المكان، والنسبة لازم تتبع الملف. اللي عندنا 640×360 يعني 16:9، فمقاس زي 480×270 بنفس النسبة مش بيشوّه الرسم، لكن 480×200 هيشدّه."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>object: تضمين مورد بمحتوى بديل</title><style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px;max-width:820px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px}img,video,iframe,object,svg{max-width:100%}figure{margin:16px 0}iframe{display:block;margin:12px 0;border:1px solid #999}.gap{height:1100px;background:#f4f4f4;margin:12px 0;padding:8px}</style></head><body>\n<h1>object بيعرض رسم</h1>\n<object data=\"course-assets/sample.svg\" type=\"image/svg+xml\" width=\"480\" height=\"270\" style=\"border:1px solid #999\"><p><strong>الرسم مش متاح.</strong> تقدر تنزّله من <a href=\"course-assets/sample.svg\">ملف SVG</a>.</p></object>\n<p>الفقرة اللي جوه object هي المحتوى البديل، وبتظهر لو المورد ما اتعرضش.</p>\n</body></html>",
+      "tasks": [
+        {
+          "prompt": "ابني صفحة مستقلة فيها object للملف المحلي بمقاس بنسبة 16:9 ومحتوى بديل فيه جملة ورابط تحميل.",
+          "hint": "النسبة 640×360، فاختار مقاس زي 400×225.",
+          "solution": "<object data=\"course-assets/sample.svg\" type=\"image/svg+xml\" width=\"400\" height=\"225\"><p>الرسم مش متاح. <a href=\"course-assets/sample.svg\">حمّل الملف</a></p></object>",
+          "criteria": "الرسم ظهر، والمقاس بنسبة الملف، والبديل فيه نص ورابط."
+        },
+        {
+          "prompt": "اكسر مسار object، شوف البديل، وارجعه. اكتب الفرق بين alt في img ومحتوى object البديل.",
+          "hint": "جرب المسار الغلط بنفسك.",
+          "solution": "alt نص قصير في خاصية، والبديل في object أبناء عناصر ممكن تحتوي نص وصورة ورابط. بعد كسر المسار ظهرت فقرة التحميل، وبعد الرجوع ظهر الرسم.",
+          "criteria": "الوصف مبني على تجربة البديل فعليًا مش على قراءة الكود."
+        }
+      ],
+      "checks": [
+        "أفرق بين img وobject وiframe في الاستخدام.",
+        "أكتب محتوى بديل غني وأختبره بكسر المسار."
+      ],
+      "questions": [
+        [
+          "object فشل تحميل المورد. إيه اللي يظهر؟",
+          [
+            "رسالة من المتصفح بس",
+            "المحتوى المكتوب بين وسمي object",
+            "صفحة 404 كاملة"
+          ],
+          1,
+          "أبناء object هي المحتوى البديل."
+        ],
+        [
+          "عايز تتحكم في ألوان رسم SVG بـ CSS من صفحتك. الأنسب؟",
+          [
+            "object",
+            "img",
+            "SVG مضمّن"
+          ],
+          2,
+          "الرسم المضمّن بقى جزء من مستند الصفحة فبياخد تنسيقها."
+        ]
+      ],
+      "progressKey": "html-v5/media-10"
+    },
+    {
+      "title": "SVG: رسم بيتحسب مش صورة جاهزة",
+      "goal": "تكتب SVG مضمّن بإحداثيات صحيحة وتخليه متاح، وتفرق بينه وبين ملف خارجي.",
+      "outcome": "رسم رفوف كتب مضمّن في الصفحة، بيتكبر من غير ما يتشوه، ومعه عنوان ووصف لقارئ الشاشة.",
+      "sections": [
+        [
+          "ليه SVG مش صورة نقطية",
+          "الصورة النقطية زي PNG شبكة بكسلات، ولما تكبرها أكتر من مقاسها بتتبكسل. SVG رسم متوصف بأشكال وإحداثيات، فالمتصفح بيرسمه من جديد بأي مقاس. الشكل اللي عندنا في course-assets/sample.svg رفوف كتب ونافذة، مقاسه 640×360، وحجمه حوالي ١.٢ كيلوبايت لأن كل حاجة فيه مستطيلات وخطوط. الأشكال الهندسية والرسوم التوضيحية البسيطة مثالية لـ SVG، لكن صورة فوتوغرافية مش."
+        ],
+        [
+          "viewBox: نظام الإحداثيات",
+          "viewBox=\"0 0 200 120\" معناها: خد مستطيل من النقطة (0,0) عرضه 200 وارتفاعه 120 واعرضه في المساحة المتاحة. الأرقام اللي بتكتبها في الأشكال بتتحسب في النظام ده، مش بكسلات الشاشة. عشان كده نفس الرسم بيتكبر ويصغر من غير تشوه لو النسبة اتحفظت. width وheight على svg بيحددوا المقاس الظاهر، والـ viewBox بيحدد العلاقة بين الإحداثيات والمقاس. غيّر عرض الرسم في المثال لـ 200 وشوف بيتصغر من غير ما يتقص."
+        ],
+        [
+          "الأشكال الأساسية",
+          "rect للمستطيل بـ x وy وwidth وheight، وcircle بـ cx وcy وr، وpath بـ d لمسار، وpolygon لنقاط متصلة. fill للامتلاء وstroke للحد. العنصر g بيجمع أشكال ويورّثهم نفس الخصائص، زي ما بنعمل مع الكتب. ابدأ بالشكل كوحدة صغيرة، حدد إحداثياته، وبعدين جمّع. الرسم اللي عندنا كله مستطيلات وخطوط ودائرة، ومش محتاج منحنى واحد، وده بيخليه مثال مناسب للبداية."
+        ],
+        [
+          "الإتاحة والفرق عن ملف خارجي",
+          "لو الرسم بيوصل معلومة، حط role=\"img\" وtitle وdesc واربطهم بـ aria-labelledby. sample.svg نفسه فيه ده جوه، ومكتوب فيه إنه رسم توضيحي مش صورة مكان حقيقي. لو الرسم زخرفة، aria-hidden=\"true\" وبلاش وصف. SVG مضمّن بياخد CSS من صفحتك ويتحرك بالجافاسكريبت، لكنه بيزوّد حجم مستند HTML ومش بيتخزن في الكاش لوحده. الملف الخارجي العكس: كاش مستقل لكن مش بيتنسّق من صفحتك. ومتحطش SVG جاي من مصدر مش موثوق مضمّن، لأن SVG ممكن يحتوي سكربت."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>SVG: رسم بيتحسب مش صورة جاهزة</title><style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px;max-width:820px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px}img,video,iframe,object,svg{max-width:100%}figure{margin:16px 0}iframe{display:block;margin:12px 0;border:1px solid #999}.gap{height:1100px;background:#f4f4f4;margin:12px 0;padding:8px}</style></head><body>\n<h1>رسم رفوف مضمّن</h1>\n<svg viewBox=\"0 0 200 120\" width=\"400\" role=\"img\" aria-labelledby=\"st sd\"><title id=\"st\">رف كتب بسيط</title><desc id=\"sd\">ثلاث كتب واقفة على رف، وخلفية فاتحة.</desc><rect width=\"200\" height=\"120\" fill=\"#e8f3ef\"/><rect x=\"20\" y=\"30\" width=\"160\" height=\"8\" fill=\"#a87345\"/><g fill=\"#f5c670\"><rect x=\"35\" y=\"38\" width=\"18\" height=\"45\"/></g><g fill=\"#9fd8ca\"><rect x=\"58\" y=\"30\" width=\"14\" height=\"53\"/></g><g fill=\"#e39984\"><rect x=\"78\" y=\"42\" width=\"20\" height=\"41\"/></g><circle cx=\"160\" cy=\"24\" r=\"12\" fill=\"#f5c670\"/></svg>\n<p>الرسم متعرّف على نفسه كصورة برسالة نصية، فقارئ الشاشة بيقول عنوانه ووصفه.</p>\n</body></html>",
+      "tasks": [
+        {
+          "prompt": "ارسم SVG مستقل فيه خلفية مستطيلة وشمس (circle) وثلاث كتب (rect) وtitle وdesc مربوطين بـ aria-labelledby.",
+          "hint": "استخدم viewBox صغير زي 0 0 200 120.",
+          "solution": "<svg viewBox=\"0 0 200 120\" width=\"360\" role=\"img\" aria-labelledby=\"a b\"><title id=\"a\">رف كتب</title><desc id=\"b\">ثلاثة كتب تحت شمس.</desc><rect width=\"200\" height=\"120\" fill=\"#eef\"/><circle cx=\"160\" cy=\"25\" r=\"12\" fill=\"#f5c670\"/><rect x=\"30\" y=\"40\" width=\"18\" height=\"50\" fill=\"#9fd8ca\"/><rect x=\"52\" y=\"35\" width=\"14\" height=\"55\" fill=\"#e39984\"/><rect x=\"70\" y=\"45\" width=\"20\" height=\"45\" fill=\"#a87345\"/></svg>",
+          "criteria": "الرسم ظهر بأشكاله، والعنوان والوصف مربوطين بمعرّفات موجودة."
+        },
+        {
+          "prompt": "قارن بين <img src=\"course-assets/sample.svg\"> و<object data=...> وSVG مضمّن من ناحية التحكم والتخزين المؤقت والإتاحة.",
+          "hint": "كل واحد ليه كاش مختلف وعلاقة مختلفة بالصفحة.",
+          "solution": "img أخف وكاشه مستقل لكن من غير تحكم داخلي. object بيدي بديلًا غني وكاش مستقل. المضمّن بيتحكم فيه CSS والجافاسكريبت لكنه بيزيد حجم المستند ومش بيتكاش لوحده.",
+          "criteria": "المقارنة تغطي التلاتة بثلاث معايير على الأقل."
+        }
+      ],
+      "checks": [
+        "أستخدم viewBox وأعرف الفرق بينه وبين width.",
+        "أوصف الرسم المعلوماتي وأخفي الزخرفي."
+      ],
+      "questions": [
+        [
+          "viewBox بيحدد إيه؟",
+          [
+            "نظام الإحداثيات ومجال الرسم",
+            "لون الرسم",
+            "مسار الملف"
+          ],
+          0,
+          "الأرقام جوه الأشكال بتتحسب في النظام ده."
+        ],
+        [
+          "SVG زخرفي لا يضيف معلومة. الأنسب؟",
+          [
+            "aria-hidden=\"true\"",
+            "وصف طويل",
+            "role=\"alert\""
+          ],
+          0,
+          "بيتشال من التقنيات المساعدة بدل ما يتوصف بلا داعي."
+        ]
+      ],
+      "progressKey": "html-v5/media-11"
+    },
+    {
+      "title": "ملخص عملي: جدول بيانات ومعرض وسائط",
+      "goal": "تجمع الجدول والوسائط في صفحة واحدة مترابطة.",
+      "outcome": "صفحة فيها جدول بيانات منظم ومعرض صورة وصوت وفيديو بترجمة.",
+      "sections": [
+        [
+          "خطة الصفحة",
+          "هنبني صفحة مكتبة: جدول إعارات، وبعده معرض وسائط فيه صورة وصوت وفيديو. حدد قسمين بـh2 وسمّيهم بأسماء تدل على المحتوى، واكتب مقدمة قصيرة تشرح إن دي صفحة تجريبية. كل قطعة في الصفحة لها غرض واضح، ومفيش زخرفة من غير سبب. الملفات المتاحة هي sample.svg وsample-small.png وsample-large.png وsample.wav وsample.webm، ولازم تكون في مجلد مشروعك بنفس المسارات اللي هتكتبها، وإلا هتشوف صورة مكسورة أو مشغل فاضي."
+        ],
+        [
+          "الجدول",
+          "استخدم caption يوصف الجدول، وthead للأعمدة، وtbody للصفوف، وscope على كل عنوان عشان القارئ الشغّال يعرف كل خلية تخص أي عمود. ضيف صفًا فيه colspan لملاحظة عامة، وراجع إن كل صف بيغطي نفس عدد الأعمدة بعد الدمج، لأن خلية زيادة أو ناقصة بتزحزح باقي البيانات. افتح الصفحة وقارن كل رقم بعنوانه، وجرّب تقرا الجدول على شاشة صغيرة."
+        ],
+        [
+          "المعرض",
+          "حط figure للصورة مع figcaption وalt يوصف المحتوى مش اسم الملف، وضيف audio بـcontrols، وvideo بـcontrols وposter وtrack للترجمة. وحط loading=\"lazy\" على الصورة لو هي بعيدة عن أول الشاشة، عشان المتصفح يأجل تحميلها. وما تفترضش إن الملفات اتحمّلت: افتح Network في أدوات المطور وشوف كل ملف راجع 200 مش 404، وجرّب تشغيل الصوت والفيديو بنفسك."
+        ],
+        [
+          "راجع قبل التسليم",
+          "اسأل نفسك قبل ما تعتبر الصفحة خلصت: هل كل وسيط له بديل نصي؟ هل الجدول له عناوين وscope؟ هل الأبعاد محجوزة عشان الصفحة ما تنطش؟ هل جرّبت على شاشة صغيرة؟ واكتب في سجل صغير إيه اللي اختبرته وإيه اللي لسه. افتكر إن HTML هنا بتعرض بس، مفيش حفظ أو رفع من غير باك إند، فمتوعدش الزائر بحجز حقيقي أو حساب."
+        ]
+      ],
+      "code": "<!doctype html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>ملخص عملي: جدول بيانات ومعرض وسائط</title><style>body{font-family:Arial,sans-serif;line-height:1.8;margin:24px}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px}img,video,iframe,svg{max-width:100%}figure{margin:16px 0}</style></head><body>\n<h1>مكتبة الحي</h1>\n<h2>بيانات الإعارة</h2>\n<table><caption>نسخ الكتب</caption><thead><tr><th scope=\"col\">الكتاب</th><th scope=\"col\">المتاح</th></tr></thead><tbody><tr><th scope=\"row\">رحلة القمر</th><td>3</td></tr><tr><td colspan=\"2\">البيانات تجريبية.</td></tr></tbody></table>\n<h2>معرض الوسائط</h2>\n<figure><img src=\"course-assets/sample.svg\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"320\" height=\"180\" loading=\"lazy\"><figcaption>شكل 1: رسم تدريبي.</figcaption></figure>\n<audio controls src=\"course-assets/sample.wav\">المتصفح لا يدعم الصوت.</audio>\n<video controls width=\"400\" poster=\"course-assets/sample.svg\" src=\"course-assets/sample.webm\"><track kind=\"subtitles\" srclang=\"ar\" label=\"العربية\" src=\"course-assets/sample-ar.vtt\">المتصفح لا يدعم الفيديو.</video>\n</body></html>",
+      "tasks": [
+        {
+          "prompt": "ابني صفحة مستقلة فيها جدول من 3 صفوف بـ caption وscope، وبعده figure واحدة.",
+          "hint": "اتبع الخطة.",
+          "solution": "<h1>تقرير</h1><table><caption>درجات</caption><thead><tr><th scope=\"col\">الاسم</th><th scope=\"col\">الدرجة</th></tr></thead><tbody><tr><th scope=\"row\">منى</th><td>9</td></tr><tr><th scope=\"row\">عمر</th><td>8</td></tr></tbody></table><figure><img src=\"course-assets/sample.svg\" alt=\"الرسم التجريبي المصاحب للكورس\" width=\"300\" height=\"170\"><figcaption>رسم</figcaption></figure>",
+          "criteria": "الجدول مكتمل بالعناوين والصورة داخل figure بـ alt."
+        },
+        {
+          "prompt": "راجع الصفحة بقائمة فحص من 5 نقاط واكتبها.",
+          "hint": "فكر في الإتاحة والملفات.",
+          "solution": "1) caption موجودة 2) scope على th 3) alt لكل صورة 4) controls وtrack للفيديو 5) كل مسارات الملفات تفتح من غير 404.",
+          "criteria": "القائمة تغطي الجدول والوسائط والملفات."
+        }
+      ],
+      "checks": [
+        "أجمع جدولًا ووسائط في صفحة.",
+        "أفحص المسارات بعد الفتح."
+      ],
+      "questions": [
+        [
+          "الصورة في المعرض محتاجة إيه على الأقل؟",
+          [
+            "alt وتعليق مناسب",
+            "autoplay",
+            "scope"
+          ],
+          0,
+          "البديل والتعليق بيخدموا الفهم."
+        ],
+        [
+          "مين بيحفظ الإعارات لو غيّرت الجدول؟",
+          [
+            "HTML لوحدها",
+            "محتاج باك إند",
+            "المتصفح تلقائيًا"
+          ],
+          1,
+          "HTML بتعرض ولا تحفظ على سيرفر."
+        ]
+      ],
+      "progressKey": "html-v5/media-12"
+    },
+    {
       "title": "اقتباس واضح: blockquote وq وcite",
       "goal": "تميّز الكلام المنقول عن كلامك وتذكر مصدره بمعناه الصحيح.",
       "outcome": "بطاقة مراجعة كتاب فيها اقتباس طويل واقتباس قصير واسم العمل.",
@@ -2333,6 +4416,216 @@ window.NX_HTML_COURSE = {
       "التطبيق المستقل يكشف الفجوة الحقيقية ويحول الفهم لمهارة قابلة للاستخدام."
     ],
     [
+      "استمارة اقتراح فيها id=\"book\" من غير name. عايز القيمة تظهر في المعاينة. التعديل؟",
+      [
+        "أضيف name=\"book\"",
+        "أغير عنوان الصفحة",
+        "أضيف value للزر فقط"
+      ],
+      0,
+      "id يربط الوصف، بينما name مفتاح البيانات."
+    ],
+    [
+      "نسخت حقلين وبقى الاتنين id=\"reader\". إزاي تصلح بطاقة الاسم والمدينة؟",
+      [
+        "أسيبهم طالما الشكل سليم",
+        "أدي كل حقل id فريد وأطابق for المناسب",
+        "أحذف كل الأوصاف"
+      ],
+      1,
+      "تكرار الهوية ممكن يخلي الضغط على الوصف يركز حقلًا غلط."
+    ],
+    [
+      "بريد اختياري بيقبل الفراغ وبيرفض hello. هل ده خطأ؟",
+      [
+        "أيوه، لازم أي نص يتقبل",
+        "لا، email بيفحص المكتوب وغياب required يسمح بالفراغ",
+        "أيوه، لازم يتحول password"
+      ],
+      1,
+      "النوع وطلب وجود القيمة قاعدتان مختلفتان."
+    ],
+    [
+      "كمية من 2 إلى 10 بخطوة 2. أنهي مجموعة اختبارات تغطي مشكلتين مختلفتين؟",
+      [
+        "4 و6",
+        "4 و8",
+        "1 و3"
+      ],
+      2,
+      "1 خارج المدى، و3 داخل المدى لكن مش على الخطوة انطلاقًا من 2."
+    ],
+    [
+      "اختارت مريم قصص بس. بيانات interest=stories ظهرت من غير science. إيه تفسيرك؟",
+      [
+        "العنصر التاني اتكسر",
+        "checkbox غير المحددة مش بتتجمع",
+        "لازم كل checkbox ليها name مختلف"
+      ],
+      1,
+      "البيانات بتشمل المحدد فقط، واشتراك الاسم مش معناه اختيار واحد."
+    ],
+    [
+      "مريم عايزة المستخدم يختار طريقة استلام واحدة بس. اتحدد خيارين مع بعض. السبب الأرجح؟",
+      [
+        "value الاتنين مختلفة",
+        "name الأزرار مختلفة",
+        "label مش مربوطة"
+      ],
+      1,
+      "الاسم المشترك هو اللي بيجمع أزرار radio في مجموعة واحدة."
+    ],
+    [
+      "قائمة أقسام المعاينة بتعرض science رغم إن اللي ظاهر للمستخدم علوم. هل ده خطأ؟",
+      [
+        "أيوه، لازم يتطابقوا",
+        "لا، النص للعرض وvalue هي بيانات الحقل",
+        "أيوه، لأن select مش بتحفظ"
+      ],
+      1,
+      "option بيفصل بين النص المعروض والقيمة المتجمعة."
+    ],
+    [
+      "استمارة فيها required على الحقل لكن حد بعت طلب مباشر للسيرفر من غير الصفحة. إيه اللي بيحمي النظام؟",
+      [
+        "فحص السيرفر",
+        "فحص المتصفح فقط",
+        "عنوان الصفحة"
+      ],
+      0,
+      "قواعد المتصفح ممكن تتجاوز، فالسيرفر لازم يعيد الفحص."
+    ],
+    [
+      "صفحة بحث لازم ينفع المستخدم يحفظ نتيجتها كرابط. تختار إيه؟",
+      [
+        "method=\"get\"",
+        "method=\"post\"",
+        "type=\"password\""
+      ],
+      0,
+      "GET بيحط القيم في الرابط."
+    ],
+    [
+      "فورم تسجيل فيها مجموعتين radio وselect. إزاي توضح المجموعات لمستخدم قارئ الشاشة؟",
+      [
+        "fieldset وlegend",
+        "أضيف br بين الحقول",
+        "أخلي كل الحقول في p واحدة"
+      ],
+      0,
+      "fieldset وlegend بيدوا المجموعة اسمًا مفهومًا."
+    ],
+    [
+      "صفحة مخزون فيها 3 أعمدة: الصنف والمتاح والمحجوز. أضفت صفًا فيه خليتان بس بالغلط. أول تصحيح؟",
+      [
+        "أزوّد border",
+        "أراجع القيم وأكمل الخلية الناقصة في العمود الصحيح",
+        "أشيل عناوين الأعمدة"
+      ],
+      1,
+      "لازم البيانات تتطابق مع بنية الأعمدة. تحسين الشكل مش هيصلح قيمة ناقصة."
+    ],
+    [
+      "عنوان الصفحة تقارير، وفيها جدول لحضور ورشتين مختلفتين. إزاي تميز كل جدول بنيويًا؟",
+      [
+        "أكتب caption محددة داخل بداية كل table",
+        "أكبر خط أول صف بيانات",
+        "أستخدم نفس id للجدولين"
+      ],
+      0,
+      "كل caption بتسمي جدولها وبتوضح نطاق البيانات، حتى لو عنوان الصفحة عام."
+    ],
+    [
+      "درجة 9 في صف سلمى وعمود الكتابة. أنهي تعديل يدعم فهمها بأداة مساعدة؟",
+      [
+        "تلوينها بالأخضر فقط",
+        "تحويل كل الخلايا إلى th",
+        "اسم سلمى th scope row، والكتابة th scope col"
+      ],
+      2,
+      "عنوان الصف والعمود بيوضحوا معنى القيمة، والخلية العددية تفضل td."
+    ],
+    [
+      "خلية ملاحظة colspan=\"3\" وبعدها td في جدول 3 أعمدة. إيه التشخيص؟",
+      [
+        "الصف بيغطي 4 أماكن وعايز مراجعة",
+        "scope ناقصة",
+        "caption طويلة"
+      ],
+      0,
+      "الامتداد يشغل 3 أماكن بالفعل، وإضافة خلية أخرى تزود العرض المنطقي."
+    ],
+    [
+      "صممت picture بمصدرين لنفس SVG. العرض على الموبايل مطابق للديسكتوب. الاستنتاج الصحيح؟",
+      [
+        "picture غير مدعومة أكيد",
+        "المورد نفسه، فمش متوقع اختلاف في القصّ",
+        "لازم نكرر alt على source"
+      ],
+      1,
+      "اختيار مصدر مشروط لا يصنع محتوى جديدًا من نفس الأصل."
+    ],
+    [
+      "صفحة فيها 10 صور وأول واحدة غلاف. أنهي تطبيق صح؟",
+      [
+        "lazy على الكل",
+        "lazy على الصور البعيدة وعادي للغلاف",
+        "حذف alt"
+      ],
+      1,
+      "الغلاف ظاهر فورًا فمايتأجلش."
+    ],
+    [
+      "فيديو بترجمة ظاهرة في القائمة لكن فاضية. أول فحص؟",
+      [
+        "أغير الخط",
+        "أفتح ملف VTT وأتأكد من وجوده والتوقيتات",
+        "أضيف autoplay"
+      ],
+      1,
+      "الملف المفقود أو التوقيت الغلط هو السبب المعتاد."
+    ],
+    [
+      "صفحة صوت فيها كلام مهم وبس مشغل. الإضافة الأهم؟",
+      [
+        "loading",
+        "تفريغ نصي",
+        "poster"
+      ],
+      1,
+      "التفريغ يخدم من لا يسمع."
+    ],
+    [
+      "صفحة فيها iframe من غير title وsandbox. الأولوية؟",
+      [
+        "الألوان",
+        "إضافة title وتقييد sandbox",
+        "حذف الجدول"
+      ],
+      1,
+      "الإتاحة والأمان."
+    ],
+    [
+      "رسم SVG معلوماتي مضمّن لقارئ الشاشة. الأنسب؟",
+      [
+        "role=\"img\" مع title وdesc",
+        "aria-hidden",
+        "ولا شيء"
+      ],
+      0,
+      "يعرّف الرسم باسم ووصف."
+    ],
+    [
+      "عندك sample-small.png 320w وsample-large.png 1280w بـ srcset وsizes. أفضل طريقة تعرف الملف المختار؟",
+      [
+        "أخمن من الشكل",
+        "currentSrc وتبويب Network",
+        "أغير alt"
+      ],
+      1,
+      "الاختيار تلميح من المتصفح فنقيسه فعليًا."
+    ],
+    [
       "مقال فيه نص من كتاب على ٣ فقرات، واسم الكاتب محاط بـ cite. أنسب مراجعة؟",
       [
         "أخلي النقل blockquote وcite لعنوان الكتاب، والكاتب كنص نسبة ظاهر",
@@ -2433,5 +4726,5 @@ window.NX_HTML_COURSE = {
       "حقول HTML وحدها لا تنشئ نظام تخزين أو استقبال بيانات."
     ]
   ],
-  "projectLesson": 32
+  "projectLesson": 64
 };

@@ -252,7 +252,7 @@
 .about{margin-top:28px;padding:18px 18px 6px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);text-align:right}.about h2{font-size:18px;margin:0 0 8px}.about p{color:var(--ink2,#a1a1aa);font-size:14px;line-height:1.9;margin:0 0 12px}.about a{color:#7cf5c6;text-decoration:underline}
 </style>
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: https:; connect-src https://dyuhpapzvwoelzlnjddn.supabase.co https://bebo-learn.vercel.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: https:; connect-src 'self' https://dyuhpapzvwoelzlnjddn.supabase.co https://bebo-learn.vercel.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <!--
@@ -922,7 +922,7 @@ const PV_IMG = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22
 const CSS_DEMO = '<header id="header"><nav><a href="#">الرئيسية</a><a href="#">الدروس</a><a href="#">عنّا</a></nav></header><h1 class="title">عنوان تجريبي</h1><p>فقرة قصيرة عشان تشوف الخط والألوان.</p><p class="note">ملاحظة صغيرة بلون مختلف.</p><div id="main"><p>فقرة جوه #main</p></div><div class="hero"><h2>قسم رئيسي</h2><p>ده جوه الهيرو</p></div><div class="box">صندوق فيه مسافة وحدود</div><div class="row"><span>واحد</span><span>اتنين</span><span>تلاتة</span></div><div class="grid"><div>1</div><div>2</div><div class="wide">3</div><div>4</div></div><ul><li>عنصر أول</li><li>عنصر تاني</li><li>عنصر تالت</li></ul><div class="cards"><div class="card">كارت 1</div><div class="card">كارت 2</div></div><div class="col">عمود نص العرض</div><p class="hide">ده بيختفي لو حطيت .hide</p><p><button class="btn">زرار</button> <button>زرار عادي</button> <span class="dot">●</span></p><p><input placeholder="اكتب هنا"></p><img class="cover" src="' + PV_IMG + '" alt="صورة تجريبية"><video controls poster="' + PV_IMG + '" style="width:100%;height:90px"></video><div class="fab">+</div><span class="badge">جديد</span>';
 const JS_CAP = '(function(){var o=document.getElementById("out");function p(t,c){var d=document.createElement("div");d.textContent=t;if(c)d.style.color=c;o.appendChild(d);}["log","info","warn","error"].forEach(function(k){var f=console[k];console[k]=function(){var a=[].slice.call(arguments).map(function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ");p(a,k==="error"?"#b91c1c":k==="warn"?"#92400e":"");if(f)f.apply(console,arguments)}});window.onerror=function(m){p(String(m),"#b91c1c")};})();';
 function pvDoc(lid, code, out) {
-  const head = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>' + PV_STYLE + '</style>';
+  const head = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="form-action \'none\'; base-uri \'none\'"><style>' + PV_STYLE + '</style>';
   const isMarkup = /<[a-z!]/i.test(code);
   let doc;
   if (lid === "css" && !isMarkup) doc = head + '<style>' + code + '</style></head><body>' + (out || CSS_DEMO) + '</body></html>';
@@ -932,7 +932,7 @@ function pvDoc(lid, code, out) {
   return doc.replace(/(<img\b[^>]*?\bsrc|<video\b[^>]*?\bposter)="(?!https?:|data:|\/\/|#)([^"]*)"/gi, '$1="' + PV_IMG + '"');
 }
 function resultPanel(lid, code, out) {
-  if (lid === "html" && window.NX_HTML_COURSE) return '<iframe class="pv" sandbox="allow-scripts allow-modals" referrerpolicy="no-referrer" loading="lazy" title="معاينة مثال HTML المعزولة" srcdoc="' + esc(pvDoc(lid, code, out)) + '"></iframe>';
+  if (lid === "html" && window.NX_HTML_COURSE) return '<iframe class="pv" sandbox="allow-scripts allow-modals allow-forms" referrerpolicy="no-referrer" loading="lazy" title="معاينة مثال HTML المعزولة" srcdoc="' + esc(pvDoc(lid, code, out)) + '"></iframe>';
   if (lid === "html" || lid === "css" || lid === "js") return '<iframe class="pv" sandbox="allow-scripts allow-forms allow-popups allow-modals" loading="lazy" title="النتيجة" srcdoc="' + esc(pvDoc(lid, code, out)) + '"></iframe>';
   if (out) return '<pre class="pvout">' + esc(out) + '</pre>';
   return '<p class="pvhint">شغّل الكود عندك وهتشوف النتيجة على الشاشة.</p>';

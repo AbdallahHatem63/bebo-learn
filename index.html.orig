@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora | نيكسورا</title>
+<meta name="description" content="تعلم البرمجة من الصفر مجانًا بالعربي، بدروس قصيرة وأسئلة وامتحانات.">
+<meta name="author" content="عبدالله حاتم (بيبو) · Bebo Tech">
+<meta name="keywords" content="Nexora, نيكسورا, تعلم البرمجة, Bebo Tech, بيبو تك, عبدالله حاتم, بيبو">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#080c18">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bebo-learn.vercel.app/#website","name":"نيكسورا","alternateName":["Nexora"],"url":"https://bebo-learn.vercel.app/","inLanguage":"ar","publisher":{"@id":"https://bebo-learn.vercel.app/#organization"},"author":{"@id":"https://bebo-tech.vercel.app/#founder"}},{"@type":"Organization","@id":"https://bebo-learn.vercel.app/#organization","name":"نيكسورا","alternateName":["Nexora"],"url":"https://bebo-learn.vercel.app/","logo":{"@type":"ImageObject","url":"https://bebo-learn.vercel.app/icon-512.png","width":512,"height":512},"founder":{"@id":"https://bebo-tech.vercel.app/#founder"}},{"@type":"Person","@id":"https://bebo-tech.vercel.app/#founder","name":"عبدالله حاتم","alternateName":["Abdallah Hatem","بيبو"],"jobTitle":"مبرمج محترف · مؤسس Bebo Tech","description":"عبدالله حاتم، بيلقب بـ«بيبو»، مبرمج محترف، ومؤسس منصة نيكسورا.","url":"https://bebo-tech.vercel.app/","sameAs":["https://github.com/AbdallahHatem63","https://www.facebook.com/profile.php?id=61597112610931","https://www.tiktok.com/@bebotech.ai"]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nexora">
+<meta property="og:title" content="Nexora | نيكسورا">
+<meta property="og:description" content="تعلم البرمجة من الصفر مجانًا بالعربي، بدروس قصيرة وأسئلة وامتحانات.">
+<meta property="og:url" content="https://bebo-learn.vercel.app/">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="https://bebo-learn.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nexora">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nexora | نيكسورا">
+<meta name="twitter:description" content="تعلم البرمجة من الصفر مجانًا بالعربي، بدروس قصيرة وأسئلة وامتحانات.">
+<meta name="twitter:image" content="https://bebo-learn.vercel.app/og-image.png">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bebo-learn.vercel.app/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#000;--ink:#fafafa;--ink2:#a1a1aa;--ink3:#71717a;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.035);--accent:#7cf5c6;--ac:#7cf5c6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 20%,transparent 75%);opacity:.7}
+  .glow{position:fixed;z-index:-1;width:520px;height:520px;border-radius:50%;filter:blur(110px);opacity:.28;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+  .glow.g1{top:-180px;right:-120px;background:#38bdf8}
+  .glow.g2{top:60px;left:-200px;background:#a78bfa;animation-delay:-6s}
+  .glow.g3{top:300px;right:30%;background:#7cf5c6;opacity:.14;animation-delay:-11s}
+  @keyframes drift{to{transform:translate(60px,80px) scale(1.15)}}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 90px}
+  .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;direction:ltr}
+  .logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#7cf5c6,#38bdf8);display:block;box-shadow:0 0 24px rgba(124,245,198,.5)}
+  .pill{font-size:13px;color:var(--ink2);border:1px solid var(--line);background:var(--glass);padding:4px 14px;border-radius:999px;backdrop-filter:blur(8px)}
+  .pill b{color:var(--accent);font-weight:800}
+  a{color:var(--accent);text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  .hero{text-align:center;margin-bottom:44px}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);border:1px solid rgba(124,245,198,.28);background:rgba(124,245,198,.07);padding:4px 14px;border-radius:999px;margin-bottom:22px}
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{font-size:clamp(34px,7vw,64px);font-weight:900;line-height:1.2;letter-spacing:-.5px;margin-bottom:18px}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#7cf5c6,#38bdf8 45%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:-200% center}}
+  h2{font-size:20px;font-weight:800;margin-bottom:10px}
+  .sub{color:var(--ink2);font-size:clamp(15px,2.4vw,18px);max-width:620px;margin:0 auto}
+  .namebox{display:flex;align-items:center;gap:10px;max-width:420px;margin:30px auto 0;border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:6px 6px 6px 16px;backdrop-filter:blur(10px);transition:.25s}
+  .namebox:focus-within{border-color:rgba(124,245,198,.55);box-shadow:0 0 0 4px rgba(124,245,198,.08)}
+  .namebox input[type=text]{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit;padding:8px 4px;min-width:0;margin:0;width:auto}
+  .namebox span{font-size:13px;color:var(--ink3);white-space:nowrap;padding:0 8px}
+  input::placeholder{color:var(--ink3)}
+  .fields{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:700px){.fields{grid-template-columns:1fr}.nav{margin-bottom:36px}}
+  .field{--ac:#38bdf8;position:relative;display:block;color:var(--ink);padding:24px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;opacity:0;animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+  .field:nth-child(2){animation-delay:.08s}.field:nth-child(3){animation-delay:.16s}.field:nth-child(4){animation-delay:.24s}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .field::before{content:"";position:absolute;top:-80px;left:-60px;width:220px;height:220px;border-radius:50%;background:var(--ac);filter:blur(80px);opacity:.14;transition:.4s}
+  .field:hover{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 20px 60px -20px var(--ac)}
+  .field:hover::before{opacity:.32}
+  .ico{position:relative;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent);margin-bottom:16px}
+  .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .field .name{position:relative;font-size:22px;font-weight:800;display:block}
+  .field .tag{position:relative;color:var(--ink2);font-size:14px;display:block;margin-bottom:14px}
+  .chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;direction:ltr;justify-content:flex-end}
+  .chip{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);background:rgba(255,255,255,.03);font-family:ui-monospace,Menlo,Consolas,monospace}
+  .bar{display:block;position:relative;height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;direction:rtl}
+  .bar i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .6s}
+  .bar-t{position:relative;font-size:12px;color:var(--ink3);margin-top:8px;display:flex;justify-content:space-between}
+  .bar-t .go{color:var(--ac);font-weight:700}
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-size:14px;border:1px solid var(--line);background:var(--glass);padding:4px 14px;border-radius:999px;margin-bottom:28px}
+  .back:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
+  .fhead{--ac:#38bdf8;margin-bottom:34px}
+  .fhead h1{font-size:clamp(32px,6vw,52px);margin:0 0 12px}
+  .fhead .ico{width:56px;height:56px}
+  .fhead .sub{margin:0;max-width:680px}
+  .steps{position:relative;margin:10px 0 28px}
+  .steps::before{content:"";position:absolute;right:38px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--ac),transparent)}
+  .lang{position:relative;display:flex;align-items:center;gap:16px;padding:16px 18px 16px 16px;margin-bottom:12px;border:1px solid var(--line);border-radius:16px;background:var(--glass);transition:.3s;opacity:0;animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+  .lang:hover{border-color:color-mix(in srgb,var(--ac) 55%,transparent);transform:translateX(-4px)}
+  .lang.is-done{background:color-mix(in srgb,var(--ac) 8%,transparent);border-color:color-mix(in srgb,var(--ac) 40%,transparent)}
+  .order{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--ac);background:#050505;border:1px solid color-mix(in srgb,var(--ac) 50%,transparent);z-index:1}
+  .is-done .order{background:var(--ac);color:#000}
+  .info{flex:1;min-width:0}
+  .lname{font-weight:800;font-size:18px;direction:ltr;display:inline-block}
+  .why{color:var(--ink2);font-size:14px;display:block}
+  .done-btn{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink2);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:600;transition:.25s}
+  .done-btn:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+  .done-btn.on{background:var(--ac);border-color:var(--ac);color:#000}
+  @media(max-width:520px){.lang{flex-wrap:wrap}.info{flex:1 1 calc(100% - 70px)}.done-btn{margin-right:58px}}
+  .tip{display:flex;gap:14px;align-items:flex-start;border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);background:color-mix(in srgb,var(--ac) 7%,transparent);border-radius:16px;padding:16px 18px;font-size:15px;margin-bottom:34px}
+  .tip b{color:var(--ac)}
+  .card{border:1px solid var(--line);border-radius:22px;padding:24px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));backdrop-filter:blur(10px);margin-top:36px}
+  .muted{color:var(--ink2);font-size:14px}
+  .chat-box{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(0,0,0,.5);margin-top:14px}
+  .chat-msgs{max-height:340px;min-height:90px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .msg{padding:10px 14px;border-radius:16px;font-size:15px;max-width:88%;white-space:pre-wrap;animation:rise .35s forwards;opacity:0}
+  .msg.user{background:var(--accent);color:#000;font-weight:600;align-self:flex-start;border-bottom-right-radius:4px}
+  .msg.bot{background:rgba(255,255,255,.07);border:1px solid var(--line);align-self:flex-end;border-bottom-left-radius:4px}
+  .chat-row{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+  input[type=text],input[type=password]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;outline:0;margin-top:6px}
+  input[type=text]:focus,input[type=password]:focus{border-color:rgba(124,245,198,.55)}
+  .chat-row input{margin:0;flex:1}
+  .btn{padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-weight:700;font-size:14px;transition:.25s}
+  .btn:hover{border-color:rgba(255,255,255,.3)}
+  .btn-solid{background:var(--ink);color:#000;border:0}
+  .btn-solid:hover{box-shadow:0 0 28px rgba(255,255,255,.35)}
+  footer{color:var(--ink3);font-size:13px;text-align:center;margin-top:56px}
+  .nx-out{direction:ltr;display:flex;align-items:center;justify-content:flex-start;width:44px;height:44px;background:#dc2626;border:0;border-radius:50%;cursor:pointer;position:relative;overflow:hidden;transition:all .2s;box-shadow:0 10px 15px -3px rgba(0,0,0,.3),0 4px 6px -4px rgba(0,0,0,.3);padding:0;color:#fff;font-family:inherit}
+  .nx-out-ic{display:flex;align-items:center;justify-content:center;width:100%;transition:all .3s}
+  .nx-out-ic svg{width:16px;height:16px}
+  .nx-out-tx{position:absolute;right:0;width:0;opacity:0;color:#fff;font-size:15px;font-weight:600;white-space:nowrap;transition:all .3s}
+  .nx-out:hover{width:160px;border-radius:8px}
+  .nx-out:hover .nx-out-ic{justify-content:flex-start;padding:0 14px;width:30%}
+  .nx-out:hover .nx-out-tx{opacity:1;width:68%;text-align:center;padding:0}
+  .nx-out:active{transform:translate(4px,4px)}
+</style>
+
+<style id="x">
+  .center{min-height:calc(100vh - 140px);display:flex;flex-direction:column;justify-content:center}
+  .signup{max-width:460px;margin:0 auto;text-align:center;width:100%}
+  .signup .logo{justify-content:center;margin-bottom:34px;font-size:20px}
+  .signup .big{display:block;width:100%;text-align:center;font-size:20px;padding:16px;margin:26px 0 14px;border-radius:16px}
+  .signup .btn-solid{width:100%;padding:15px;font-size:17px;border-radius:16px}
+  .link{font-size:13px;color:var(--ink3);background:none;border:0}
+  .link:hover{color:var(--ink)}
+  .rm{position:relative;display:flex;gap:16px;align-items:center;padding:18px;margin-bottom:12px;border:1px solid var(--line);border-radius:18px;background:var(--glass);color:var(--ink);transition:.3s;opacity:0;animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+  .rm:hover{border-color:color-mix(in srgb,var(--ac) 55%,transparent);transform:translateX(-4px)}
+  .rm .info{flex:1;min-width:0}
+  .rm .why{margin-bottom:8px}
+  .rm .go{flex:none;color:var(--ac);font-weight:800;font-size:14px}
+  .rm.is-done{border-color:color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 7%,transparent)}
+  .crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:26px}
+  .crumbs .back{margin:0}
+  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#000;font-weight:800;border-radius:14px;padding:12px 24px;margin:6px 0 26px;font-size:16px;border:0}
+  .cta:hover{filter:brightness(1.1);box-shadow:0 0 30px color-mix(in srgb,var(--ac) 50%,transparent)}
+  .lesson-head{margin-bottom:22px}
+  .lesson-head .k{color:var(--ac);font-weight:700;font-size:14px}
+  .lesson-head h1{font-size:clamp(28px,5vw,44px);margin:4px 0 0}
+  .dots{display:flex;gap:6px;margin:14px 0 26px}
+  .dots i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.1)}
+  .dots i.d{background:var(--ac)}.dots i.cur{background:color-mix(in srgb,var(--ac) 45%,transparent)}
+  .prose{font-size:18px;color:#e4e4e7;margin-bottom:22px}
+  .plist{margin:0 0 22px;padding-inline-start:24px;color:#e4e4e7;font-size:18px;line-height:1.9}
+  .plist li{margin-bottom:8px}
+  .ic{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .code{position:relative;direction:ltr;text-align:left;border:1px solid var(--line);background:#09090b;border-radius:16px;margin-bottom:22px;overflow:hidden}
+  .code .bar2{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink3);font-family:ui-monospace,Menlo,Consolas,monospace}
+  .code .cp{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink2);border-radius:8px;padding:2px 10px;font-size:12px}
+  .code pre{padding:16px;overflow-x:auto;font-size:14px;line-height:1.7;font-family:ui-monospace,Menlo,Consolas,monospace;color:#d4f7e8;white-space:pre}
+  .task{border:1px dashed color-mix(in srgb,var(--ac) 50%,transparent);border-radius:16px;padding:16px 18px;margin-bottom:28px;background:color-mix(in srgb,var(--ac) 6%,transparent)}
+  .task b{color:var(--ac)}
+  .demo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;align-items:start;direction:ltr}
+  @media(max-width:820px){.demo{grid-template-columns:1fr}}
+  .demo .code{margin-bottom:0}
+  .out{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  .obar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:12px;color:#52525b;background:#f4f4f5;direction:rtl}
+  .out iframe.pv{display:block;width:100%;height:300px;border:0;background:#fff}
+  .pvout{margin:0;padding:16px;direction:rtl;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.7;color:#111;white-space:pre-wrap}
+  .pvhint{margin:0;padding:16px;direction:rtl;text-align:right;font-size:14px;color:#52525b}
+  .spk{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:5px 12px;font-size:12px}
+  .spk svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .spk:hover{color:var(--accent);border-color:rgba(124,245,198,.45)}
+  .spk.busy{color:var(--accent);border-color:rgba(124,245,198,.6);animation:pulse 1.2s infinite}
+  .nav2{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  .nav2 .btn{padding:12px 20px}
+  .win{text-align:center;padding:30px 10px}
+  .win .big{font-size:56px}
+  /* floating assistant */
+  .fab{position:fixed;left:20px;bottom:20px;z-index:50;width:62px;height:62px;border-radius:50%;border:0;color:#000;background:linear-gradient(135deg,#7cf5c6,#38bdf8);display:grid;place-items:center;box-shadow:0 10px 40px rgba(56,189,248,.45);transition:transform .3s}
+  .fab:hover{transform:scale(1.08)}
+  .fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #7cf5c6;animation:ring 2.4s infinite}
+  @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+  .fab svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .panel{position:fixed;left:20px;bottom:96px;z-index:60;width:min(390px,calc(100vw - 40px));height:min(560px,calc(100vh - 130px));display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:rgba(9,9,11,.94);backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.7);transform-origin:bottom left;transform:scale(.85) translateY(20px);opacity:0;pointer-events:none;transition:.28s cubic-bezier(.2,.8,.2,1)}
+  .panel.open{transform:none;opacity:1;pointer-events:auto}
+  .ph{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800}
+  .ph small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
+  .ph button{background:none;border:0;color:var(--ink2);font-size:22px;line-height:1}
+  .pk{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2)}
+  .pk input{margin:8px 0}
+  .panel .chat-msgs{flex:1;max-height:none}
+  .msg pre{direction:ltr;text-align:left;background:#000;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;overflow-x:auto;font-size:13px;white-space:pre}
+  .msg code{direction:ltr;background:rgba(255,255,255,.1);padding:0 5px;border-radius:5px;font-size:13px}
+  .askbtn{background:none;border:1px solid var(--line);color:var(--ink2);border-radius:12px;padding:12px 18px;font-weight:600}
+  .askbtn:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+  .wrap{padding-bottom:120px}
+  @media(max-width:560px){.nav2 .askbtn{order:3;width:100%}.nav2 .btn-solid{flex:1}}
+</style>
+
+<style id="x2">
+ .btn.oauth{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:15px;margin:12px 0 0;font-size:17px;border-radius:16px;background:#fff;color:#000;border:0;font-weight:800}
+ .btn.oauth:hover{filter:brightness(.92)}
+ .err{color:#f87171;font-size:14px;min-height:20px;margin-top:12px}
+ .pill.me{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);padding:4px 14px 4px 6px}
+ .pill.me img,.ini{width:26px;height:26px;border-radius:50%;object-fit:cover}
+ .ini{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7cf5c6,#38bdf8);color:#000;font-weight:800;font-size:13px}
+ .ini.big{width:72px;height:72px;font-size:30px}
+ .pav img{width:72px;height:72px;border-radius:50%}
+ .prof{display:flex;gap:18px;align-items:center;margin:8px 0 24px}
+ .card{border:1px solid var(--line);background:var(--glass);border-radius:18px;padding:20px;margin-bottom:12px}
+ .card .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ .card .k{color:var(--ac,var(--accent));font-size:13px;font-weight:700}
+ .card.hist{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ .notice{border:1px solid color-mix(in srgb,#fbbf24 50%,transparent);background:rgba(251,191,36,.08);border-radius:14px;padding:14px 18px;margin:0 0 22px;color:#fde68a}
+ .quiz{border:1px solid var(--line);background:var(--glass);border-radius:20px;padding:24px;margin-bottom:22px}
+ .qtext{font-size:21px;font-weight:700;margin-bottom:18px}
+ .opts{display:grid;gap:10px}
+ .opt{text-align:right;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:17px;font-family:inherit;cursor:pointer;transition:.2s}
+ .opt:hover:not(:disabled){border-color:var(--ac);transform:translateX(-3px)}
+ .opt.ok{background:rgba(74,222,128,.16);border-color:#4ade80}
+ .opt.bad{background:rgba(248,113,113,.14);border-color:#f87171}
+ .opt:disabled{cursor:default}
+ .fb{margin-top:14px;min-height:24px;font-weight:700}.fb.good{color:#4ade80}.fb.bad{color:#f87171}
+ .rm.locked{opacity:.55}
+ .rm.exam{border-style:dashed}
+ .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+ .mbox{max-width:440px;width:100%;background:#0b0b0d;border:1px solid var(--line);border-radius:22px;padding:26px}
+ .mbox h2{margin-bottom:10px}.mbox p{color:var(--ink2);margin-bottom:20px}
+ .mrow{display:grid;gap:10px}
+ .btn.danger{background:rgba(248,113,113,.14);border-color:#f87171;color:#fecaca}
+
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.06);padding:5px;border-radius:14px;margin:18px 0 12px}
+.tab{flex:1;padding:11px;border:0;border-radius:10px;background:transparent;color:#a1a1aa;font:inherit;font-weight:700;cursor:pointer}
+.tab.on{background:#fff;color:#000}
+.mailform{display:flex;flex-direction:column;gap:10px}
+.mailform .big{margin:0}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0 4px;color:#71717a;font-size:14px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+.site-foot{text-align:center;padding:34px 16px 40px;color:#71717a;font-size:14px;letter-spacing:.2px;border-top:1px solid rgba(255,255,255,.06);margin-top:40px}
+.linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:#7cf5c6;font:inherit;font-size:14px;cursor:pointer;padding:6px}.linkbtn:disabled{opacity:.5;cursor:default}.codebox{text-align:center;letter-spacing:.5em;font-weight:800;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
+.mailform input[type=email]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;outline:0}
+.mailform input[type=email]:focus{border-color:rgba(124,245,198,.55)}
+.namerow{display:flex;gap:10px}.namerow input{flex:1;min-width:0}
+.about{margin-top:28px;padding:18px 18px 6px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);text-align:right}.about h2{font-size:18px;margin:0 0 8px}.about p{color:var(--ink2,#a1a1aa);font-size:14px;line-height:1.9;margin:0 0 12px}.about a{color:#7cf5c6;text-decoration:underline}
+</style>
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: https:; connect-src https://dyuhpapzvwoelzlnjddn.supabase.co https://bebo-learn.vercel.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<!--
+  Third-party notices for the two UI pieces added below.
+  Chat composer adapted from Astryx "Chat Composer" (ChatComposerShowcase.tsx),
+  Copyright (c) Meta Platforms, Inc. and affiliates. MIT License.
+  Source: https://github.com/meta/astryx (packages/cli/assets/templates/blocks/components/ChatComposer)
+  Dot Field loader reproduced from UI Moments, Copyright (c) 2026 guanmo-ai. MIT License.
+  Source: https://github.com/guanmo-ai/ui-moments (gallery/loaders/motifs.mjs)
+  Both are re-implemented in plain HTML, CSS and JS for this static site.
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute,
+  sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all copies or
+  substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+  NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+  DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-->
+<style id="composer-ui">
+  /* Chat composer: adapted from Astryx ChatComposer (MIT, see notice above).
+     Plain CSS port of the shell: rounded elevated body, concentric inner radius,
+     keyboard-only editor focus ring, footer row with the primary send/stop action. */
+  .composer{padding:10px;border-top:1px solid var(--line)}
+  .composer-body{display:flex;flex-direction:column;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:10px;transition:box-shadow .2s ease,border-color .2s ease,background .2s ease}
+  .composer-body:hover{border-color:rgba(255,255,255,.22);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .composer-input{width:100%;margin:0;padding:6px 4px;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;resize:none;min-height:26px;max-height:132px;overflow-y:hidden;outline:none;border-radius:10px}
+  .composer-input::placeholder{color:var(--ink3)}
+  .composer-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .composer-hint{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spk.busy{opacity:.65}
+  .spk.playing{color:var(--accent);border-color:rgba(124,245,198,.5)}
+  .spk.failed{color:#f87171;border-color:rgba(248,113,113,.5)}
+  .composer-send{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;color:#04120d;background:linear-gradient(135deg,#7cf5c6,#38bdf8);transition:transform .18s ease,filter .18s ease,opacity .18s ease}
+  .composer-send:disabled{opacity:.45;cursor:not-allowed}
+  .composer-send:not(:disabled):hover{transform:scale(1.06)}
+  .composer-send:focus-visible{outline:2px solid #7cf5c6;outline-offset:2px}
+  .composer-send svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .composer-send .ico-stop{display:none;fill:currentColor;stroke:none}
+  .composer-send.is-stop{background:rgba(255,255,255,.14);color:var(--ink)}
+  .composer-send.is-stop .ico-send{display:none}
+  .composer-send.is-stop .ico-stop{display:block}
+  /* keyboard-only focus ring on the composer body (pointer focus adds no ring) */
+  .composer:has(.composer-input:focus-visible) .composer-body{box-shadow:0 0 0 2px rgba(124,245,198,.6),0 10px 26px rgba(0,0,0,.45);border-color:rgba(124,245,198,.5)}
+  @supports not selector(:has(*)){.composer-input:focus-visible{outline:2px solid rgba(124,245,198,.6);outline-offset:2px}}
+  /* Dot Field loader: reproduced from UI Moments (MIT, see notice above).
+     Nine dots on a 3x3 grid, staggered wave along the diagonal. */
+  .msg-loading{display:flex;align-items:center;justify-content:center;padding:10px 14px}
+  .dotfield{--df-period:1.4s;display:grid;grid-template-columns:repeat(3,1fr);gap:9%;padding:20%;width:34px;aspect-ratio:1;box-sizing:border-box;color:#9fdcf0}
+  .dotfield i{border-radius:50%;background:currentColor;aspect-ratio:1;animation:um-field-wave var(--df-period) ease-in-out infinite}
+  .dotfield i:nth-child(1){animation-delay:0s}
+  .dotfield i:nth-child(2){animation-delay:calc(var(--df-period) * .1)}
+  .dotfield i:nth-child(3){animation-delay:calc(var(--df-period) * .2)}
+  .dotfield i:nth-child(4){animation-delay:calc(var(--df-period) * .1)}
+  .dotfield i:nth-child(5){animation-delay:calc(var(--df-period) * .2)}
+  .dotfield i:nth-child(6){animation-delay:calc(var(--df-period) * .3)}
+  .dotfield i:nth-child(7){animation-delay:calc(var(--df-period) * .2)}
+  .dotfield i:nth-child(8){animation-delay:calc(var(--df-period) * .3)}
+  .dotfield i:nth-child(9){animation-delay:calc(var(--df-period) * .4)}
+  @keyframes um-field-wave{0%,60%,100%{transform:scale(.45);opacity:.35}25%{transform:scale(1);opacity:1}}
+  @media (prefers-reduced-motion: reduce){
+    .composer-body,.composer-send{transition:none}
+    .composer-send:not(:disabled):hover{transform:none}
+    .dotfield i{animation:none;transform:scale(.85);opacity:.7}
+  }
+  @media (max-width:420px){.composer-hint{display:none}.composer-send{width:40px;height:40px}}
+</style>
+<style id="polish">
+  :root{
+    --line-2:color-mix(in srgb,#fff 14%,transparent);
+    --shadow-1:0 1px 2px rgba(0,0,0,.4),0 12px 32px -14px rgba(0,0,0,.75);
+    --shadow-2:0 2px 6px rgba(0,0,0,.45),0 26px 60px -26px rgba(0,0,0,.9);
+    --r-lg:24px;--r-md:18px;--pad-x:clamp(16px,4vw,20px);
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(124,245,198,.28);color:#fff}
+  a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid rgba(124,245,198,.7);outline-offset:2px}
+  .wrap{max-width:1040px;padding:clamp(20px,4vw,32px) var(--pad-x) clamp(72px,12vw,110px)}
+  .nav{margin-bottom:clamp(30px,6vw,56px)}
+  .logo{letter-spacing:-.01em}
+  .logo i{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 22px -8px rgba(124,245,198,.8)}
+  h1{letter-spacing:-.022em;line-height:1.14;font-size:clamp(32px,6.4vw,50px);font-weight:850;margin:18px 0 14px}
+  h1 em{font-style:normal;background:linear-gradient(115deg,#7cf5c6,#38bdf8 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{line-height:1.85;color:color-mix(in srgb,#fff 64%,transparent);max-width:60ch}
+  .badge{padding:6px 16px;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .hero{margin-bottom:clamp(26px,5vw,44px)}
+  .field{border-radius:var(--r-lg);padding:clamp(20px,4vw,26px);box-shadow:var(--shadow-1);
+    background-image:radial-gradient(130% 120% at 100% 0%,color-mix(in srgb,var(--ac) 13%,transparent),transparent 58%);
+    transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+  .field:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ac) 42%,transparent);box-shadow:var(--shadow-2)}
+  .ico{border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .name{font-size:clamp(19px,4.6vw,22px);letter-spacing:-.01em}
+  .tag{line-height:1.7}
+  .chip{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+  .bar{height:6px}
+  .lang,.card{border-radius:var(--r-md);box-shadow:var(--shadow-1);transition:transform .26s cubic-bezier(.2,.8,.2,1),border-color .26s}
+  .lang:hover{transform:translateX(-2px);border-color:color-mix(in srgb,var(--ac) 38%,transparent)}
+  .btn{border-radius:14px;font-weight:800;transition:transform .18s,filter .18s,box-shadow .18s}
+  .btn:active{transform:scale(.985)}
+  .btn-solid{background:linear-gradient(135deg,#7cf5c6,#38bdf8);color:#04120d;box-shadow:0 10px 26px -14px rgba(56,189,248,.8)}
+  .btn-solid:hover{filter:brightness(1.06)}
+  input[type=text],input[type=password],input[type=email]{border-radius:14px;transition:border-color .2s,box-shadow .2s}
+  input[type=text]:focus,input[type=password]:focus,input[type=email]:focus{box-shadow:0 0 0 3px rgba(124,245,198,.14)}
+  .lesson-head h1{font-size:clamp(26px,5.6vw,38px);margin:8px 0 12px}
+  .lesson-head .k{letter-spacing:.02em}
+  .dots i{transition:transform .2s}
+  .demo,.code,.pv,.pvout{border-radius:var(--r-md)}
+  .chat-msgs .msg{box-shadow:0 1px 2px rgba(0,0,0,.3)}
+  @keyframes polishRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .field,.lang,.card{animation:polishRise .5s cubic-bezier(.2,.8,.2,1) both}
+  .field:nth-child(2),.lang:nth-child(2),.card:nth-child(2){animation-delay:.05s}
+  .field:nth-child(3),.lang:nth-child(3),.card:nth-child(3){animation-delay:.1s}
+  .field:nth-child(4),.lang:nth-child(4),.card:nth-child(4){animation-delay:.15s}
+  .field:nth-child(5),.lang:nth-child(5),.card:nth-child(5){animation-delay:.2s}
+  @media (max-width:430px){
+    h1{font-size:clamp(27px,8.4vw,34px)}
+    .field{padding:18px;border-radius:20px}
+    .ico{width:44px;height:44px;border-radius:13px}
+    .panel{width:calc(100vw - 20px);left:10px;bottom:86px;border-radius:20px;height:min(600px,calc(100vh - 110px))}
+    .fab{left:14px;bottom:14px;width:56px;height:56px}
+    .demo{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .field,.lang,.card{animation:none}
+    .field,.lang,.card,.btn,.lang:hover,.field:hover{transition:none;transform:none}
+  }
+</style>
+
+<style id="motion">
+  :root{
+    --dur-1:160ms;      /* state change: hover, press, tab, focus */
+    --dur-2:260ms;      /* small surface: panel, bubble, dot */
+    --dur-3:420ms;      /* view entrance: block level */
+    --ease-out:cubic-bezier(.22,.8,.28,1);
+    --ease-inout:cubic-bezier(.4,.1,.2,1);
+    --stagger:55ms;
+  }
+  @keyframes m-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes m-fade{from{opacity:0}to{opacity:1}}
+  @keyframes m-pop{0%{transform:scale(.6);opacity:.4}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+  /* entrance follows reading order: breadcrumb, head, progress, prose, then the code/result pair */
+  .crumbs,.back{animation:m-fade var(--dur-2) var(--ease-out) both}
+  .lesson-head,.fhead,.hero,.signup>h1,.signup>.badge,.signup>.sub,.signup>.logo{animation:m-rise var(--dur-3) var(--ease-out) both}
+  .lesson-head,.hero,.signup>h1{animation-delay:40ms}
+  .signup>.sub,.signup>.tabs,.signup>.mailform{animation:m-rise var(--dur-3) var(--ease-out) both;animation-delay:80ms}
+  .dots{animation:m-fade var(--dur-2) var(--ease-out) both;animation-delay:110ms}
+  .dots i.cur{animation:m-pop var(--dur-2) var(--ease-out) both}
+  #app p{animation:m-rise var(--dur-3) var(--ease-out) both}
+  #app p:nth-of-type(1){animation-delay:120ms}
+  #app p:nth-of-type(2){animation-delay:170ms}
+  #app p:nth-of-type(3){animation-delay:220ms}
+  #app p:nth-of-type(n+4){animation-delay:260ms}
+  .demo,.steps,.quiz,.card,.fields,.namebox{animation:m-rise var(--dur-3) var(--ease-out) both;animation-delay:240ms}
+  .demo .code{animation:m-rise var(--dur-3) var(--ease-out) both;animation-delay:300ms}
+  .demo .pv,.demo .pvout{animation:m-fade var(--dur-3) var(--ease-out) both;animation-delay:calc(300ms + var(--stagger))}
+  .field{animation:m-rise var(--dur-3) var(--ease-out) both}
+  .field:nth-child(1){animation-delay:60ms}
+  .field:nth-child(2){animation-delay:115ms}
+  .field:nth-child(3){animation-delay:170ms}
+  .field:nth-child(4){animation-delay:225ms}
+  .lang{animation:m-rise var(--dur-3) var(--ease-out) both}
+  .lang:nth-child(1){animation-delay:40ms}
+  .lang:nth-child(2){animation-delay:95ms}
+  .lang:nth-child(3){animation-delay:150ms}
+  .lang:nth-child(4){animation-delay:205ms}
+  .lang:nth-child(5){animation-delay:260ms}
+  .lang:nth-child(n+6){animation-delay:300ms}
+  /* state changes share one vocabulary: 160ms for small things, 260ms for surfaces */
+  .panel{transition:transform var(--dur-2) var(--ease-out),opacity var(--dur-2) var(--ease-out)}
+  .panel.open .msg{animation:m-rise var(--dur-2) var(--ease-out) both}
+  .msg{animation:m-rise var(--dur-2) var(--ease-out) both}
+  .fab{transition:transform var(--dur-1) var(--ease-out),box-shadow var(--dur-1)}
+  .fab:hover{transform:scale(1.06)}
+  .fab:active{transform:scale(.95)}
+  .btn,.tab,.chip,input{transition:transform var(--dur-1) var(--ease-out),color var(--dur-1),background var(--dur-1),border-color var(--dur-1),box-shadow var(--dur-1),filter var(--dur-1)}
+  .tab.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+  .field,.lang,.card{transition:transform var(--dur-1) var(--ease-out),border-color var(--dur-1),box-shadow var(--dur-1)}
+  .spk{transition:color var(--dur-1),border-color var(--dur-1),opacity var(--dur-1)}
+  /* nothing loops while he reads: ambient glows and the fab ring are now static */
+  .glow{animation:none}
+  .fab::after{display:none}
+  .fab:hover::after{display:block;animation:ring 1.6s var(--ease-out) infinite}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .panel{transform:none}
+  }
+</style>
+
+<style id="menu-ui">
+  /* ---- قائمة الهامبرجر (Nexora) ---- */
+  .nav-start{display:flex;align-items:center;gap:10px;min-width:0}
+  .nxb-btn{flex:none;width:40px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;border:1px solid var(--line);background:var(--glass);border-radius:12px;cursor:pointer;backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent;transition:transform var(--dur-1) var(--ease-out),border-color var(--dur-1),background var(--dur-1)}
+  .nxb-btn span{display:block;width:17px;height:2px;border-radius:2px;background:var(--ink);transition:transform var(--dur-1) var(--ease-out),opacity var(--dur-1) var(--ease-out)}
+  .nxb-btn:hover{border-color:rgba(124,245,198,.45);background:rgba(255,255,255,.06)}
+  .nxb-btn:active{transform:scale(.95)}
+  .nxb-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .nxb-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .nxb-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  .nxb-scrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);backdrop-filter:blur(2px);opacity:0;transition:opacity var(--dur-2) var(--ease-out)}
+  .nxb-scrim.on{opacity:1}
+  .nxb-menu{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(320px,86vw);display:flex;flex-direction:column;gap:6px;padding:20px 16px;overflow:auto;
+    background:linear-gradient(180deg,rgba(13,18,23,.985),rgba(7,10,13,.985));border-left:1px solid var(--line);box-shadow:-30px 0 70px -34px #000;
+    transform:translateX(100%);transition:transform var(--dur-2) var(--ease-out)}
+  .nxb-menu.on{transform:none}
+  .nxb-head{display:flex;align-items:center;gap:10px;padding:6px 10px 16px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+  .nxb-head i{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#7cf5c6,#38bdf8);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 22px -8px rgba(124,245,198,.8)}
+  .nxb-mi{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 15px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:700;text-align:right;text-decoration:none;cursor:pointer;transition:background var(--dur-1),border-color var(--dur-1),transform var(--dur-1) var(--ease-out)}
+  .nxb-mi:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.09);transform:translateX(-2px)}
+  .nxb-mi:active{transform:scale(.99)}
+  .nxb-mi .nxb-ar{flex:none;width:14px;height:14px;color:var(--ink3);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .nxb-sep{height:1px;margin:8px 10px;background:var(--line)}
+  .nxb-out{color:#ffb4b4}
+  .nxb-out:hover{background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.28)}
+
+  /* ---- السحب للتحديث ---- */
+  .nxp-pill{position:fixed;top:6px;left:50%;z-index:69;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;
+    background:rgba(9,12,15,.92);border:1px solid var(--line);box-shadow:0 10px 26px -14px #000;backdrop-filter:blur(10px);
+    opacity:0;pointer-events:none;transform:translate(-50%,-52px)}
+  .nxp-pill.on{opacity:1}
+  .nxp-pill.settle{transition:transform var(--dur-1) var(--ease-out),opacity var(--dur-1) var(--ease-out)}
+  .nxp-sp{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.22);border-top-color:var(--accent);transform:rotate(var(--rot,0deg))}
+  .nxp-pill.ready .nxp-sp{border-top-color:#38bdf8;border-right-color:#38bdf8}
+  .nxp-pill.spin .nxp-sp{animation:nxp-spin .8s linear infinite}
+  @keyframes nxp-spin{to{transform:rotate(360deg)}}
+  .nxp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  html{overscroll-behavior-y:contain}
+  @media (prefers-reduced-motion:reduce){
+    .nxb-menu{transition:none}
+    .nxb-btn span{transition:none}
+    .nxp-pill.spin .nxp-sp{animation:none;border-top-color:#38bdf8}
+  }
+</style>
+<link rel="stylesheet" href="course-ui.css?v=5">
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+<div class="wrap" id="app"><section class="nx-public"><span class="badge">Nexora · نيكسورا</span><h1>أول خطوة في البرمجة،<br><em>بفهم وراحة.</em></h1><p>نيكسورا منصة مجانية لتعلم البرمجة بالعربي، من Bebo Tech (بيبو تك). بتساعدك تختار مسارك وتتعلم خطوة خطوة، بشرح وأمثلة وتمارين ومشاريع وأسئلة مراجعة، بدل حفظ أوامر من غير فهم.</p><div class="study-actions"><a class="cta" href="#/signup">اعمل حساب وابدأ ←</a><a class="btn" href="#/signin">عندك حساب؟ ادخل</a></div><div class="nx-public-grid"><section class="study-card"><h2>بداية واضحة</h2><p>كورس HTML متصل من إنشاء أول ملف، لموقع متعدد الصفحات فيه نماذج وجداول ووسائط، مع مشروع ختامي واختبار ونشر. كل درس يقولك هتتعلم إيه، تجرّب إزاي، وتتأكد من شغلك إزاي.</p></section><section class="study-card"><h2>اتعلم بإيدك</h2><p>أمثلة قابلة للتجربة، وتمارين بتلميحات وحلول مرجعية، ومشروع ومراجعة وامتحان. المحرر بيفتح في نافذة جوه الموقع عشان تجرب الكود وتشوف النتيجة.</p></section><section class="study-card"><h2>تقدمك له مكان</h2><p>تسجيل الدخول بيخلي تقدمك الدراسي محفوظًا على حسابك وتقدر ترجعله. ملفات التدريب وكود المحرر مش بيتحفظوا تلقائيًا، نزّل شغلك عندك.</p></section><section class="study-card"><h2>توقعات صريحة</h2><p>كل درس HTML له ناتج عملي تبنيه وتختبره. HTML وحدها مش وعد بالاحتراف: تطوير الويب يحتاج CSS وJavaScript ومشاريع وخدمات خلفية. توسيع المسارات الأخرى لسه قيد الإعداد.</p></section></div><section class="study-card"><h2>مين بيبو تك؟</h2><p>Bebo Tech (بيبو تك) هي علامة مشروعات عبدالله حاتم (بيبو)، ومنها نيكسورا. هدف نيكسورا تقديم بداية مفهومة وعملية لتعلم البرمجة. الدروس الكاملة والتقدم والامتحانات بتفتح بعد تسجيل الدخول.</p><p><a href="https://bebo-tech.vercel.app/" target="_blank" rel="noopener">اعرف أكثر عن Bebo Tech ↗</a> · <a href="privacy.html">سياسة الخصوصية</a></p></section><section class="study-card"><h2>هتبدأ إزاي؟</h2><ol><li>اعمل حساب أو سجل دخولك.</li><li>اختار مجالك وافتح HTML لو بتبدأ في الويب.</li><li>امشِ درسًا درسًا، اكتب الكود، وابنِ المشروع قبل الامتحان.</li></ol><div class="study-actions"><a class="btn btn-solid" href="#/signup">إنشاء حساب مجاني</a><a class="btn" href="#/signin">تسجيل الدخول</a></div></section></section></div>
+<noscript><div class="wrap"><p>فعّل JavaScript لإنشاء حساب وفتح الدروس والمحرر. نيكسورا منصة مجانية لتعلم البرمجة من Bebo Tech.</p><a href="privacy.html">سياسة الخصوصية</a></div></noscript>
+
+<button class="fab" id="fab" aria-label="المساعد الذكي"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></button>
+<div class="panel" id="panel">
+  <div class="ph"><div>المساعد الذكي<small>اسأل أي حاجة</small></div><button id="pclose" aria-label="إغلاق">×</button></div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <form class="composer" id="composer" novalidate>
+    <div class="composer-body">
+      <textarea id="chatInput" class="composer-input" rows="1" placeholder="اكتب رسالتك…" aria-label="رسالتك للمساعد" enterkeyhint="send" autocomplete="off"></textarea>
+      <div class="composer-foot">
+        <span class="composer-hint">Enter يبعت · Shift+Enter سطر جديد</span>
+        <button class="composer-send" id="chatSend" type="submit" aria-label="ابعت الرسالة" disabled>
+          <svg class="ico-send" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          <svg class="ico-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+<script src="course-data.js"></script>
+<script>
+
+const FIELDS = [{"id": "web", "name": "تطوير الويب", "tag": "مواقع ومتاجر أونلاين", "c": "#38bdf8", "intro": "الويب يعني مواقع وتطبيقات بتفتح من المتصفح: متاجر، صفحات تعريفية، لوحات تحكم. هو أكتر مجال فيه شغل للمبتدئين.", "first": "اعمل صفحة HTML بسيطة عن نفسك، وبعدين زوّدها بـ CSS.", "langs": [["html", "هيكل أي صفحة: العناوين والصور واللينكات."], ["css", "الشكل والألوان والتنسيق وظبط الصفحة على الموبايل."], ["js", "لغة المتصفح: حركة وأزرار ومنطق. أهم لغة في الويب."], ["react", "مكتبة بتسهّل بناء واجهات كبيرة، ومطلوبة في شغل كتير."], ["sql", "تخزين المستخدمين والطلبات والمنتجات."], ["node", "الباك إند: المنطق اللي ورا الموقع. (ممكن تختار Python بدلها)"]]}, {"id": "mobile", "name": "تطبيقات الموبايل", "tag": "أندرويد وآيفون", "c": "#a78bfa", "intro": "تطبيقات الموبايل يعني اللي بينزل على أندرويد وآيفون. تقدر تعمل الاتنين بكود واحد، أو تتخصص في واحد.", "first": "نزّل Flutter واعمل تطبيق صفحة واحدة فيها زرار ونص.", "langs": [["dart", "لغة سهلة وقريبة من JavaScript، وهي لغة Flutter."], ["flutter", "بكود واحد تعمل تطبيق أندرويد وآيفون. بداية مناسبة لأي مبتدئ."], ["kotlin", "لغة أندرويد الرسمية. اختارها لو عايز أندرويد بس."], ["swift", "لغة الآيفون. محتاجة جهاز ماك."]]}, {"id": "systems", "name": "الأنظمة التقيلة", "tag": "برامج الكمبيوتر والأنظمة", "c": "#fb923c", "intro": "برامج الكمبيوتر نفسها وأنظمة التشغيل والأدوات. مجال أصعب شوية لكنه بيفهمك الجهاز بجد.", "first": "ابدأ بـ C: برنامج صغير يطبع نص ويقرأ إدخال من المستخدم.", "langs": [["c", "أم اللغات: بتفهمك الذاكرة والجهاز، وأساس أنظمة التشغيل."], ["cpp", "برامج قوية وسريعة: أنظمة ومتصفحات ومحركات ألعاب."], ["rust", "لغة أنظمة حديثة بتركز على الأمان."], ["csharp", "لغة عملية لبرامج ويندوز."], ["python", "للسكريبتات والأدوات المساعدة."]]}, {"id": "games", "name": "الألعاب", "tag": "جيمز موبايل وكمبيوتر", "c": "#4ade80", "intro": "من لعبة موبايل بسيطة للعبة كمبيوتر ضخمة. اللغة هنا مرتبطة بمحرك اللعبة اللي هتختاره.", "first": "نزّل Unity واعمل لعبة بسيطة: كورة بتلمّ عملات.", "langs": [["csharp", "لغة Unity، من أشهر محركات الألعاب للمبتدئين."], ["unity", "محرك ألعاب مجاني: اعمل بيه لعبة وانشرها."], ["cpp", "لغة Unreal Engine للألعاب الضخمة."], ["gdscript", "لغة Godot، محرك مجاني وخفيف لأول لعبة."]]}];
+
+
+
+const PROXY = "https://bebo-learn.vercel.app/api/chat";
+const AUTH_API = "https://bebo-learn.vercel.app/api/";
+const SB_URL = "https://dyuhpapzvwoelzlnjddn.supabase.co";
+const SB_KEY = "sb_publishable_bb4I6J59wpY8Xq0bFO2N9w_-s8IvZEV";
+const GOOGLE_ON = true;
+const PASS = 0.7;
+const isWeb = () => location.protocol.indexOf("http") === 0;
+const COLORS = { web: "#38bdf8", mobile: "#a78bfa", systems: "#fb923c", games: "#4ade80" };
+const ICONS = {
+  web: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+  mobile: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  systems: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  games: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 12.5h4M9 10.5v4"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18" cy="13.8" r=".8"/>'
+};
+const icon = (id) => `<span class="ico"><svg viewBox="0 0 24 24">${ICONS[id]}</svg></span>`;
+const app = document.getElementById("app");
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const vk = (lid) => (LANGS[lid] && LANGS[lid].v) ? lid + "-v" + LANGS[lid].v : lid;
+const lk = (lid, i) => lid === "html" && window.NX_HTML_COURSE?.lessons[i]?.progressKey ? NX_HTML_COURSE.lessons[i].progressKey : vk(lid) + "/" + i;
+const qCount = (lid) => (QUIZ[lid] || []).reduce((s, p) => s + p.length, 0);
+const ghIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.200 1.8 1.200 1 1.800 2.800 1.300 3.400 1 .1-.8.4-1.300.8-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.8 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.4.8 1.100.8 2.200v3.200c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg>';
+const ggIcon = '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="#EA4335" d="M12 10.200v3.900h5.500c-.2 1.400-1.700 4-5.500 4a6.100 6.100 0 0 1 0-12.200c1.900 0 3.200.8 3.900 1.500l2.700-2.600A9.800 9.800 0 0 0 12 2a10 10 0 1 0 0 20c5.800 0 9.600-4 9.600-9.800 0-.7-.1-1.200-.2-1.700z"/></svg>';
+
+/* ---------- الحالة والسيرفر ---------- */
+async function doLogout() {
+  if (NX_TEST) { try { ["nx_test", "nx_test_p", "nx_country", "nx_lang"].forEach((k) => localStorage.removeItem(k)); } catch (e) {} location.hash = "#/"; location.reload(); return; }
+  if (sb) { await flush(); await sb.auth.signOut(); user = null; P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; }
+  else { P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; save(); }
+  location.hash = "#/"; route();
+}
+let sb = null, user = null, flash = "";
+let P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] };
+function mergeP(r) {
+  P = { name: r.name || P.name || "", field: r.field || null, lessons: r.lessons || {}, quizzes: r.quizzes || {}, exams: r.exams || {}, history: r.history || [] };
+}
+let saveT = null;
+const NX_TEST = (() => { try { return localStorage.getItem("nx_test") === "1"; } catch (e) { return false; } })();
+function save() {
+  if (NX_TEST) { try { localStorage.setItem("nx_test_p", JSON.stringify(P)); } catch (e) {} return; }
+  if (!sb || !user) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(flush, 500);
+}
+async function flush() {
+  if (NX_TEST) { try { localStorage.setItem("nx_test_p", JSON.stringify(P)); } catch (e) {} return; }
+  if (!sb || !user) return;
+  try {
+    await sb.from("progress").upsert({ user_id: user.id, name: P.name, field: P.field, lessons: P.lessons, quizzes: P.quizzes, exams: P.exams, history: P.history, updated_at: new Date().toISOString() });
+  } catch (e) {}
+}
+async function loadP() {
+  const meta = user.user_metadata || {};
+  const nm = meta.full_name || meta.name || meta.user_name || (user.email || "").split("@")[0] || "صاحبي";
+  try {
+    const { data } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
+    if (data) { mergeP(data); if (!P.name) P.name = nm; return; }
+  } catch (e) {}
+  P.name = P.name || nm;
+  await flush();
+}
+const fieldOf = (fid) => FIELDS.find((x) => x.id === fid);
+const fieldLessons = (f) => f.langs.reduce((s, l) => s + LANGS[l[0]].lessons.length, 0);
+const langDone = (lid) => LANGS[lid].lessons.filter((_, i) => P.lessons[lk(lid, i)]).length;
+const fieldDone = (f) => f.langs.reduce((s, l) => s + langDone(l[0]), 0);
+const fieldExams = (f) => f.langs.filter((l) => P.exams[vk(l[0])] && P.exams[vk(l[0])].passed).length;
+const avatar = () => { const m = (user && user.user_metadata) || {}; const u = String(m.avatar_url || m.picture || ""); return /^https:\/\//.test(u) ? u : ""; };
+
+const isAuthed = () => !!(user || (!sb && P.name));
+
+function nav() {
+  const f = fieldOf(P.field), d = f ? fieldDone(f) : 0, t = f ? fieldLessons(f) : 0;
+  const av = avatar();
+  return `<div class="nav"><div class="nav-start"><button class="nxb-btn" id="nxBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nxMenu" aria-haspopup="dialog"><span></span><span></span><span></span></button><a class="logo" href="#/"><i></i>Nexora</a></div>
+    ${isAuthed()
+      ? `<a class="pill me" href="#/profile">${av ? `<img src="${esc(av)}" alt="">` : `<span class="ini">${esc((P.name || "?").trim().charAt(0))}</span>`}<span>${esc(P.name)}${f ? ` · <b>${d}</b>/${t}` : ""}</span></a>`
+      : `<a class="pill me guest" href="#/signin" style="color:var(--accent);border-color:rgba(124,245,198,.45);font-weight:800">سجّل دخولك</a>`}</div>`;
+}
+let ctx = "";
+
+async function afterAuth() {
+  const { data } = await sb.auth.getSession();
+  user = data.session ? data.session.user : null;
+  if (!user) return;
+  await loadP();
+  await window.NXCountry?.applyLocale(sb);
+  location.hash = "#/";
+  route();
+}
+
+/* ---------- تسجيل الدخول ---------- */
+
+/* ---------- تأكيد الإيميل واستعادة كلمة السر (الكود بيتعمل ويتفحص على السيرفر بس) ---------- */
+async function authCall(fn, body) {
+  try {
+    const r = await fetch(AUTH_API + fn, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    return r.ok && j.ok ? j : { ok: false, error: j.error || "server", left: j.left, wait: j.wait };
+  } catch (e) { return { ok: false, error: "net" }; }
+}
+function authErr(c) {
+  return ({ email: "اكتب إيميل صح.", input: "راجع البيانات اللي كتبتها.", exists: "الإيميل ده متسجل قبل كده، ادخل بيه.", cooldown: "استنى دقيقة قبل ما تطلب كود جديد.", resend_limit: "طلبت أكواد كتير، جرّب بعد ساعة.", rate: "محاولات كتير، استنى شوية وجرب.", daily_cap: "الخدمة مشغولة دلوقتي، جرّب بعد شوية.", mail: "مقدرناش نبعت الإيميل، جرّب تاني.", expired: "الكود خلص، اطلب كود جديد.", locked: "حاول مرة أخرى بعد شوية.", net: "مفيش اتصال، جرّب تاني." })[c] || "حصلت مشكلة، جرّب تاني.";
+}
+const PEND_KEY = "nx_pend";
+const pendGet = () => { try { return JSON.parse(localStorage.getItem(PEND_KEY) || "null"); } catch (e) { return null; } };
+const pendSet = (o) => { try { localStorage.setItem(PEND_KEY, JSON.stringify(o)); } catch (e) {} };
+const pendClear = () => { try { localStorage.removeItem(PEND_KEY); } catch (e) {} };
+function waitLabel(sec) { return sec <= 300 ? "5 دقايق" : sec <= 900 ? "15 دقيقة" : sec <= 3600 ? "ساعة" : sec <= 21600 ? "6 ساعات" : "24 ساعة"; }
+function clock(sec) { sec = Math.max(0, sec); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), x = sec % 60, p = (n) => String(n).padStart(2, "0"); return (h ? h + ":" : "") + p(m) + ":" + p(x); }
+// Shows the lock message with a live countdown in element `el` until `until` (ms). onDone runs when it ends.
+let lockTimer = null;
+function waitShow(el, until, head, onDone) {
+  clearInterval(lockTimer);
+  const paint = () => {
+    const left = Math.ceil((until - Date.now()) / 1000);
+    if (left <= 0) { clearInterval(lockTimer); el.textContent = ""; if (onDone) onDone(); return false; }
+    el.style.color = ""; el.innerHTML = head + '<br><b dir="ltr" style="font-size:20px;display:inline-block;margin-top:6px">' + clock(left) + '</b>'; return true;
+  };
+  if (paint()) lockTimer = setInterval(paint, 1000);
+}
+function lockShow(el, until, label, onDone) { waitShow(el, until, 'حاول مرة أخرى بعد ' + label, onDone); }
+// 429 answers that carry a wait: the 60s code cooldown and the hourly cap. Same countdown shape as the lock.
+const WAIT_HEAD = { cooldown: 'استنى قبل ما تطلب كود جديد', resend_limit: 'طلبت أكواد كتير، استنى قبل ما تطلب كود جديد', rate: 'محاولات كتير، استنى شوية' };
+const waitErr = (r) => !!(r && r.wait > 0 && WAIT_HEAD[r.error]);
+const waitRender = (el, r, onDone) => waitShow(el, Date.now() + (r.wait || 60) * 1000, WAIT_HEAD[r.error], onDone);
+function authShell(title, sub, inner) {
+  ctx = "";
+  app.innerHTML = `<div class="center"><div class="signup">
+    <a class="logo" href="#/"><i></i>Nexora</a>
+    <h1>${title}</h1>
+    <p class="sub">${sub}</p>
+    ${inner}
+    <p class="err" id="err"></p>
+  </div></div>`;
+}
+function renderCode(o) {
+  const reset = o.purpose === "reset";
+  authShell(reset ? "اكتب الكود" : "أكّد إيميلك", `بعتنالك كود من ٦ حروف وأرقام على <b dir="ltr">${esc(o.email)}</b> وصالح لمدة 5 دقايق. لو مش لاقيه في الإنبوكس شوف السبام.`,
+    `<form id="cForm" novalidate><input type="text" id="vCode" class="big codebox" maxlength="6" dir="ltr" inputmode="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="••••••">
+    <button class="btn btn-solid" id="cGo" type="submit">تأكيد</button></form>
+    <p class="muted" id="exp" style="text-align:center;font-size:13px;margin:6px 0"></p>
+    <button type="button" class="linkbtn" id="resend">ابعت كود جديد</button>
+    <button type="button" class="linkbtn" id="back">رجوع</button>`);
+  const er = document.getElementById("err"), inp = document.getElementById("vCode"), rs = document.getElementById("resend"), go = document.getElementById("cGo"), ex = document.getElementById("exp");
+  let lockUntil = o.lockUntil || 0, codeUntil = o.codeUntil || 0, t = 60;
+  const save = () => { if (lockUntil > Date.now() || codeUntil > Date.now()) pendSet({ purpose: o.purpose, email: o.email, first: o.first, last: o.last, country:o.country, lockUntil, codeUntil }); else pendClear(); };
+  const locked = () => lockUntil > Date.now();
+  const setLocked = (wait) => {
+    lockUntil = Date.now() + wait * 1000; save();
+    inp.disabled = go.disabled = true; inp.value = "";
+    lockShow(er, lockUntil, waitLabel(wait), () => { inp.disabled = go.disabled = false; inp.focus(); save(); });
+  };
+  const tick = () => { rs.disabled = t > 0 || locked(); rs.textContent = t > 0 ? `ابعت كود جديد بعد ${t} ثانية` : "ابعت كود جديد"; if (t > 0) { t--; setTimeout(tick, 1000); } };
+  const expTick = () => { const left = Math.ceil((codeUntil - Date.now()) / 1000); ex.textContent = left > 0 ? `الكود صالح لـ ${clock(left)}` : (codeUntil ? "الكود خلص، اطلب كود جديد." : ""); if (left > 0 && document.body.contains(ex)) setTimeout(expTick, 1000); };
+  if (!codeUntil) codeUntil = Date.now() + 300000;
+  save(); tick(); expTick();
+  if (locked()) setLocked(Math.ceil((lockUntil - Date.now()) / 1000)); else inp.focus();
+  document.getElementById("back").addEventListener("click", () => { clearInterval(lockTimer); if (!locked()) pendClear(); renderSignup(); });
+  rs.addEventListener("click", async () => {
+    er.style.color = ""; if (!locked()) er.textContent = "";
+    const r = await authCall("auth-start", reset ? { purpose: "reset", email: o.email } : { purpose: "signup", email: o.email, password: o.password, first: o.first || "x", last: o.last || "x", country: o.country });
+    if (!r.ok) {
+      if (r.error === "locked") return setLocked(r.wait || 300);
+      if (waitErr(r)) { t = r.wait; tick(); return waitRender(er, r); }
+      er.textContent = authErr(r.error); return;
+    }
+    codeUntil = Date.now() + 300000; save(); expTick();
+    er.style.color = "#6ee7b7"; er.textContent = "بعتنالك كود جديد."; t = 60; tick();
+  });
+  document.getElementById("cForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (locked()) return;
+    const code = inp.value.trim(), btn = go;
+    er.style.color = "";
+    if (code.length !== 6) { er.textContent = "حاول مرة أخرى"; return; }
+    btn.disabled = true; er.textContent = "";
+    const r = await authCall("auth-verify", { purpose: o.purpose, email: o.email, code });
+    btn.disabled = false;
+    if (!r.ok) {
+      if (r.error === "locked") return setLocked(r.wait || 300);
+      if (waitErr(r)) return waitRender(er, r);
+      er.textContent = r.error === "wrong" ? "حاول مرة أخرى" : authErr(r.error); if (r.error === "wrong") { inp.value = ""; inp.focus(); } return;
+    }
+    pendClear(); clearInterval(lockTimer);
+    if (reset) return renderNewPass({ email: o.email, grant: r.grant });
+    if (!o.password) return renderSignup("اتأكد الإيميل، ادخل بالإيميل وكلمة السر.");
+    const { error } = await sb.auth.signInWithPassword({ email: o.email, password: o.password });
+    if (error) { er.textContent = "اتأكد الإيميل، ادخل بالإيميل وكلمة السر."; return renderSignup(); }
+    await afterAuth();
+  });
+  // sync with the server (lock and code validity survive reloads and other devices)
+  authCall("auth-verify", { purpose: o.purpose, email: o.email, step: "status" }).then((r) => {
+    if (!r.ok || !document.body.contains(inp)) return;
+    if (r.wait > 0 && !locked()) setLocked(r.wait);
+    if (r.ttl > 0) { codeUntil = Date.now() + r.ttl * 1000; save(); }
+  });
+}
+// after a reload: bring back the code screen if a lock or a live code is pending
+let pendTried = false;
+function pendRestore() {
+  if (pendTried) return false; pendTried = true;
+  const p = pendGet(); if (!p || !p.email) return false;
+  if (!(p.lockUntil > Date.now() || p.codeUntil > Date.now())) { pendClear(); return false; }
+  renderCode({ purpose: p.purpose, email: p.email, first: p.first, last: p.last, country:p.country, lockUntil: p.lockUntil, codeUntil: p.codeUntil });
+  return true;
+}
+function renderReset() {
+  authShell("نسيت كلمة السر؟", "اكتب إيميلك وهنبعتلك كود تقدر تعمل بيه كلمة سر جديدة.",
+    `<form id="rForm" novalidate><input type="email" id="rMail" class="big" placeholder="الإيميل" autocomplete="email" dir="ltr">
+    <button class="btn btn-solid" id="rGo" type="submit">ابعت الكود</button></form>
+    <button type="button" class="linkbtn" id="back">رجوع</button>`);
+  document.getElementById("back").addEventListener("click", () => renderSignup());
+  document.getElementById("rForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const er = document.getElementById("err"), btn = document.getElementById("rGo"), email = document.getElementById("rMail").value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { er.textContent = "اكتب إيميل صح."; return; }
+    btn.disabled = true; er.textContent = "";
+    const r = await authCall("auth-start", { purpose: "reset", email });
+    btn.disabled = false;
+    if (!r.ok) { if (r.error === "locked") return lockShow(er, Date.now() + (r.wait || 300) * 1000, waitLabel(r.wait || 300)); if (waitErr(r)) return waitRender(er, r); er.textContent = authErr(r.error); return; }
+    renderCode({ purpose: "reset", email });
+  });
+}
+function renderNewPass(o) {
+  authShell("كلمة سر جديدة", "اختار كلمة سر جديدة لحسابك.",
+    `<form id="pForm" novalidate><input type="password" id="pNew" class="big" placeholder="كلمة السر الجديدة (٦ حروف على الأقل)" autocomplete="new-password" dir="ltr">
+    <button class="btn btn-solid" id="pGo" type="submit">حفظ ودخول</button></form>`);
+  document.getElementById("pForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const er = document.getElementById("err"), btn = document.getElementById("pGo"), pw = document.getElementById("pNew").value;
+    if (pw.length < 6) { er.textContent = "كلمة السر لازم ٦ حروف على الأقل."; return; }
+    btn.disabled = true; er.textContent = "";
+    const r = await authCall("auth-verify", { purpose: "reset", step: "setpw", email: o.email, grant: o.grant, password: pw });
+    if (!r.ok) { btn.disabled = false; er.textContent = authErr(r.error); return; }
+    const { error } = await sb.auth.signInWithPassword({ email: o.email, password: pw });
+    if (error) return renderSignup("اتغيرت كلمة السر، ادخل بيها.");
+    await afterAuth();
+  });
+}
+
+function renderSignup(err) {
+  ctx = "";
+  const web = !!sb;
+  app.innerHTML = `<div class="center"><div class="signup">
+    <a class="logo" href="#/"><i></i>Nexora</a>
+    <span class="badge">مجاني بالكامل</span>
+    <h1>أهلًا بيك!<br><em>سجّل دخولك</em></h1>
+    <p class="sub">${web ? "ادخل بحسابك عشان تقدمك يتحفظ على السيرفر وتكمل من أي جهاز." : "افتح الموقع من الرابط الأونلاين عشان تسجل بحسابك. دلوقتي تقدر تكمل على جهازك بس."}</p>
+    ${web ? `<div class="tabs"><button class="tab on" id="tabIn">تسجيل الدخول</button><button class="tab" id="tabUp">إنشاء حساب</button></div>
+    <form id="mailForm" class="mailform" novalidate>
+      <div id="mCountry"></div>
+      <div id="mNames" class="namerow" style="display:none"><input type="text" id="mFirst" class="big" placeholder="الاسم الأول" maxlength="30" autocomplete="given-name"><input type="text" id="mLast" class="big" placeholder="الاسم الثاني" maxlength="30" autocomplete="family-name"></div>
+      <input type="email" id="mMail" class="big" placeholder="الإيميل" autocomplete="email" dir="ltr">
+      <input type="password" id="mPass" class="big" placeholder="كلمة السر (٦ حروف على الأقل)" autocomplete="current-password" dir="ltr">
+      <button class="btn btn-solid" id="mGo" type="submit">دخول</button>
+      <button type="button" class="linkbtn" id="forgot">هل نسيت كلمة السر؟</button>
+    </form>
+    <div class="or"><span>أو</span></div>
+    <button class="btn oauth" id="gh">${ghIcon}<span>كمّل بحساب GitHub</span></button>
+    ${GOOGLE_ON ? `<button class="btn oauth" id="gg">${ggIcon}<span>كمّل بحساب Google</span></button>` : ""}` : ""}
+    ${web ? "" : `<input type="text" id="nameInput" class="big" placeholder="اكتب اسمك" maxlength="40" autocomplete="off"><button class="btn btn-solid" id="go">كمّل</button>`}
+    <p class="err" id="err">${err ? esc(err) : ""}</p>
+    <p class="muted" style="margin-top:12px;font-size:13px">بنحفظ اسمك وتقدمك بس، وكلمة السر بتتخزن مشفّرة.</p>
+    <section class="about" aria-label="عن Nexora">
+      <h2>إيه هو Nexora؟</h2>
+      <p>Nexora موقع مجاني بيعلّم البرمجة للمبتدئين من الصفر، بالعربي المصري. بتختار مجالك (تطوير الويب، تطبيقات الموبايل، الأنظمة، الألعاب)، وتتعلم لغاته في دروس صغيرة، وبعد كل درس اختبار قصير، وفي آخر كل لغة امتحان نهائي. فيه كمان مساعد ذكاء اصطناعي يجاوب على أسئلتك.</p>
+      <p>بنستخدم تسجيل الدخول (إيميل أو Google أو GitHub) عشان نحفظ اسمك وتقدمك في التعلّم بس. تفاصيل أكتر في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+    </section>
+  </div></div>`;
+  const oauth = async (provider) => {
+    const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: location.origin + location.pathname } });
+    if (error) document.getElementById("err").textContent = "حصلت مشكلة في تسجيل الدخول، جرّب تاني.";
+  };
+  let mode = "in";
+  const setMode = (m) => {
+    mode = m;
+    window.NXCountry?.mountSignup(document.getElementById("mCountry"), {mode:m});
+    const up = m === "up";
+    document.getElementById("tabIn").classList.toggle("on", !up);
+    document.getElementById("tabUp").classList.toggle("on", up);
+    document.getElementById("mNames").style.display = up ? "" : "none";
+    document.getElementById("mPass").autocomplete = up ? "new-password" : "current-password";
+    document.getElementById("mGo").textContent = up ? "إنشاء حساب" : "دخول";
+    document.getElementById("forgot").style.display = up ? "none" : "";
+    document.getElementById("err").textContent = "";
+  };
+  const tin = document.getElementById("tabIn"); if (tin) { tin.addEventListener("click", () => setMode("in")); document.getElementById("tabUp").addEventListener("click", () => setMode("up")); }
+  const fg = document.getElementById("forgot"); if (fg) fg.addEventListener("click", () => renderReset());
+  const mf = document.getElementById("mailForm");
+  if (mf) mf.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const er = document.getElementById("err"), btn = document.getElementById("mGo");
+    const email = document.getElementById("mMail").value.trim(), pass = document.getElementById("mPass").value, first = document.getElementById("mFirst").value.trim().slice(0, 30), last = document.getElementById("mLast").value.trim().slice(0, 30), name = (first + " " + last).trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { er.textContent = "اكتب إيميل صح."; return; }
+    if (pass.length < 6) { er.textContent = "كلمة السر لازم ٦ حروف على الأقل."; return; }
+    if (mode === "up" && (!first || !last)) { er.textContent = "اكتب الاسم الأول والاسم الثاني."; return; }
+    btn.disabled = true; er.textContent = "";
+    try {
+      if (mode === "up") {
+        const country=window.NXCountry?.getSignupCountry();
+        if(!country){btn.disabled=false;er.textContent="اختار دولتك الأول.";return;}
+        const r = await authCall("auth-start", { purpose: "signup", email, password: pass, first, last, country });
+        if (!r.ok) { btn.disabled = false; if (r.error === "locked") return lockShow(er, Date.now() + (r.wait || 300) * 1000, waitLabel(r.wait || 300)); if (waitErr(r)) return waitRender(er, r); er.textContent = authErr(r.error); return; }
+        btn.disabled = false;
+        return renderCode({ purpose: "signup", email, password: pass, first, last, country });
+      } else {
+        const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+        if (error) throw error;
+        await afterAuth();
+      }
+    } catch (x) {
+      er.style.color = "";
+      const m = String((x && x.message) || "");
+      er.textContent = /already registered|already been registered/i.test(m) ? "الإيميل ده متسجل قبل كده، ادخل بيه."
+        : /invalid login/i.test(m) ? "الإيميل أو كلمة السر غلط."
+        : /not confirmed/i.test(m) ? "أكد الإيميل الأول من الرسالة اللي وصلتلك."
+        : /rate limit|too many/i.test(m) ? "محاولات كتير، استنى شوية وجرب."
+        : "حصلت مشكلة، جرّب تاني.";
+    }
+    btn.disabled = false;
+  });
+  const gh = document.getElementById("gh"); if (gh) gh.addEventListener("click", () => oauth("github"));
+  const gg = document.getElementById("gg"); if (gg) gg.addEventListener("click", () => oauth("google"));
+  const go = document.getElementById("go");
+  if (go) go.addEventListener("click", () => {
+    const v = document.getElementById("nameInput").value.trim();
+    if (!v) return;
+    P.name = v; save(); location.hash = "#/"; route();
+  });
+}
+
+/* ---------- اختيار المجال (مرة واحدة) ---------- */
+function renderFields() {
+  ctx = "";
+  const fl = flash; flash = "";
+  app.innerHTML = `${nav()}
+    <div class="hero">
+      <span class="badge">اختار مجالك</span>
+      <h1>${P.name ? `يا ${esc(P.name)}، محتاج تدخل <em>مجال إيه؟</em>` : `محتاج تدخل <em>مجال إيه؟</em>`}</h1>
+      <p class="sub">كل مجال ليه لغاته. لما تختار بيتثبت على حسابك، وتقدر تغيّره بعد كده من صفحة حسابك.</p>
+    </div>
+    ${fl ? `<div class="notice">${fl}</div>` : ""}
+    <div class="fields">${FIELDS.map((f) => `<a class="field" href="#/pick/${f.id}" style="--ac:${f.c}">
+        ${icon(f.id)}<span class="name">${f.name}</span><span class="tag">${f.tag}</span>
+        <span class="chips">${f.langs.slice(0, 4).map((l) => `<span class="chip">${esc(LANGS[l[0]].name)}</span>`).join("")}</span>
+        <span class="bar-t"><span>${fieldLessons(f)} درس · ${f.langs.length} لغات</span><span class="go">اختار ←</span></span></a>`).join("")}</div>
+    <footer>كله مجاني · تقدمك محفوظ على حسابك · من صنع <a href="https://bebo-tech.vercel.app/" target="_blank" rel="noopener">Bebo Tech</a> — عبدالله حاتم (بيبو)</footer>`;
+}
+
+/* ---------- صفحة المجال: اللغات ---------- */
+function renderField(fid) {
+  const f = fieldOf(fid);
+  ctx = "المتعلم في مجال " + f.name;
+  app.innerHTML = `${nav()}
+    <div class="fhead" style="--ac:${f.c}">${icon(f.id)}<h1>${f.name}</h1><p class="sub">${f.intro}</p></div>
+    <h2>اتعلم اللغات بالترتيب ده</h2>
+    <div class="steps" style="--ac:${f.c}">${f.langs.map(([lid, why], i) => {
+      const n = LANGS[lid].lessons.length, d = langDone(lid), ex = P.exams[vk(lid)] && P.exams[vk(lid)].passed;
+      return `<a class="rm ${ex ? "is-done" : ""}" href="#/l/${fid}/${lid}" style="--ac:${f.c};animation-delay:${i * 70}ms">
+        <span class="order" style="${ex ? "background:var(--ac);color:#000" : ""}">${ex ? "✓" : i + 1}</span>
+        <span class="info"><span class="lname">${esc(LANGS[lid].name)}</span><span class="why">${why}</span>
+          <span class="bar"><i style="width:${Math.round(d / n * 100)}%"></i></span></span>
+        <span class="go">${d}/${n}${lid === "html" ? " · كورس HTML" : ""}</span></a>`;
+    }).join("")}</div>
+    <div class="tip" style="--ac:${f.c}"><span><b>أول خطوة:</b> ${f.first}</span></div>`;
+}
+
+/* ---------- صفحة اللغة ---------- */
+function renderLang(fid, lid) {
+  if(lid === "html" && window.nxHtmlLang) return nxHtmlLang(fid);
+  const f = fieldOf(fid), L = LANGS[lid];
+  ctx = "المتعلم في صفحة لغة " + L.name;
+  let next = L.lessons.findIndex((_, i) => !P.lessons[lk(lid, i)]);
+  const allDone = next === -1, ex = P.exams[vk(lid)];
+  app.innerHTML = `${nav()}
+    <div class="crumbs" style="--ac:${f.c}"><a class="back" href="#/f/${fid}">→ ${f.name}</a></div>
+    <div class="fhead" style="--ac:${f.c}"><h1 style="direction:ltr;text-align:right">${esc(L.name)}</h1>
+      <p class="sub">${L.lessons.length} دروس صغيرة. بعد كل درس سؤال سريع، وفي الآخر امتحان شامل.</p></div>
+    <div style="--ac:${f.c}">
+    <a class="cta" href="#/l/${fid}/${lid}/${allDone ? 1 : next + 1}">${allDone ? "راجع الدروس" : (langDone(lid) ? "كمّل من درس " + (next + 1) : "ابدأ الدرس الأول")} ←</a>
+    <div class="steps">${L.lessons.map((l, i) => {
+      const on = !!P.lessons[lk(lid, i)];
+      return `<a class="rm ${on ? "is-done" : ""}" href="#/l/${fid}/${lid}/${i + 1}" style="--ac:${f.c};animation-delay:${i * 60}ms">
+        <span class="order" style="${on ? "background:var(--ac);color:#000" : ""}">${on ? "✓" : i + 1}</span>
+        <span class="info"><span class="lname" style="direction:rtl">${l[0]}</span></span><span class="go">${on ? "خلصته" : "افتح"}</span></a>`;
+    }).join("")}
+    <a class="rm exam ${ex && ex.passed ? "is-done" : ""} ${allDone ? "" : "locked"}" href="${allDone ? `#/exam/${fid}/${lid}` : "#/l/" + fid + "/" + lid}" style="--ac:${f.c}">
+      <span class="order" style="${ex && ex.passed ? "background:var(--ac);color:#000" : ""}">${ex && ex.passed ? "✓" : "★"}</span>
+      <span class="info"><span class="lname" style="direction:rtl">الامتحان الشامل في ${esc(L.name)}</span>
+        <span class="why">${allDone ? (ex ? `أحسن نتيجة: ${ex.score} من ${ex.total}` : `${qCount(lid)} سؤال. النجاح من ${Math.round(PASS * 100)}%`) : "خلّص كل الدروس الأول"}</span></span>
+      <span class="go">${allDone ? (ex && ex.passed ? "نجحت" : "ابدأ") : "🔒"}</span></a>
+    </div></div>`;
+}
+
+/* ---------- الدرس ---------- */
+const PV_STYLE = 'body{font-family:Cairo,Tahoma,Arial,sans-serif;margin:0;padding:14px;color:#111;background:#fff;line-height:1.7;direction:rtl}h1,h2,h3{margin:.3em 0}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 8px}#out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;white-space:pre-wrap}#out div{padding:2px 0}';
+const PV_IMG = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect width=%22300%22 height=%22200%22 fill=%22%23e0f2fe%22/%3E%3Ctext x=%22150%22 y=%22112%22 font-size=%2224%22 text-anchor=%22middle%22 fill=%22%230369a1%22%3EIMAGE%3C/text%3E%3C/svg%3E";
+const CSS_DEMO = '<header id="header"><nav><a href="#">الرئيسية</a><a href="#">الدروس</a><a href="#">عنّا</a></nav></header><h1 class="title">عنوان تجريبي</h1><p>فقرة قصيرة عشان تشوف الخط والألوان.</p><p class="note">ملاحظة صغيرة بلون مختلف.</p><div id="main"><p>فقرة جوه #main</p></div><div class="hero"><h2>قسم رئيسي</h2><p>ده جوه الهيرو</p></div><div class="box">صندوق فيه مسافة وحدود</div><div class="row"><span>واحد</span><span>اتنين</span><span>تلاتة</span></div><div class="grid"><div>1</div><div>2</div><div class="wide">3</div><div>4</div></div><ul><li>عنصر أول</li><li>عنصر تاني</li><li>عنصر تالت</li></ul><div class="cards"><div class="card">كارت 1</div><div class="card">كارت 2</div></div><div class="col">عمود نص العرض</div><p class="hide">ده بيختفي لو حطيت .hide</p><p><button class="btn">زرار</button> <button>زرار عادي</button> <span class="dot">●</span></p><p><input placeholder="اكتب هنا"></p><img class="cover" src="' + PV_IMG + '" alt="صورة تجريبية"><video controls poster="' + PV_IMG + '" style="width:100%;height:90px"></video><div class="fab">+</div><span class="badge">جديد</span>';
+const JS_CAP = '(function(){var o=document.getElementById("out");function p(t,c){var d=document.createElement("div");d.textContent=t;if(c)d.style.color=c;o.appendChild(d);}["log","info","warn","error"].forEach(function(k){var f=console[k];console[k]=function(){var a=[].slice.call(arguments).map(function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ");p(a,k==="error"?"#b91c1c":k==="warn"?"#92400e":"");if(f)f.apply(console,arguments)}});window.onerror=function(m){p(String(m),"#b91c1c")};})();';
+function pvDoc(lid, code, out) {
+  const head = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>' + PV_STYLE + '</style>';
+  const isMarkup = /<[a-z!]/i.test(code);
+  let doc;
+  if (lid === "css" && !isMarkup) doc = head + '<style>' + code + '</style></head><body>' + (out || CSS_DEMO) + '</body></html>';
+  else if (lid === "js" && !isMarkup) doc = head + '</head><body><div id="out"></div><script>' + JS_CAP + 'try{' + code + '}catch(e){var o=document.getElementById("out");if(o){var d=document.createElement("div");d.style.color="#b91c1c";d.textContent=e.message;o.appendChild(d);}}<\/script></body></html>';
+  else doc = head + '</head><body>' + code + '</body></html>';
+  if (lid === "html" && window.NX_HTML_COURSE) return doc;
+  return doc.replace(/(<img\b[^>]*?\bsrc|<video\b[^>]*?\bposter)="(?!https?:|data:|\/\/|#)([^"]*)"/gi, '$1="' + PV_IMG + '"');
+}
+function resultPanel(lid, code, out) {
+  if (lid === "html" && window.NX_HTML_COURSE) return '<iframe class="pv" sandbox="allow-scripts allow-modals" referrerpolicy="no-referrer" loading="lazy" title="معاينة مثال HTML المعزولة" srcdoc="' + esc(pvDoc(lid, code, out)) + '"></iframe>';
+  if (lid === "html" || lid === "css" || lid === "js") return '<iframe class="pv" sandbox="allow-scripts allow-forms allow-popups allow-modals" loading="lazy" title="النتيجة" srcdoc="' + esc(pvDoc(lid, code, out)) + '"></iframe>';
+  if (out) return '<pre class="pvout">' + esc(out) + '</pre>';
+  return '<p class="pvhint">شغّل الكود عندك وهتشوف النتيجة على الشاشة.</p>';
+}
+function inl(s) {
+  return esc(s).replace(/`([^`]+)`/g, '<code class="ic" dir="ltr">$1</code>');
+}
+function prose(t) {
+  const out = [];
+  let inList = false;
+  String(t).split("\n").forEach((raw) => {
+    const line = raw.trim();
+    if (!line) return;
+    if (line.indexOf("- ") === 0) {
+      if (!inList) { out.push('<ul class="plist">'); inList = true; }
+      out.push("<li>" + inl(line.slice(2)) + "</li>");
+      return;
+    }
+    if (inList) { out.push("</ul>"); inList = false; }
+    out.push('<p class="prose">' + inl(line) + "</p>");
+  });
+  if (inList) out.push("</ul>");
+  return out.join("");
+}
+function renderLesson(fid, lid, n) {
+  if(lid === "html" && window.nxHtmlLesson) return nxHtmlLesson(fid,n);
+  const f = fieldOf(fid), L = LANGS[lid];
+  const i = n - 1, [title, text, code, task, out] = L.lessons[i];
+  ctx = `المتعلم دلوقتي في لغة ${L.name}، الدرس ${n}: ${title}. الشرح: ${text}`;
+  app.innerHTML = `${nav()}<div style="--ac:${f.c}">
+    <div class="crumbs"><a class="back" href="#/l/${fid}/${lid}">→ دروس ${esc(L.name)}</a></div>
+    <div class="lesson-head"><span class="k">الدرس ${n} من ${L.lessons.length}</span><h1>${title}</h1></div>
+    <div class="dots">${L.lessons.map((_, j) => `<i class="${P.lessons[lk(lid, j)] ? "d" : j === i ? "cur" : ""}"></i>`).join("")}</div>
+    ${prose(text)}
+    <div class="demo"><div class="code"><div class="bar2"><span>${esc(L.name)}</span><button class="cp" id="cp">نسخ</button></div><pre><code>${esc(code)}</code></pre></div><div class="out"><div class="obar"><span>النتيجة</span></div>${resultPanel(lid, code, out)}</div></div>
+    <div class="task"><b>جرّب بنفسك:</b> ${esc(task)}</div>
+    <div class="nav2">
+      <span>${n > 1 ? `<a class="btn" href="#/l/${fid}/${lid}/${n - 1}">→ السابق</a>` : ""}</span>
+      <button class="askbtn" id="ask">مش فاهم؟ اسأل المساعد</button>
+      <a class="btn btn-solid" href="#/q/${fid}/${lid}/${n}">اختبر نفسك ←</a>
+    </div></div>`;
+  document.getElementById("cp").addEventListener("click", (e) => {
+    try { navigator.clipboard.writeText(code); e.target.textContent = "اتنسخ ✓"; } catch (x) { e.target.textContent = "حدد وانسخ"; }
+  });
+  document.getElementById("ask").addEventListener("click", () => openPanel(`ما فهمتش الدرس "${title}"، ممكن تشرحه لي بشكل أبسط بمثال؟`));
+}
+
+/* ---------- سؤال بعد الدرس ---------- */
+function mcq(box, item, onResult) {
+  const [q, opts, ans] = item;
+  const order = shuffle(opts.map((o, i) => i));
+  box.innerHTML = `<p class="qtext">${esc(q)}</p><div class="opts">${order.map((k) => `<button class="opt" data-k="${k}">${esc(opts[k])}</button>`).join("")}</div><p class="fb" id="fb"></p>`;
+  box.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => {
+    if (b.disabled) return;
+    const ok = +b.dataset.k === ans;
+    b.classList.add(ok ? "ok" : "bad");
+    if (ok) box.querySelectorAll(".opt").forEach((x) => (x.disabled = true));
+    else b.disabled = true;
+    onResult(ok, box.querySelector("#fb"));
+  }));
+}
+function renderQuiz(fid, lid, n) {
+  if(lid === "html" && window.nxHtmlQuiz) return nxHtmlQuiz(fid,n);
+  const f = fieldOf(fid), L = LANGS[lid], i = n - 1, last = n === L.lessons.length;
+  ctx = `المتعلم بيجاوب سؤال بعد درس ${L.lessons[i][0]} في ${L.name}`;
+  app.innerHTML = `${nav()}<div style="--ac:${f.c}">
+    <div class="crumbs"><a class="back" href="#/l/${fid}/${lid}/${n}">→ ارجع للدرس</a></div>
+    <div class="lesson-head"><span class="k">سؤال الدرس ${n} · ${esc(L.name)}</span><h1>${L.lessons[i][0]}</h1></div>
+    <div class="quiz" id="qbox"></div>
+    <div class="nav2"><span></span><span></span><button class="btn btn-solid" id="nx" style="visibility:hidden">${last ? "خلصت الدروس ✓" : "الدرس التالي ←"}</button></div></div>`;
+  let tries = 0;
+  mcq(document.getElementById("qbox"), QUIZ[lid][i][0], (ok, fb) => {
+    if (!ok) { tries++; fb.textContent = "مش دي، جرّب تاني أو ارجع للدرس."; fb.className = "fb bad"; return; }
+    fb.textContent = tries ? "تمام! جت صح." : "برافو، صح من أول مرة!"; fb.className = "fb good";
+    P.lessons[lk(lid, i)] = true; P.quizzes[lk(lid, i)] = true; save();
+    const nx = document.getElementById("nx"); nx.style.visibility = "visible";
+    nx.onclick = () => { location.hash = last ? `#/l/${fid}/${lid}` : `#/l/${fid}/${lid}/${n + 1}`; };
+  });
+}
+
+/* ---------- الامتحان الشامل ---------- */
+function renderExam(fid, lid) {
+  if(lid === "html" && window.nxHtmlExam) return nxHtmlExam(fid);
+  const f = fieldOf(fid), L = LANGS[lid];
+  ctx = "المتعلم بيمتحن في " + L.name;
+  const items = shuffle([].concat(...QUIZ[lid].map((p) => p)));
+  let idx = 0, right = 0;
+  const step = () => {
+    if (idx >= items.length) return result();
+    app.innerHTML = `${nav()}<div style="--ac:${f.c}">
+      <div class="crumbs"><a class="back" href="#/l/${fid}/${lid}">→ اطلع من الامتحان</a></div>
+      <div class="lesson-head"><span class="k">الامتحان الشامل · ${esc(L.name)}</span><h1>سؤال ${idx + 1} من ${items.length}</h1></div>
+      <div class="dots">${items.map((_, j) => `<i class="${j < idx ? "d" : j === idx ? "cur" : ""}"></i>`).join("")}</div>
+      <div class="quiz" id="qbox"></div>
+      <div class="nav2"><span></span><span></span><button class="btn btn-solid" id="nx" style="visibility:hidden">${idx + 1 === items.length ? "شوف النتيجة ←" : "السؤال التالي ←"}</button></div></div>`;
+    let first = true, answered = false;
+    mcq(document.getElementById("qbox"), items[idx], (ok, fb) => {
+      if (answered) return;
+      answered = true;
+      document.querySelectorAll(".opt").forEach((o) => (o.disabled = true));
+      if (ok) right++;
+      fb.textContent = ok ? "صح ✓" : "غلط. الإجابة الصح اتلونت بالأخضر."; fb.className = "fb " + (ok ? "good" : "bad");
+      if (!ok) { const k = items[idx][2]; const txt = items[idx][1][k]; document.querySelectorAll(".opt").forEach((o) => { if (o.textContent === txt) o.classList.add("ok"); }); }
+      const nx = document.getElementById("nx"); nx.style.visibility = "visible";
+      nx.onclick = () => { idx++; step(); };
+    });
+  };
+  const result = () => {
+    const total = items.length, pass = right / total >= PASS;
+    const prev = P.exams[vk(lid)];
+    if (!prev || right > prev.score || (pass && !prev.passed)) P.exams[vk(lid)] = { score: Math.max(right, prev ? prev.score : 0), total, passed: pass || (prev && prev.passed) || false, at: Date.now() };
+    save();
+    const idxL = f.langs.findIndex((l) => l[0] === lid), nx = f.langs[idxL + 1];
+    app.innerHTML = `${nav()}<div class="win" style="--ac:${f.c}"><div class="big">${pass ? "🎉" : "💪"}</div>
+      <h1>${pass ? "نجحت يا " + esc(P.name) + "!" : "قربت يا " + esc(P.name)}</h1>
+      <p class="sub" style="margin:10px auto 24px">نتيجتك ${right} من ${total} في ${esc(L.name)}.${pass ? "" : " محتاج " + Math.ceil(total * PASS) + " عشان تنجح. راجع الدروس وجرّب تاني."}</p>
+      ${pass ? (nx ? `<a class="cta" href="#/l/${fid}/${nx[0]}">اللغة الجاية: ${esc(LANGS[nx[0]].name)} ←</a>` : `<a class="cta" href="#/profile">خلصت كل لغات المجال! شوف حسابك ←</a>`) : `<a class="cta" href="#/exam/${fid}/${lid}" onclick="setTimeout(route,0)">جرّب الامتحان تاني ←</a>`}
+      <div><a class="btn" href="#/l/${fid}/${lid}">ارجع لدروس ${esc(L.name)}</a></div></div>`;
+  };
+  step();
+}
+
+/* ---------- الحساب وتغيير المجال ---------- */
+function renderProfile() {
+  ctx = "";
+  const f = fieldOf(P.field), av = avatar();
+  app.innerHTML = `${nav()}
+    <div class="crumbs"><a class="back" href="#/">→ الرئيسية</a></div>
+    <div class="prof"><div class="pav">${av ? `<img src="${esc(av)}" alt="">` : `<span class="ini big">${esc((P.name || "?").trim().charAt(0))}</span>`}</div>
+      <div><h1>${esc(P.name)}</h1><p class="muted">${user && user.email ? esc(user.email) : "حساب على جهازك"}</p></div></div>
+    ${f ? `<div class="card" style="--ac:${f.c}"><div class="row"><div><span class="k">مجالك الحالي</span><h2 style="margin:2px 0 0">${f.name}</h2></div>
+        <button class="btn" id="chgf">تغيير المجال</button></div>
+      <div class="bar" style="margin:14px 0 6px"><i style="width:${Math.round(fieldDone(f) / fieldLessons(f) * 100)}%"></i></div>
+      <p class="muted">خلّصت ${fieldDone(f)} من ${fieldLessons(f)} درس · ${fieldExams(f)} من ${f.langs.length} امتحانات شاملة</p>
+      <div class="steps" style="margin-top:14px">${f.langs.map(([lid]) => `<a class="rm" href="#/l/${f.id}/${lid}" style="--ac:${f.c};opacity:1;animation:none;padding:12px 16px"><span class="info"><span class="lname" style="font-size:16px">${esc(LANGS[lid].name)}</span></span><span class="go">${langDone(lid)}/${LANGS[lid].lessons.length}${P.exams[vk(lid)] && P.exams[vk(lid)].passed ? " ✓" : ""}</span></a>`).join("")}</div></div>`
+      : `<div class="card"><p>لسه ما اخترتش مجال.</p><a class="cta" href="#/">اختار مجالك ←</a></div>`}
+    ${P.history.length ? `<h2 style="margin-top:28px">مجالات سابقة</h2>${P.history.slice().reverse().map((h) => `<div class="card hist"><b>${esc(h.name)}</b><span class="muted">خلّصت ${h.done} من ${h.total} درس · ${h.exams} امتحانات</span></div>`).join("")}` : ""}
+    <section class="study-card"><h2>الدولة ولغة الواجهة</h2><div id="nxCountryProfile"></div><p class="muted">طبقة اللغات قيد التوسعة. شرح HTML وتمارينه متاحين بالمصري حاليًا، وترجمتهم لباقي اللهجات والإنجليزي لسه قادمة.</p></section>
+    <div style="margin-top:30px"><!-- From Uiverse.io by Jules-gitclerc - https://uiverse.io/Jules-gitclerc/quiet-donkey-50 -->
+    <!-- MIT License, Copyright (c) Jules-gitclerc (Surfy) -->
+    <button class="nx-out" id="out" type="button"><span class="nx-out-ic"><svg viewBox="0 0 512 512" fill="white"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></span><span class="nx-out-tx">${sb ? "تسجيل الخروج" : "مسح البيانات"}</span></button></div>`;
+  window.NXCountry?.mountProfile(document.getElementById("nxCountryProfile"), {user,sb,onSaved:()=>{}});
+  const chg = document.getElementById("chgf"); if (chg) chg.addEventListener("click", confirmChange);
+  document.getElementById("out").addEventListener("click", doLogout);
+}
+function confirmChange() {
+  const f = fieldOf(P.field), d = fieldDone(f), t = fieldLessons(f);
+  const m = document.createElement("div");
+  m.className = "modal";
+  m.innerHTML = `<div class="mbox"><h2>متأكد إنك عايز تغيّر مجالك؟</h2>
+    <p>إنت خلّصت <b>${d}</b> من <b>${t}</b> درس في مجال <b>${f.name}</b>.<br>لو غيّرت، هتبدأ المجال الجديد من الأول، وتقدمك القديم هيفضل مسجّل في حسابك.</p>
+    <div class="mrow"><button class="btn btn-solid" id="no">لا، كمّل في مجالي</button><button class="btn danger" id="yes">أيوه، غيّر وابدأ من جديد</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector("#no").addEventListener("click", () => m.remove());
+  m.querySelector("#yes").addEventListener("click", () => {
+    P.history.push({ id: f.id, name: f.name, done: d, total: t, exams: fieldExams(f), at: Date.now() });
+    P.lessons = {}; P.quizzes = {}; P.exams = {}; P.field = null; save();
+    flash = `كنت خلّصت <b>${d}</b> من <b>${t}</b> درس في مجال <b>${f.name}</b>. اختار مجالك الجديد وابدأ من الأول.`;
+    m.remove(); location.hash = "#/";
+  });
+}
+
+/* ---------- المساعد العايم ---------- */
+const hist = [];
+const panel = document.getElementById("panel"), fab = document.getElementById("fab");
+function fmt(t) {
+  return esc(t).replace(/```[a-zA-Z]*\n?([\s\S]*?)```/g, (m, c) => "<pre>" + c + "</pre>").replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+}
+function addMsg(text, who, html) {
+  const box = document.getElementById("chatMsgs"), div = document.createElement("div");
+  div.className = "msg " + who;
+  if (html) div.innerHTML = fmt(text); else div.textContent = text;
+  box.appendChild(div); box.scrollTop = box.scrollHeight; return div;
+}
+function openPanel(q) {
+  panel.classList.add("open");
+  if (q) { document.getElementById("chatInput").value = q; send(); } else setTimeout(() => document.getElementById("chatInput").focus(), 300);
+}
+fab.addEventListener("click", () => panel.classList.contains("open") ? panel.classList.remove("open") : openPanel());
+document.getElementById("pclose").addEventListener("click", () => panel.classList.remove("open"));
+let busy = false, curCtl = null, stoppedByUser = false;
+const DOTFIELD = '<span class="dotfield" role="img" aria-label="المساعد بيكتب"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+async function send() {
+  const input = document.getElementById("chatInput"), q = input.value.trim();
+  if (!q || busy) return;
+  input.value = ""; addMsg(q, "user");
+  if (!isWeb()) { addMsg("المساعد بيشتغل من الرابط الأونلاين بس.", "bot"); return; }
+  busy = true;
+  hist.push({ role: "user", parts: [{ text: q }] });
+  const wait = addMsg("", "bot");
+  wait.classList.add("msg-loading");
+  wait.innerHTML = DOTFIELD;
+  compSync();
+  const system = "انت مساعد برمجة للمبتدئين، بتتكلم عربي مصري بسيط. اشرح الفكرة خطوة خطوة على قد سؤال المتعلم، عرّف المصطلحات قبل استخدامها، واستخدم مثال وتطبيق صغير عند الحاجة من غير اختصار مخل أو وعد بالاحتراف. " + (ctx ? "سياق: " + ctx : "");
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
+  curCtl = ctl;
+  try {
+    const res = await fetch(PROXY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal, body: JSON.stringify({ system, contents: hist.slice(-8) }) });
+    const data = await res.json();
+    if (!res.ok) { wait.classList.remove("msg-loading"); wait.textContent = (data.error && data.error.message) || "المساعد مش متاح دلوقتي."; hist.pop(); return; }
+    wait.classList.remove("msg-loading");
+    wait.setAttribute("data-say", data.text || "");
+    wait.innerHTML = fmt(data.text || "مقدرتش أجاوب، جرّب صيغة تانية.");
+    addSpk(wait);
+    hist.push({ role: "model", parts: [{ text: data.text || "" }] });
+  } catch (e) { wait.classList.remove("msg-loading"); wait.textContent = stoppedByUser ? "وقفت الرد." : (e.name === "AbortError" ? "اتأخر الرد. جرّب تبعت السؤال تاني." : "مفيش نت أو في مشكلة في الاتصال. جرّب تاني."); hist.pop(); }
+  finally { clearTimeout(tm); busy = false; curCtl = null; stoppedByUser = false; compSync(); document.getElementById("chatMsgs").scrollTop = 1e9; }
+}
+/* ---------- سماع رد المساعد ---------- */
+const TTS_PROXY = PROXY.replace("/chat", "/tts");
+let curAudio = null, curSrc = null, actx = null;
+function audioCtx() {
+  if (!actx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) { try { actx = new AC(); } catch (e) { actx = null; } }
+  }
+  if (actx && actx.state === "suspended") { try { actx.resume(); } catch (e) {} }
+  return actx;
+}
+function setSpk(btn, state, label) {
+  if (!btn) return;
+  btn.classList.remove("busy", "playing", "failed");
+  if (state) btn.classList.add(state);
+  btn.setAttribute("aria-busy", state === "busy" ? "true" : "false");
+  const sp = btn.querySelector("span");
+  if (sp && label) sp.textContent = label;
+}
+function stopAudio() {
+  if (curSrc) { try { curSrc.stop(); } catch (e) {} curSrc = null; }
+  if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
+  if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+}
+function speakText(text, btn) {
+  const t = String(text || "").replace(/\s+/g, " ").trim();
+  if (!t) return;
+  stopAudio();
+  const ctx = audioCtx();               // unlock audio inside the click, before any await
+  const done = () => setSpk(btn, null, "اسمع");
+  setSpk(btn, "busy", "بيحضّر…");
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
+  fetch(TTS_PROXY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal, body: JSON.stringify({ text: t.slice(0, 900) }) })
+    .then((res) => { if (!res.ok) throw new Error("tts " + res.status); return res.arrayBuffer(); })
+    .then((buf) => {
+      if (!buf || buf.byteLength < 1000) throw new Error("no audio");
+      if (ctx && ctx.state === "running" && ctx.decodeAudioData) {
+        return ctx.decodeAudioData(buf.slice(0)).then((decoded) => new Promise((resolve, reject) => {
+          const src = ctx.createBufferSource();
+          src.buffer = decoded;
+          src.connect(ctx.destination);
+          curSrc = src;
+          let ended = false;
+          const finish = () => { if (ended) return; ended = true; curSrc = null; done(); };
+          src.onended = finish;
+          setSpk(btn, "playing", "بيتكلم");
+          try { src.start(0); } catch (e) { return reject(e); }
+          setTimeout(finish, (decoded.duration + 2) * 1000);
+          resolve();
+        }));
+      }
+      const url = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+      const a = new Audio(url);
+      curAudio = a;
+      a.addEventListener("ended", () => { curAudio = null; URL.revokeObjectURL(url); done(); });
+      setSpk(btn, "playing", "بيتكلم");
+      return a.play().catch((e) => { curAudio = null; URL.revokeObjectURL(url); throw e; });
+    })
+    .catch(() => browserSpeak(t, btn, done))
+    .finally(() => clearTimeout(tm));
+}
+function browserSpeak(t, btn, done) {
+  const ss = window.speechSynthesis;
+  if (!ss) { setSpk(btn, "failed", "الصوت مش متاح"); return; }
+  const pick = () => {
+    const vs = ss.getVoices() || [];
+    const ar = vs.filter((v) => /^ar/i.test(v.lang));
+    const eg = ar.filter((v) => /EG|Egypt/i.test(v.lang + " " + v.name));
+    return eg[0] || ar[0] || null;
+  };
+  const start = () => {
+    const v = pick();
+    if (!v) { setSpk(btn, "failed", "مفيش صوت عربي على الجهاز"); return; }
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = v.lang; u.voice = v; u.rate = 1; u.pitch = 1;
+    setSpk(btn, "playing", "بيتكلم");
+    u.onend = done;
+    u.onerror = () => setSpk(btn, "failed", "الصوت مش متاح");
+    try { ss.speak(u); } catch (e) { setSpk(btn, "failed", "الصوت مش متاح"); }
+  };
+  if ((ss.getVoices() || []).length) return start();
+  let fired = false;
+  const once = () => { if (fired) return; fired = true; start(); };
+  if (ss.addEventListener) ss.addEventListener("voiceschanged", once, { once: true });
+  setTimeout(once, 900);
+}
+function addSpk(div) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "spk"; b.setAttribute("aria-label", "اسمع الرد بصوت");
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>اسمع</span>';
+  b.addEventListener("click", () => speakText(div.getAttribute("data-say") || div.textContent, b));
+  div.appendChild(b);
+}
+/* ---------- chat composer (Astryx ChatComposer adaptation) ---------- */
+const compForm = document.getElementById("composer"), compInput = document.getElementById("chatInput"), compSend = document.getElementById("chatSend");
+function compSync() {
+  const empty = !compInput.value.trim();
+  compSend.classList.toggle("is-stop", busy);
+  compSend.disabled = !busy && empty;
+  compSend.setAttribute("aria-label", busy ? "وقف الرد" : "ابعت الرسالة");
+  compInput.style.height = "auto";
+  const h = Math.min(compInput.scrollHeight, 132);
+  compInput.style.height = h + "px";
+  compInput.style.overflowY = compInput.scrollHeight > 132 ? "auto" : "hidden";
+}
+function stopReply() { if (curCtl) { stoppedByUser = true; curCtl.abort(); } }
+compForm.addEventListener("submit", (e) => { e.preventDefault(); if (busy) stopReply(); else send(); });
+compInput.addEventListener("input", compSync);
+compInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy) send(); }
+});
+compSync();
+addMsg("أهلًا! أنا مساعدك. اسألني عن أي حاجة مش فاهمها في الدرس.", "bot");
+
+/* ---------- التنقل ---------- */
+async function route() {
+  const p = location.hash.replace(/^#\/?/, "").split("/");
+  const authed = isAuthed();
+  fab.style.display = panel.style.display = authed ? "" : "none";
+  if (!authed) { if (pendRestore()) return; return routeGuest(p); }
+  if (p[2] === 'html' || p[0] === 'f' || p[0] === 'profile' || !p[0]) { try { await window.NXLoadHTML?.(); await window.NXLessonLocale?.refresh(); } catch(e) { app.innerHTML=nav()+'<section class="study-card"><h1>تحميل الدروس ماكملش</h1><p>اتأكد من الإنترنت وجرب تفتح الدرس تاني.</p><a class="btn" href="#/f/web">ارجع للمسار</a></section>';return; } }
+  if (p[0] === "signin" || p[0] === "signup") { history.replaceState(null, "", "#/"); return route(); }
+  const own = fieldOf(P.field);
+  if (p[0] === "profile") return renderProfile();
+  if (p[0] === "pick") { if (fieldOf(p[1]) && !own) { P.field = p[1]; save(); location.hash = "#/f/" + p[1]; return; } location.hash = "#/"; return; }
+  if (!own) return renderFields();
+  const fid = own.id;
+  if (p[0] === "l" && p[2] && LANGS[p[2]] && own.langs.some((l) => l[0] === p[2])) {
+    const lid = p[2], n = parseInt(p[3], 10);
+    if (p[3] && n >= 1 && n <= LANGS[lid].lessons.length) return renderLesson(fid, lid, n);
+    if (!p[3]) return renderLang(fid, lid);
+  }
+  if (p[0] === "q" && p[2] && LANGS[p[2]] && own.langs.some((l) => l[0] === p[2])) {
+    const n = parseInt(p[3], 10);
+    if (n >= 1 && n <= LANGS[p[2]].lessons.length) return renderQuiz(fid, p[2], n);
+  }
+  if (p[0] === "exam" && p[2] && LANGS[p[2]] && own.langs.some((l) => l[0] === p[2]) && langDone(p[2]) === LANGS[p[2]].lessons.length) return renderExam(fid, p[2]);
+  if (p[0] === "f" && p[1] === fid) return renderField(fid);
+  if (location.hash !== "#/f/" + fid) { location.hash = "#/f/" + fid; return; }
+  renderField(fid);
+}
+/* ---------- الزوار: يشوفوا الواجهة واللغات والدروس، والفتح بعد تسجيل الدخول ---------- */
+function routeGuest(p) {
+  ctx = "";
+  if (p[0] === "signin") return renderSignup();
+  if (p[0] === "signup") { renderSignup(); document.getElementById("tabUp")?.click(); return; }
+  if (p[0] === "f" && fieldOf(p[1])) return renderField(p[1]);
+  if (p[0] === "pick" && fieldOf(p[1])) { history.replaceState(null, "", "#/f/" + p[1]); return renderField(p[1]); }
+  if (p[0] === "l" && fieldOf(p[1]) && LANGS[p[2]]) {
+    history.replaceState(null, "", "#/f/" + p[1]);
+    renderField(p[1]);
+    return showGate();
+  }
+  if (p[0] === "q" || p[0] === "exam" || p[0] === "profile") {
+    history.replaceState(null, "", "#/");
+    renderFields();
+    return showGate();
+  }
+  return renderPublic();
+}
+
+function renderPublic(){ app.innerHTML = nav() + window.NX_PUBLIC_HTML; }
+
+let gateEl = null, gateEsc = null;
+function closeGate() {
+  if (gateEl) { gateEl.remove(); gateEl = null; }
+  if (gateEsc) { document.removeEventListener("keydown", gateEsc); gateEsc = null; }
+}
+function showGate() {
+  if (gateEl || isAuthed()) return;
+  gateEl = document.createElement("div");
+  gateEl.className = "modal gate";
+  gateEl.setAttribute("style", "background:rgba(4,7,10,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:80");
+  gateEl.innerHTML = '<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="gateT" aria-describedby="gateD" style="border-color:rgba(255,255,255,.14);box-shadow:0 30px 80px -30px #000">' +
+    '<h2 id="gateT">سجّل دخولك الأول</h2>' +
+    '<p id="gateD">الدروس والامتحانات بتفتح بحساب، عشان تقدمك يتحفظ وتكمل من أي جهاز.</p>' +
+    '<div class="mrow"><button class="btn btn-solid" id="gateGo" type="button">تسجيل الدخول أو إنشاء حساب</button>' +
+    '<button class="btn" id="gateLater" type="button">بعدين</button></div></div>';
+  document.body.appendChild(gateEl);
+  gateEl.addEventListener("click", (e) => { if (e.target === gateEl) closeGate(); });
+  gateEl.querySelector("#gateLater").addEventListener("click", closeGate);
+  gateEl.querySelector("#gateGo").addEventListener("click", () => { closeGate(); location.hash = "#/signin"; route(); });
+  gateEsc = (e) => { if (e.key === "Escape") { e.preventDefault(); closeGate(); } };
+  document.addEventListener("keydown", gateEsc);
+  const g = gateEl.querySelector("#gateGo");
+  if (g) g.focus();
+}
+/* أي لينك بيفتح حاجة مقفولة والزائر مش داخل → النافذة بدل ما الحاجة تفتح */
+document.addEventListener("click", (e) => {
+  if (isAuthed()) return;
+  const t = e.target;
+  const a = t && t.closest ? t.closest('a[href^="#/"]') : null;
+  if (!a) return;
+  const href = a.getAttribute("href") || "";
+  if (/^#\/(l|q|exam)\//.test(href) || href === "#/profile") { e.preventDefault(); showGate(); }
+}, true);
+window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+async function init() {
+  if (NX_TEST) {
+    user = { id: "nx-test", email: "test@local", user_metadata: { full_name: "حساب اختبار" } };
+    try { const r = JSON.parse(localStorage.getItem("nx_test_p") || "null"); if (r) mergeP(r); } catch (e) {}
+    P.name = P.name || "حساب اختبار";
+    try { sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }) : null; } catch (e) { sb = null; }
+    await window.NXCountry?.applyLocale(sb);
+    route();
+    return;
+  }
+  app.innerHTML = '<div class="center"><p class="muted" style="text-align:center">جارِ التحميل...</p></div>';
+  if (isWeb() && window.supabase) {
+    try {
+      sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true } });
+      const { data } = await sb.auth.getSession();
+      user = data.session ? data.session.user : null;
+      if (user) { await loadP(); await window.NXCountry?.applyLocale(sb); }
+      if (location.search) history.replaceState(null, "", location.pathname + location.hash);
+    } catch (e) { sb = null; }
+  }
+  route();
+}
+/* init runs after course extensions load */
+
+/* footer */
+(function () {
+  const f = document.createElement("footer");
+  f.className = "site-foot";
+  f.textContent = "Bebo Tech - جميع الحقوق محفوظة";
+  document.body.appendChild(f);
+})();
+
+
+/* ---------- قائمة الهامبرجر ---------- */
+(function () {
+  const wrap = document.createElement("div");
+  wrap.innerHTML = '<div class="nxb-scrim" id="nxbScrim" hidden></div>' +
+    '<aside class="nxb-menu" id="nxMenu" role="dialog" aria-modal="true" aria-label="القائمة" hidden>' +
+      '<div class="nxb-head"><i></i>Nexora</div>' +
+      '<a class="nxb-mi" id="nxbHome" href="#/" role="menuitem">الرئيسية<svg class="nxb-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>' +
+      '<a class="nxb-mi" id="nxbCourses" href="#/" role="menuitem">الكورسات<svg class="nxb-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>' +
+      '<a class="nxb-mi" id="nxbProfile" href="#/profile" role="menuitem">حسابك<svg class="nxb-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>' +
+      '<div class="nxb-sep"></div>' +
+      '<button class="nxb-mi nxb-out" id="nxbLogout" type="button" role="menuitem">تسجيل خروج</button>' +
+    '</aside>';
+  while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
+  const menu = document.getElementById("nxMenu"), scrim = document.getElementById("nxbScrim");
+  let lastFocus = null, closeT = null;
+
+  function isOpen() { return menu.classList.contains("on"); }
+  function open() {
+    const b = document.getElementById("nxBurger");
+    const own = fieldOf(P.field);
+    document.getElementById("nxbCourses").setAttribute("href", own ? "#/f/" + own.id : "#/");
+    const nxl = document.getElementById("nxbLogout"); if (nxl) nxl.style.display = isAuthed() ? "" : "none";
+    lastFocus = document.activeElement;
+    clearTimeout(closeT);
+    menu.hidden = false; scrim.hidden = false;
+    void menu.offsetHeight;            /* flush styles so the slide transition runs */
+    menu.classList.add("on"); scrim.classList.add("on");
+    if (b) b.setAttribute("aria-expanded", "true");
+    const first = menu.querySelector(".nxb-mi");
+    if (first) first.focus();
+  }
+  function close() {
+    const b = document.getElementById("nxBurger");
+    menu.classList.remove("on"); scrim.classList.remove("on");
+    if (b) b.setAttribute("aria-expanded", "false");
+    closeT = setTimeout(function () { if (!isOpen()) { menu.hidden = true; scrim.hidden = true; } }, 300);
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+  }
+
+  document.addEventListener("click", function (e) {
+    const t = e.target;
+    if (t.closest && t.closest("#nxBurger")) { e.preventDefault(); isOpen() ? close() : open(); return; }
+    if (t === scrim) { close(); return; }
+    const mi = t.closest && t.closest(".nxb-mi");
+    if (mi && menu.contains(mi)) {
+      if (mi.id === "nxbLogout") { close(); doLogout(); return; }
+      close();
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!isOpen()) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key === "Tab") {
+      const f = [].slice.call(menu.querySelectorAll(".nxb-mi"));
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener("hashchange", function () { if (isOpen()) close(); });
+  window.nxMenuOpen = open; window.nxMenuClose = close;
+})();
+
+/* ---------- السحب للتحديث ---------- */
+(function () {
+  const pill = document.createElement("div");
+  pill.className = "nxp-pill";
+  pill.innerHTML = '<span class="nxp-sp"></span><span class="nxp-sr" role="status">جاري التحديث</span>';
+  document.body.appendChild(pill);
+  const MAXD = 110, THRESH = 70;
+  let startY = 0, dist = 0, tracking = false, dragging = false;
+
+  function editable() {
+    const el = document.activeElement;
+    if (!el) return false;
+    const t = el.tagName;
+    return t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || el.isContentEditable || !!el.closest("[contenteditable='true']");
+  }
+  function allowed() {
+    const h = location.hash.replace(/^#\/?/, "").split("/")[0];
+    if (!(h === "" || h === "f")) return false;   /* app shell only: never the lesson editor */
+    if (editable()) return false;
+    if (document.getElementById("panel") && document.getElementById("panel").classList.contains("open")) return false;
+    return true;
+  }
+  function hide() {
+    dragging = false; dist = 0;
+    pill.classList.add("settle");
+    pill.classList.remove("on", "ready");
+    pill.style.transform = "";
+    pill.style.opacity = "";
+    setTimeout(function () { pill.classList.remove("settle"); }, 200);
+  }
+  window.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1 || !allowed() || window.scrollY > 0) { tracking = false; return; }
+    startY = e.touches[0].clientY; dist = 0; tracking = true;
+  }, { passive: true });
+  window.addEventListener("touchmove", function (e) {
+    if (!tracking) return;
+    if (window.scrollY > 0) { tracking = false; hide(); return; }
+    const dy = e.touches[0].clientY - startY;
+    if (dy <= 0) { if (dragging) hide(); return; }
+    if (e.cancelable) e.preventDefault();          /* replaces the browser's own pull-to-refresh */
+    dragging = true;
+    dist = Math.min(MAXD, dy * 0.55);              /* resistance */
+    pill.classList.add("on");
+    pill.classList.toggle("ready", dist >= THRESH);
+    pill.style.opacity = String(Math.min(1, dist / 36));
+    pill.style.transform = "translate(-50%," + (-52 + dist * 0.55).toFixed(1) + "px)";
+    pill.style.setProperty("--rot", (dist * 1.8).toFixed(0) + "deg");
+  }, { passive: false });
+  window.addEventListener("touchend", function () {
+    if (!tracking) return;
+    tracking = false;
+    if (dist >= THRESH) {
+      pill.classList.add("spin");
+      pill.style.transform = "translate(-50%,18px)";
+      setTimeout(function () { location.reload(); }, 140);
+    } else if (dragging) {
+      hide();
+    }
+  }, { passive: true });
+  window.addEventListener("touchcancel", function () { tracking = false; hide(); }, { passive: true });
+})();
+</script>
+<style id="nx-motion2">
+@media (prefers-reduced-motion: no-preference){
+  /* الواجهة: كروت المجالات تدخل واحدة ورا التانية */
+  .fields .field:nth-child(2){animation-delay:70ms}
+  .fields .field:nth-child(3){animation-delay:140ms}
+  .fields .field:nth-child(4){animation-delay:210ms}
+  /* لمسة ضغط ناعمة على أي حاجة بتتضغط */
+  .field,.rm,.cta,.btn,.pill,.tab{-webkit-tap-highlight-color:transparent}
+  .field:active,.rm:active,.cta:active,.btn:active,.pill:active,.tab:active{transform:scale(.985)}
+  .cta,.btn,.pill{transition:transform 160ms cubic-bezier(.22,.8,.28,1),filter 240ms,border-color 240ms,background 240ms}
+  /* شريط التقدم بيكمل بنعومة */
+  .bar i{transition:transform 420ms cubic-bezier(.22,.8,.28,1),width 420ms cubic-bezier(.22,.8,.28,1)}
+  /* سهم الصفوف بيتزق شوية مع الهوفر */
+  .rm .go{transition:transform 160ms cubic-bezier(.22,.8,.28,1)}
+  .rm:hover .go{transform:translateX(-3px)}
+  /* نافذة تسجيل الدخول */
+  .gate{animation:m-fade 180ms cubic-bezier(.22,.8,.28,1) both}
+  .gate .mbox{animation:m-pop 260ms cubic-bezier(.22,.8,.28,1) both}
+  /* الأيقونات الكبيرة في صفحة المجال */
+  .fhead svg{animation:m-pop 420ms cubic-bezier(.22,.8,.28,1) both}
+}
+@media (prefers-reduced-motion: reduce){
+  .gate,.gate .mbox,.fields .field,.rm,.fhead svg{animation:none!important}
+  .field:active,.rm:active,.cta:active,.btn:active,.pill:active{transform:none}
+}
+</style>
+<script src="locales/i18n.js"></script>
+<script src="locales/ar-eg.js"></script>
+<script src="locales/ar-gulf.js"></script>
+<script src="locales/ar-sham.js"></script>
+<script src="locales/ar-maghreb.js"></script>
+<script src="locales/en.js"></script>
+<script src="country-settings.js"></script>
+<script src="site-i18n.js?v=1"></script>
+<script src="public-intro.js?v=5"></script>
+<script src="course-loader.js?v=5"></script>
+<script src="code-editor.js?v=5"></script>
+<link rel="stylesheet" href="ui-interactions.css?v=6">
+<script src="ui-interactions.js?v=6"></script>
+<script>init();</script>
+</body>
+</html>
+
