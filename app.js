@@ -862,6 +862,8 @@ function routeGuest(p) {
     renderFields();
     return showGate();
   }
+  /* the static hero in index.html is already on screen and identical: keep the same node so LCP is not re-fired */
+  if (!p[0] && document.querySelector("#app > section.nx-public")) return;
   return renderPublic();
 }
 
