@@ -13,9 +13,9 @@ button{padding:13px;border-radius:12px;border:0;background:linear-gradient(135de
 <script>
 function norm(s){return String(s||"").normalize("NFKD").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\s\u200b-\u200f]+/g,"").toLowerCase();}
 function digits(s){return String(s||"").replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776;}).replace(/\s+/g,"");}
-var NAMES=["عبداللهبيحبالمهلبيه","test","عبدالله"].map(norm);
+var NAMES=["test"].map(norm);
 document.getElementById("f").onsubmit=function(ev){ev.preventDefault();
 var u=norm(document.getElementById("u").value),p=digits(document.getElementById("p").value),e=document.getElementById("e");
 if(NAMES.indexOf(u)>-1&&p==="147369"){try{localStorage.setItem("nx_test","1");if(!localStorage.getItem("nx_country"))localStorage.setItem("nx_country","EG");}catch(x){}location.href="index.html#/";}
-else e.textContent=(NAMES.indexOf(u)>-1?"":"اسم المستخدم المتوقع: عبد الله بيحب المهلبية (أو test). ")+(p==="147369"?"":"كلمة السر المتوقعة: 147369.");};
+else e.textContent=(NAMES.indexOf(u)>-1?"":"اسم المستخدم المتوقع: test. ")+(p==="147369"?"":"كلمة السر المتوقعة: 147369.");};
 </script></body></html>

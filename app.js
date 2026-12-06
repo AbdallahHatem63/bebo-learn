@@ -155,7 +155,7 @@ function nav() {
 /* test account: same names and password as test.html, accepted from the sign-in modal too */
 function nxNormUser(v) { return String(v || "").normalize("NFKD").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647").replace(/[\s\u200b-\u200f]+/g, "").toLowerCase(); }
 function nxDigits(v) { return String(v || "").replace(/[\u0660-\u0669]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace(/[\u06F0-\u06F9]/g, function (d) { return d.charCodeAt(0) - 1776; }).replace(/\s+/g, ""); }
-const NX_TEST_NAMES = ["\u0639\u0628\u062f\u0627\u0644\u0644\u0647\u0628\u064a\u062d\u0628\u0627\u0644\u0645\u0647\u0644\u0628\u064a\u0647", "test", "\u0639\u0628\u062f\u0627\u0644\u0644\u0647"].map(nxNormUser);
+const NX_TEST_NAMES = ["test"];
 const isTestLogin = (u, p) => NX_TEST_NAMES.indexOf(nxNormUser(u)) > -1 && nxDigits(p) === "147369";
 let ctx = "";
 
@@ -402,6 +402,7 @@ function renderSignup(err) {
     e.preventDefault();
     const er = document.getElementById("err"), btn = document.getElementById("mGo");
     const email = document.getElementById("mMail").value.trim(), pass = document.getElementById("mPass").value, first = document.getElementById("mFirst").value.trim().slice(0, 30), last = document.getElementById("mLast").value.trim().slice(0, 30), name = (first + " " + last).trim();
+    if (mode === "up" && (nxNormUser(email) === "test" || nxNormUser(first + last) === "test" || nxNormUser(first) === "test")) { er.textContent = "الاسم ده محجوز، اختار اسم تاني."; return; }
     if (mode === "in" && isTestLogin(email, pass)) {
       try { localStorage.setItem("nx_test", "1"); if (!localStorage.getItem("nx_country")) localStorage.setItem("nx_country", "EG"); } catch (x) {}
       location.hash = "#/"; location.reload(); return;
