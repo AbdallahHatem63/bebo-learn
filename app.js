@@ -1,3 +1,19 @@
+/* the editor is a separate 10KB file: load it only when someone opens it */
+window.NXLoadEditor = function () {
+  if (window.__nxEdP) return window.__nxEdP;
+  window.__nxEdP = new Promise(function (res, rej) {
+    var s = document.createElement("script");
+    s.src = "code-editor.js?v=5";
+    s.onload = function () { res(); };
+    s.onerror = function () { window.__nxEdP = null; rej(new Error("editor")); };
+    document.head.appendChild(s);
+  });
+  return window.__nxEdP;
+};
+window.NXEditor = {
+  open: function () { var args = arguments; window.NXLoadEditor().then(function () { window.NXEditor.open.apply(window.NXEditor, args); }).catch(function () {}); },
+  close: function () {}
+};
 /* Nexora app: routing, rendering, courses, chat */
 /* Lazily loaded course bundles: keep their display names on the field page */
 if (LANGS.backend) LANGS.backend.name = "Backend · Node وExpress وSQL";
