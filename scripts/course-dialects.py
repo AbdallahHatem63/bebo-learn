@@ -36,7 +36,7 @@ elif a.command=='export':
 else:
  if not a.file or not a.reviewed:p.error('install needs --file PATH and --reviewed after human dialect and technical review')
  pack=json.loads(a.file.read_text());loc=pack.get('locale','')
- if not re.fullmatch(r'[a-z]{2}(?:-[a-z]{2,8})+',loc) or loc=='ar-eg':p.error('invalid target locale')
+ if not re.fullmatch(r'[a-z]{2}(?:-[a-z]{2,8})*',loc) or loc=='ar-eg':p.error('invalid target locale')
  if pack.get('sourceFingerprint')!=fingerprint:p.error('source changed; export a new batch')
  if set(pack.get('texts',{}))!=set(base) or any(not isinstance(v,str) or not v.strip() for v in pack['texts'].values()):p.error('missing, extra or empty text keys')
  if pack['texts']==base:p.error('unchanged source is not a translation')
