@@ -18,3 +18,12 @@ button,a,input,textarea,select{touch-action:manipulation}
 @media(max-width:700px){.nx-editor{max-height:calc(100dvh - 16px)}#panel{right:8px;width:calc(100vw - 16px);bottom:8px;height:calc(100dvh - 16px);max-height:none}.nx-ed-tools .btn{min-height:42px}.nx-ed-source textarea{min-height:200px;height:220px}.nx-ed-result iframe{min-height:230px}.nx-ed-head{top:-1px}.nx-editor{padding:12px}}
 @media(prefers-reduced-motion:reduce){.nx-editor,#panel,.nxb-menu{animation:none;transition:none}}
 .nx-editor>*{flex-shrink:0}.nx-ed-grid{flex:1 0 auto}.nx-ed-status{line-height:1.8;overflow-wrap:anywhere}
+
+/* Floating tools sit bottom-left (physical left, so RTL never flips them). Same order: bot lowest, editor above it. */
+#fab{right:auto;left:max(16px,env(safe-area-inset-left))}
+#nxEditorFab{right:auto;left:max(16px,env(safe-area-inset-left))}
+#panel{right:auto;left:16px;transform-origin:bottom left}
+.nx-editor{right:auto;left:16px;animation-name:nx-ed-slide-l}
+@keyframes nx-ed-slide-l{from{transform:translateX(-105%);opacity:.3}to{transform:translateX(0);opacity:1}}
+@media(max-width:700px){#fab,#nxEditorFab{left:max(12px,env(safe-area-inset-left));right:auto}#panel{right:auto;left:8px}.nx-editor{right:auto;left:8px}#app{padding-bottom:190px}}
+@media(prefers-reduced-motion:reduce){.nx-editor{animation:none}}
