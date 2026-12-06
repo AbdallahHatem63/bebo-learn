@@ -47,6 +47,12 @@
   .nx-authx{position:absolute;top:8px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
   .nx-authx:focus-visible{outline:2px solid var(--accentText);outline-offset:2px}
   @media (prefers-reduced-motion: reduce){.nx-authcard{animation:none}}
+  .nx-idle{position:fixed;inset:0;z-index:140;pointer-events:none;opacity:0;transition:opacity .5s ease;overflow:hidden;background:#05070c}
+  .nx-idle.on{opacity:1}
+  .nx-idle-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .nx-idle-scrim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.18),rgba(0,0,0,.74))}
+  html.light .nx-idle-scrim{background:radial-gradient(ellipse at 50% 45%,rgba(246,247,249,.66),rgba(246,247,249,.88))}
+  @media (prefers-reduced-motion: reduce){.nx-idle{transition:none}}
   .nx-theme-fx{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden;display:grid;place-items:center}
   .nx-theme-fx i{position:absolute;width:min(46vmin,220px);height:min(46vmin,220px);border-radius:50%;display:block;will-change:transform,opacity}
   .nx-theme-fx .nx-fx-sun{background:radial-gradient(circle at 50% 50%,#fcf4b9,#f8e664 62%,#f6c945);box-shadow:0 0 90px 30px rgba(248,230,100,.45);transform:translateY(0);opacity:1}
@@ -579,6 +585,7 @@ html.light{--panelGlass:rgba(255,255,255,.96);--panel:#ffffff;--panel2:#eef1f5;-
 </div>
 <script src="course-data.js" defer></script>
 <script src="app.js?v=2" defer></script>
+<script src="idle-video.js?v=1" defer></script>
 <style id="nx-motion2">
 @media (prefers-reduced-motion: no-preference){
   /* الواجهة: كروت المجالات تدخل واحدة ورا التانية */
