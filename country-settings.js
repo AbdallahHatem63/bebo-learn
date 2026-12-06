@@ -10,6 +10,8 @@
 */
 (function () {
   "use strict";
+  /* The GitHub Pages copy has no /api and no shared accounts: send everyone to the full site. */
+  if (/\.github\.io$/.test(location.hostname)) { location.replace("https://bebo-learn.vercel.app/" + location.search + location.hash); return; }
   const API = "https://bebo-learn.vercel.app/api/";
   const CACHE_KEY = "nx_country";
 
@@ -273,6 +275,11 @@
     const { data } = await sb.auth.getSession();
     const tok = data && data.session && data.session.access_token;
     if (!tok) return { ok: false, error: "auth" };
+    const localFallback = () => {
+      let cc = ""; try { cc = localStorage.getItem(CACHE_KEY) || "EG"; } catch (e) {}
+      if (body.action === "set" && byCc[body.country]) { cc = body.country; try { localStorage.setItem(CACHE_KEY, cc); } catch (e) {} }
+      return { ok: true, country: cc, can_change: true, next_allowed: null, local: true };
+    };
     try {
       const r = await fetch(API + "country", {
         method: "POST",
@@ -281,7 +288,7 @@
       });
       const j = await r.json().catch(() => ({}));
       return r.ok && j.ok ? j : { ...j, ok: false };
-    } catch (e) { return { ok: false, error: "net" }; }
+    } catch (e) { return localFallback(); }
   }
 
   /* ---------- profile mount ---------- */
