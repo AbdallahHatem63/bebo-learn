@@ -11,9 +11,9 @@
     "country.save": "Save",
     "country.cancel": "Cancel",
     "country.saving": "Saving...",
-    "country.saved": "Saved ✅ The site will talk to you in your country's language.",
+    "country.saved": "Saved ✅ The interface will speak your country's language, and the programming lessons are being translated gradually.",
     "country.cooldown": "You can change your country once every 30 days. Next change allowed: {date}",
-    "country.note": "The site talks to you in your country's language.",
+    "country.note": "The interface speaks your country's language, and the programming lessons are being translated gradually.",
     "country.error": "Something went wrong, try again.",
     "country.login_needed": "Sign in first to change your country.",
   });

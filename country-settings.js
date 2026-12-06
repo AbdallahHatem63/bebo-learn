@@ -131,9 +131,9 @@
     "country.save": "حفظ",
     "country.cancel": "إلغاء",
     "country.saving": "بيتحفظ...",
-    "country.saved": "اتحفظت ✅ الموقع هيكلمك بلهجة بلدك.",
+    "country.saved": "اتحفظت ✅ الواجهة هتتكلم بلهجة بلدك، ودروس البرمجة بتترجم تدريجيًا.",
     "country.cooldown": "تقدر تغيّر دولتك مرة كل ٣٠ يوم. أقرب تغيير مسموح: {date}",
-    "country.note": "الموقع بيكلمك بلهجة بلدك.",
+    "country.note": "الواجهة بتتكلم بلهجة بلدك، ودروس البرمجة بتترجم تدريجيًا.",
     "country.error": "حصلت مشكلة، جرّب تاني.",
     "country.login_needed": "سجّل دخولك الأول عشان تغيّر دولتك.",
   };
@@ -178,6 +178,8 @@
   .nxc-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .nxc-mini{padding:10px 18px;border-radius:12px;border:1px solid rgba(124,245,198,.45);background:transparent;color:var(--accent,#7cf5c6);font:inherit;font-weight:700;cursor:pointer}
   .nxc-mini[disabled]{opacity:.5;cursor:default}
+  /* Arabic lesson/exercise content stays RTL even when the interface locale is English: index.html marks those containers with data-nx-content */
+  [data-nx-content]{direction:rtl;text-align:right}
   `;
   let styled = false;
   function ensureStyle() {
@@ -220,7 +222,7 @@
       const needle = (q || "").trim().toLowerCase();
       const items = LIST.filter((c) => !needle || c.ar.includes(needle) || c.en.toLowerCase().includes(needle) || c.cc.toLowerCase() === needle);
       listEl.innerHTML = items.length
-        ? items.slice(0, 80).map((c) => `<button type="button" class="nxc-it${c.cc === cur ? " on" : ""}" data-cc="${c.cc}"><span class="nxc-fl">${c.flag}</span><span>${c.ar}</span><span style="opacity:.5;font-size:12px">${c.en}</span></button>`).join("")
+        ? items.map((c) => `<button type="button" class="nxc-it${c.cc === cur ? " on" : ""}" data-cc="${c.cc}"><span class="nxc-fl">${c.flag}</span><span>${c.ar}</span><span style="opacity:.5;font-size:12px">${c.en}</span></button>`).join("")
         : `<div class="nxc-empty">—</div>`;
     };
     const close = () => { open = false; pop.style.display = "none"; };
@@ -395,5 +397,8 @@
     getSignupCountry,
     mountProfile,
     applyLocale,
+    /* Lesson/exercise/exam text is Arabic for every locale right now: its containers keep dir=rtl via the
+       data-nx-content attribute (styled above), whatever the interface direction is. */
+    contentDir: () => "rtl",
   };
 })();
