@@ -6,7 +6,7 @@
 
 Country choice reads the existing `nx_country` cache, which the account country layer refreshes from its API. For Oman it prefers `ar-om`, then the existing country group's dialect if available, then Egyptian source. Saudi Arabia prefers `ar-sa` then `ar-gulf`. Every ISO country can have its own `ar-xx` overlay without changing the loader. A missing country or an unavailable, stale, malformed or unreviewed file falls back to Egyptian. A clear notice tells non-Egyptian learners when Egyptian text is still being used.
 
-No full dialect translation is shipped yet. Only `ar-eg` is available. Interface locale files are separate and unchanged.
+Dialect packs `ar-gulf`, `ar-sham` and `ar-maghreb` are shipped. They are machine-converted from `ar-eg` (about 30% of strings changed: vocabulary, negation, tense prefixes) and have not had a native-speaker review. Interface locale files are separate.
 
 ## One batch for the entire course
 

@@ -1,6 +1,9 @@
 {
   "available": [
-    "ar-eg"
+    "ar-eg",
+    "ar-gulf",
+    "ar-maghreb",
+    "ar-sham"
   ],
   "sourceLocale": "ar-eg",
   "sourceFingerprint": "b90a6ee21e82f85f09bbcefdbbc24b5b96f48b9729b9e5e2c7b6fb0a9cd0ef2b",
