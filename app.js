@@ -332,7 +332,7 @@ function renderSignup(err) {
     <form id="mailForm" class="mailform" novalidate>
       <div id="mCountry"></div>
       <div id="mNames" class="namerow" style="display:none"><input type="text" id="mFirst" class="big" placeholder="الاسم الأول" maxlength="30" autocomplete="given-name"><input type="text" id="mLast" class="big" placeholder="الاسم الثاني" maxlength="30" autocomplete="family-name"></div>
-      <input type="text" id="mMail" class="big" placeholder="الإيميل أو اسم المستخدم" autocomplete="username" inputmode="email" spellcheck="false" dir="auto">
+      <input type="text" id="mMail" class="big" placeholder="الإيميل" autocomplete="username" inputmode="email" spellcheck="false" dir="auto">
       <input type="password" id="mPass" class="big" placeholder="كلمة السر (٦ حروف على الأقل)" autocomplete="current-password" dir="ltr">
       <button class="btn btn-solid" id="mGo" type="submit">دخول</button>
       <button type="button" class="linkbtn" id="forgot">هل نسيت كلمة السر؟</button>
