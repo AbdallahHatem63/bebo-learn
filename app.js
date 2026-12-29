@@ -34,6 +34,40 @@ const AUTH_API = "https://nexora-eg-web.vercel.app/api/";
 const SB_URL = "https://dyuhpapzvwoelzlnjddn.supabase.co";
 const SB_KEY = "sb_publishable_bb4I6J59wpY8Xq0bFO2N9w_-s8IvZEV";
 const GOOGLE_ON = true;
+/* ===== DIAG BUILD (preview only): temporary instrumentation, never on production ===== */
+(function () {
+  var p = document.createElement("pre");
+  p.id = "nxDiag";
+  p.style.cssText = "position:fixed;left:0;bottom:0;max-height:50vh;overflow:auto;background:#000d;color:#6f6;font:11px ui-monospace,monospace;z-index:99999;margin:0;padding:6px;direction:ltr;text-align:left;white-space:pre-wrap;max-width:100vw";
+  window.nxDiag = function (m) { try { if (!p.isConnected) document.body.appendChild(p); p.textContent += m + "\n"; } catch (e) {} };
+  window.nxTok = function () {
+    try {
+      var k = "sb-" + SB_URL.replace("https://", "").split(".")[0] + "-auth-token";
+      var j = JSON.parse(localStorage.getItem(k) || "{}");
+      var t = j.access_token || (j.currentSession && j.currentSession.access_token) || "";
+      if (!t) return "none";
+      var pl = JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+      return "sub=" + String(pl.sub).slice(0, 8) + " role=" + pl.role + " exp_in=" + Math.round((pl.exp * 1000 - Date.now()) / 1000) + "s";
+    } catch (e) { return "err " + e.message; }
+  };
+  var of = window.fetch;
+  window.fetch = function (u, o) {
+    var url = typeof u === "string" ? u : ((u && u.url) || "");
+    var pr = of.apply(this, arguments);
+    if (url.indexOf("/rest/v1/progress") > -1) {
+      pr = pr.then(function (r) {
+        try {
+          r.clone().text().then(function (t) {
+            window.nxDiag("REQ " + url.split("?")[1] + " -> " + r.status + " len=" + t.length + " body=" + t.slice(0, 90));
+          }, function () { window.nxDiag("REQ " + url.split("?")[1] + " -> " + r.status + " (body unreadable)"); });
+        } catch (e) {}
+        return r;
+      });
+    }
+    return pr;
+  };
+})();
+
 const PASS = 0.7;
 const isWeb = () => location.protocol.indexOf("http") === 0;
 const COLORS = { web: "#38bdf8", mobile: "#a78bfa", systems: "#fb923c", games: "#4ade80" };
@@ -84,10 +118,16 @@ async function flush() {
 async function loadP() {
   const meta = user.user_metadata || {};
   const nm = meta.full_name || meta.name || meta.user_name || (user.email || "").split("@")[0] || "صاحبي";
+  window.nxDiag("loadP start user.id=" + (user && user.id) + " stored=" + window.nxTok());
   try {
-    const { data } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
-    if (data) { mergeP(data); if (!P.name) P.name = nm; return; }
-  } catch (e) {}
+    const ss = await sb.auth.getSession();
+    window.nxDiag("client session uid=" + ((ss && ss.data && ss.data.session && ss.data.session.user && ss.data.session.user.id) || "none"));
+  } catch (e) { window.nxDiag("getSession throw " + e.message); }
+  try {
+    const { data, error } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
+    window.nxDiag("query error=" + (error && error.message) + " data=" + (data ? "yes lessons=" + Object.keys(data.lessons || {}).length : "null"));
+    if (data) { mergeP(data); if (!P.name) P.name = nm; window.nxDiag("merged P.lessons=" + Object.keys(P.lessons || {}).length); return; }
+  } catch (e) { window.nxDiag("query throw " + e.message); }
   P.name = P.name || nm;
   await flush();
 }
@@ -672,6 +712,7 @@ function renderExam(fid, lid) {
 /* ---------- الحساب وتغيير المجال ---------- */
 function renderProfile() {
   ctx = "";
+  window.nxDiag && window.nxDiag("renderProfile P.lessons=" + Object.keys(P.lessons || {}).length + " field=" + P.field);
   const f = fieldOf(P.field), av = avatar();
   app.innerHTML = `${nav()}
     <div class="crumbs"><a class="back" href="#/">→ الرئيسية</a></div>
