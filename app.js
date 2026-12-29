@@ -83,6 +83,7 @@ async function flush() {
 }
 /* progress load state: a zero must never be drawn before the row is in */
 let pState = "idle"; /* idle | loading | ready */
+let pDrawnBefore = false; /* a page painted while progress was still loading: repaint when it lands */
 let pPromise = null;
 async function loadP() {
   const meta = user.user_metadata || {};
@@ -103,12 +104,13 @@ async function loadP() {
       else { const rows = await r.json(); data = Array.isArray(rows) ? rows[0] || null : null; }
     } catch (e) { err = e; }
     if (err) { await new Promise((r) => setTimeout(r, 600)); continue; }
-    if (data) { mergeP(data); if (!P.name) P.name = nm; pState = "ready"; return; }
+    if (data) { mergeP(data); if (!P.name) P.name = nm; pState = "ready"; if (pDrawnBefore) { pDrawnBefore = false; try { route(); } catch (e) {} } return; }
     /* an empty answer from a live session means "not loaded yet", not "no progress" */
     await new Promise((r) => setTimeout(r, 700));
   }
   /* a live session answered empty several times: a real empty account. Never write a row from here. */
   pState = "ready";
+  if (pDrawnBefore) { pDrawnBefore = false; try { route(); } catch (e) {} }
 }
 function ensureP() {
   if (!user || pState === "ready") return Promise.resolve();
@@ -910,7 +912,7 @@ async function route() {
   }
   const p = location.hash.replace(/^#\/?/, "").split("/");
   const authed = isAuthed();
-  if (authed && pState !== "ready") { try { await ensureP(); } catch (e) {} }
+  if (authed && pState !== "ready") { pDrawnBefore = true; try { await ensureP(); } catch (e) {} }
   fab.style.display = panel.style.display = authed ? "" : "none";
   if (!authed) { if (pendRestore()) return; return routeGuest(p); }
   if (p[2] === 'html' || p[2] === 'css' || p[2] === 'js' || p[2] === 'react' || p[2] === 'backend' || p[2] === 'python' || p[0] === 'f' || p[0] === 'profile' || !p[0]) { try { const NXL = { html: 'NXLoadHTML', css: 'NXLoadCSS', js: 'NXLoadJS', react: 'NXLoadReact', backend: 'NXLoadBackend', python: 'NXLoadPython' }; const need = NXL[p[2]]; if (need && window[need]) await window[need](); await window.NXLessonLocale?.refresh(); } catch(e) { app.innerHTML=nav()+'<section class="study-card"><h1>تحميل الدروس ماكملش</h1><p>اتأكد من الإنترنت وجرب تفتح الدرس تاني.</p><a class="btn" href="#/f/web">ارجع للمسار</a></section>';return; } }
