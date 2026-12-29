@@ -95,8 +95,12 @@ async function loadP() {
     if (!tok) { await new Promise((r) => setTimeout(r, 500)); continue; }
     let data = null, err = null;
     try {
-      const q = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
-      data = q.data; err = q.error;
+      /* read with the session token explicitly: the client's own header state can lag behind a fresh sign-in */
+      const r = await fetch(SB_URL + "/rest/v1/progress?select=*&user_id=eq." + encodeURIComponent(user.id), {
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + tok },
+      });
+      if (!r.ok) err = new Error("http " + r.status);
+      else { const rows = await r.json(); data = Array.isArray(rows) ? rows[0] || null : null; }
     } catch (e) { err = e; }
     if (err) { await new Promise((r) => setTimeout(r, 600)); continue; }
     if (data) { mergeP(data); if (!P.name) P.name = nm; pState = "ready"; return; }
