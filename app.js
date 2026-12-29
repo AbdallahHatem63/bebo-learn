@@ -81,6 +81,17 @@ async function flush() {
     await sb.from("progress").upsert({ user_id: user.id, name: P.name, field: P.field, lessons: P.lessons, quizzes: P.quizzes, exams: P.exams, history: P.history, updated_at: new Date().toISOString() });
   } catch (e) {}
 }
+/* the session token straight from storage: the client's getSession() can come back empty on a cold load */
+function nxToken() {
+  try {
+    const k = "sb-" + SB_URL.replace("https://", "").split(".")[0] + "-auth-token";
+    const raw = localStorage.getItem(k);
+    if (!raw) return "";
+    const j = JSON.parse(raw);
+    const t = (j && (j.access_token || (j.currentSession && j.currentSession.access_token))) || "";
+    return typeof t === "string" ? t : "";
+  } catch (e) { return ""; }
+}
 /* progress load state: a zero must never be drawn before the row is in */
 let pState = "idle"; /* idle | loading | ready */
 let pDrawnBefore = false; /* a page painted while progress was still loading: repaint when it lands */
@@ -91,8 +102,10 @@ async function loadP() {
   pState = "loading";
   P.name = P.name || nm;
   for (let i = 0; i < 5; i++) {
-    let tok = "";
-    try { const s = await sb.auth.getSession(); tok = (s && s.data && s.data.session && s.data.session.access_token) || ""; } catch (e) {}
+    let tok = nxToken();
+    if (!tok) {
+      try { const s = await sb.auth.getSession(); tok = (s && s.data && s.data.session && s.data.session.access_token) || ""; } catch (e) {}
+    }
     if (!tok) { await new Promise((r) => setTimeout(r, 500)); continue; }
     let data = null, err = null;
     try {
