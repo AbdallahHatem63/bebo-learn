@@ -12,14 +12,12 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Cheap read call to Supabase (hits the database)
+      - name: Real database query through the site server endpoint
         run: |
-          out=$(curl -s -w " HTTP=%{http_code}" "https://dyuhpapzvwoelzlnjddn.supabase.co/rest/v1/progress?select=user_id&limit=1" -H "apikey: sb_publishable_bb4I6J59wpY8Xq0bFO2N9w_-s8IvZEV")
-          echo "$out"
-          case "$out" in
-            *"HTTP=200"*|*"42501"*) echo "database reached" ;;
-            *) exit 1 ;;
-          esac
+          code=$(curl -s -o /tmp/ka.json -w "%{http_code}" "https://nexora-eg-web.vercel.app/api/keepalive")
+          cat /tmp/ka.json; echo; echo "HTTP=$code"
+          grep -q '"ok":true' /tmp/ka.json && [ "$code" = "200" ] || exit 1
+          echo "database reached with a real query"
       - name: Keep this schedule enabled (resets GitHub 60-day inactivity timer)
         env:
           GH_TOKEN: ${{ github.token }}
