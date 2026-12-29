@@ -81,6 +81,15 @@ const icon = (id) => `<span class="ico"><svg viewBox="0 0 24 24">${ICONS[id]}</s
 const app = document.getElementById("app");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* the profile and field pages count lessons with lk(), which needs the course data loaded */
+const NXLOADERS = { html: "NXLoadHTML", css: "NXLoadCSS", js: "NXLoadJS", react: "NXLoadReact", backend: "NXLoadBackend", python: "NXLoadPython" };
+async function loadFieldCourses(f) {
+  if (!f) return;
+  for (const pair of f.langs) {
+    const fn = NXLOADERS[pair[0]];
+    if (fn && window[fn]) { try { await window[fn](); } catch (e) {} }
+  }
+}
 const vk = (lid) => (LANGS[lid] && LANGS[lid].v) ? lid + "-v" + LANGS[lid].v : lid;
 const courseOf = (lid) => lid === "html" ? window.NX_HTML_COURSE : lid === "css" ? window.NX_CSS_COURSE : lid === "js" ? window.NX_JS_COURSE : lid === "react" ? window.NX_REACT_COURSE : lid === "backend" ? window.NX_BACKEND_COURSE : lid === "python" ? window.NX_PYTHON_COURSE : null;
 const lk = (lid, i) => courseOf(lid)?.lessons[i]?.progressKey || vk(lid) + "/" + i;
@@ -932,7 +941,7 @@ async function route() {
   if (p[2] === 'html' || p[2] === 'css' || p[2] === 'js' || p[2] === 'react' || p[2] === 'backend' || p[2] === 'python' || p[0] === 'f' || p[0] === 'profile' || !p[0]) { try { const NXL = { html: 'NXLoadHTML', css: 'NXLoadCSS', js: 'NXLoadJS', react: 'NXLoadReact', backend: 'NXLoadBackend', python: 'NXLoadPython' }; const need = NXL[p[2]]; if (need && window[need]) await window[need](); await window.NXLessonLocale?.refresh(); } catch(e) { app.innerHTML=nav()+'<section class="study-card"><h1>تحميل الدروس ماكملش</h1><p>اتأكد من الإنترنت وجرب تفتح الدرس تاني.</p><a class="btn" href="#/f/web">ارجع للمسار</a></section>';return; } }
   if (p[0] === "signin" || p[0] === "signup") { history.replaceState(null, "", "#/"); return route(); }
   const own = fieldOf(P.field);
-  if (p[0] === "profile") return renderProfile();
+  if (p[0] === "profile") { await loadFieldCourses(own); return renderProfile(); }
   if (p[0] === "pick") { if (fieldOf(p[1]) && !own) { P.field = p[1]; save(); location.hash = "#/f/" + p[1]; return; } location.hash = "#/"; return; }
   if (!own) return renderFields();
   const fid = own.id;
@@ -946,7 +955,7 @@ async function route() {
     if (n >= 1 && n <= LANGS[p[2]].lessons.length) return renderQuiz(fid, p[2], n);
   }
   if (p[0] === "exam" && p[2] && LANGS[p[2]] && own.langs.some((l) => l[0] === p[2]) && langDone(p[2]) === LANGS[p[2]].lessons.length) return renderExam(fid, p[2]);
-  if (p[0] === "f" && p[1] === fid) return renderField(fid);
+  if (p[0] === "f" && p[1] === fid) { await loadFieldCourses(own); return renderField(fid); }
   if (location.hash !== "#/f/" + fid) { location.hash = "#/f/" + fid; return; }
   renderField(fid);
 }
