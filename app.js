@@ -57,7 +57,7 @@ const ggIcon = '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="#EA4
 /* ---------- الحالة والسيرفر ---------- */
 async function doLogout() {
   if (NX_TEST) { try { ["nx_test", "nx_test_p", "nx_country", "nx_lang"].forEach((k) => localStorage.removeItem(k)); } catch (e) {} location.hash = "#/"; location.reload(); return; }
-  if (sb) { await flush(); await sb.auth.signOut(); user = null; P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; }
+  if (sb) { await flush(); await sb.auth.signOut(); user = null; P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; pState = "idle"; }
   else { P = { name: "", field: null, lessons: {}, quizzes: {}, exams: {}, history: [] }; save(); }
   location.hash = "#/"; route();
 }
@@ -81,15 +81,35 @@ async function flush() {
     await sb.from("progress").upsert({ user_id: user.id, name: P.name, field: P.field, lessons: P.lessons, quizzes: P.quizzes, exams: P.exams, history: P.history, updated_at: new Date().toISOString() });
   } catch (e) {}
 }
+/* progress load state: a zero must never be drawn before the row is in */
+let pState = "idle"; /* idle | loading | ready */
+let pPromise = null;
 async function loadP() {
   const meta = user.user_metadata || {};
   const nm = meta.full_name || meta.name || meta.user_name || (user.email || "").split("@")[0] || "صاحبي";
-  try {
-    const { data } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
-    if (data) { mergeP(data); if (!P.name) P.name = nm; return; }
-  } catch (e) {}
+  pState = "loading";
   P.name = P.name || nm;
-  await flush();
+  for (let i = 0; i < 5; i++) {
+    let tok = "";
+    try { const s = await sb.auth.getSession(); tok = (s && s.data && s.data.session && s.data.session.access_token) || ""; } catch (e) {}
+    if (!tok) { await new Promise((r) => setTimeout(r, 500)); continue; }
+    let data = null, err = null;
+    try {
+      const q = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
+      data = q.data; err = q.error;
+    } catch (e) { err = e; }
+    if (err) { await new Promise((r) => setTimeout(r, 600)); continue; }
+    if (data) { mergeP(data); if (!P.name) P.name = nm; pState = "ready"; return; }
+    /* an empty answer from a live session means "not loaded yet", not "no progress" */
+    await new Promise((r) => setTimeout(r, 700));
+  }
+  /* a live session answered empty several times: a real empty account. Never write a row from here. */
+  pState = "ready";
+}
+function ensureP() {
+  if (!user || pState === "ready") return Promise.resolve();
+  if (!pPromise) pPromise = loadP().catch(() => { pState = "ready"; }).then(() => { pPromise = null; });
+  return pPromise;
 }
 const fieldOf = (fid) => FIELDS.find((x) => x.id === fid);
 const fieldLessons = (f) => f.langs.reduce((s, l) => s + (LANGS[l[0]] ? LANGS[l[0]].lessons.length : 0), 0);
@@ -149,7 +169,7 @@ function nav() {
   const av = avatar();
   return `<div class="nav"><div class="nav-start"><button class="nxb-btn" id="nxBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nxMenu" aria-haspopup="dialog"><span></span><span></span><span></span></button><a class="logo" href="#/"><i></i>Nexora</a></div>
     ${isAuthed()
-      ? `<a class="pill me" href="#/profile">${av ? `<img src="${esc(av)}" alt="">` : `<span class="ini">${esc((P.name || "?").trim().charAt(0))}</span>`}<span>${esc(P.name)}${f ? ` · <b>${d}</b>/${t}` : ""}</span></a>`
+      ? `<a class="pill me" href="#/profile">${av ? `<img src="${esc(av)}" alt="">` : `<span class="ini">${esc((P.name || "?").trim().charAt(0))}</span>`}<span>${esc(P.name)}${f ? (pState === "ready" ? ` · <b>${d}</b>/${t}` : " · …") : ""}</span></a>`
       : `<a class="pill me guest" href="#/signin" style="color:var(--accentText);border-color:rgba(124,245,198,.45);font-weight:800">سجّل دخولك</a>`}</div>`;
 }
 /* test account: same names and password as test.html, accepted from the sign-in modal too */
@@ -680,9 +700,9 @@ function renderProfile() {
     <div class="av-ctl" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 18px"><label class="btn" for="avFile" style="cursor:pointer">${hasCustomAv() ? "تغيير الصورة" : "رفع صورة"}</label><input id="avFile" type="file" accept="image/*" hidden>${hasCustomAv() ? `<button class="btn" id="avDel" type="button">إزالة الصورة</button>` : ""}<span class="muted" id="avMsg" style="font-size:13px">اختياري. لو ما رفعتش، بيظهر أول حرف من اسمك.</span></div>
     ${f ? `<div class="card" style="--ac:${f.c}"><div class="row"><div><span class="k">مجالك الحالي</span><h2 style="margin:2px 0 0">${f.name}</h2></div>
         <button class="btn" id="chgf">تغيير المجال</button></div>
-      <div class="bar" style="margin:14px 0 6px"><i style="width:${Math.round(fieldDone(f) / fieldLessons(f) * 100)}%"></i></div>
-      <p class="muted">خلّصت ${fieldDone(f)} من ${fieldLessons(f)} درس · ${fieldExams(f)} من ${f.langs.length} امتحانات شاملة</p>
-      <div class="steps" style="margin-top:14px">${f.langs.map(([lid]) => `<a class="rm" href="#/l/${f.id}/${lid}" style="--ac:${f.c};opacity:1;animation:none;padding:12px 16px"><span class="info"><span class="lname" style="font-size:16px">${esc(LANGS[lid].name)}</span></span><span class="go">${langDone(lid)}/${LANGS[lid].lessons.length}${P.exams[vk(lid)] && P.exams[vk(lid)].passed ? " ✓" : ""}</span></a>`).join("")}</div></div>`
+      <div class="bar" style="margin:14px 0 6px"><i style="width:${pState === "ready" ? Math.round(fieldDone(f) / fieldLessons(f) * 100) : 0}%"></i></div>
+      <p class="muted">${pState === "ready" ? `خلّصت ${fieldDone(f)} من ${fieldLessons(f)} درس · ${fieldExams(f)} من ${f.langs.length} امتحانات شاملة` : "بنجيب تقدمك…"}</p>
+      <div class="steps" style="margin-top:14px">${f.langs.map(([lid]) => `<a class="rm" href="#/l/${f.id}/${lid}" style="--ac:${f.c};opacity:1;animation:none;padding:12px 16px"><span class="info"><span class="lname" style="font-size:16px">${esc(LANGS[lid].name)}</span></span><span class="go">${pState === "ready" ? `${langDone(lid)}/${LANGS[lid].lessons.length}${P.exams[vk(lid)] && P.exams[vk(lid)].passed ? " ✓" : ""}` : "…"}</span></a>`).join("")}</div></div>`
       : `<div class="card"><p>لسه ما اخترتش مجال.</p><a class="cta" href="#/">اختار مجالك ←</a></div>`}
     ${P.history.length ? `<h2 style="margin-top:28px">مجالات سابقة</h2>${P.history.slice().reverse().map((h) => `<div class="card hist"><b>${esc(h.name)}</b><span class="muted">خلّصت ${h.done} من ${h.total} درس · ${h.exams} امتحانات</span></div>`).join("")}` : ""}
     <section class="study-card"><h2>الدولة ولغة الواجهة</h2><div id="nxCountryProfile"></div><p class="muted">شرح الدروس بيظهر بلهجة بلدك العربية. اللغات التانية بتظهر في زرار اللغة أول ما تكتمل.</p></section>
@@ -886,6 +906,7 @@ async function route() {
   }
   const p = location.hash.replace(/^#\/?/, "").split("/");
   const authed = isAuthed();
+  if (authed && pState !== "ready") { try { await ensureP(); } catch (e) {} }
   fab.style.display = panel.style.display = authed ? "" : "none";
   if (!authed) { if (pendRestore()) return; return routeGuest(p); }
   if (p[2] === 'html' || p[2] === 'css' || p[2] === 'js' || p[2] === 'react' || p[2] === 'backend' || p[2] === 'python' || p[0] === 'f' || p[0] === 'profile' || !p[0]) { try { const NXL = { html: 'NXLoadHTML', css: 'NXLoadCSS', js: 'NXLoadJS', react: 'NXLoadReact', backend: 'NXLoadBackend', python: 'NXLoadPython' }; const need = NXL[p[2]]; if (need && window[need]) await window[need](); await window.NXLessonLocale?.refresh(); } catch(e) { app.innerHTML=nav()+'<section class="study-card"><h1>تحميل الدروس ماكملش</h1><p>اتأكد من الإنترنت وجرب تفتح الدرس تاني.</p><a class="btn" href="#/f/web">ارجع للمسار</a></section>';return; } }
