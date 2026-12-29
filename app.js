@@ -92,19 +92,26 @@ async function loadP() {
   const nm = meta.full_name || meta.name || meta.user_name || (user.email || "").split("@")[0] || "صاحبي";
   for (let i = 0; i < 3; i++) {
     try {
-      const { data, error } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
-      if (!error) {
-        if (data) { mergeP(data); if (!P.name) P.name = nm; markPReady(); return; }
-        P.name = P.name || nm;
-        await flush();
-        markPReady();
-        return;
+      const s = await sb.auth.getSession();
+      const tok = s && s.data && s.data.session && s.data.session.access_token;
+      if (tok) {
+        const { data, error } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
+        if (!error && data) { mergeP(data); if (!P.name) P.name = nm; markPReady(); return; }
+        if (!error && !data && i >= 1) { P.name = P.name || nm; await flush(); markPReady(); return; }
       }
     } catch (e) {}
     await new Promise((r) => setTimeout(r, 700));
   }
   P.name = P.name || nm;
   markPReady();
+  /* the first read can land before the session token is attached: re-check once and repair the view */
+  setTimeout(async () => {
+    try {
+      const { data } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
+      const rows = data && data.lessons ? Object.keys(data.lessons).length : 0;
+      if (rows && (!P.lessons || Object.keys(P.lessons).length === 0)) { mergeP(data); route(); }
+    } catch (e) {}
+  }, 1500);
 }
 const fieldOf = (fid) => FIELDS.find((x) => x.id === fid);
 const fieldLessons = (f) => f.langs.reduce((s, l) => s + (LANGS[l[0]] ? LANGS[l[0]].lessons.length : 0), 0);
