@@ -67,12 +67,6 @@ function mergeP(r) {
   P = { name: r.name || P.name || "", field: r.field || null, lessons: r.lessons || {}, quizzes: r.quizzes || {}, exams: r.exams || {}, history: r.history || [] };
 }
 let saveT = null;
-/* progress is fetched after the first paint; until it lands the counters show "…" instead of a zero */
-let pReady = false, pRerun = false;
-function markPReady() {
-  pReady = true;
-  if (!pRerun && user) { pRerun = true; try { route(); } catch (e) {} }
-}
 const NX_TEST = (() => { try { return localStorage.getItem("nx_test") === "1"; } catch (e) { return false; } })();
 function save() {
   if (NX_TEST) { try { localStorage.setItem("nx_test_p", JSON.stringify(P)); } catch (e) {} return; }
@@ -90,28 +84,12 @@ async function flush() {
 async function loadP() {
   const meta = user.user_metadata || {};
   const nm = meta.full_name || meta.name || meta.user_name || (user.email || "").split("@")[0] || "صاحبي";
-  for (let i = 0; i < 3; i++) {
-    try {
-      const s = await sb.auth.getSession();
-      const tok = s && s.data && s.data.session && s.data.session.access_token;
-      if (tok) {
-        const { data, error } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
-        if (!error && data) { mergeP(data); if (!P.name) P.name = nm; markPReady(); return; }
-        if (!error && !data && i >= 1) { P.name = P.name || nm; await flush(); markPReady(); return; }
-      }
-    } catch (e) {}
-    await new Promise((r) => setTimeout(r, 700));
-  }
+  try {
+    const { data } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
+    if (data) { mergeP(data); if (!P.name) P.name = nm; return; }
+  } catch (e) {}
   P.name = P.name || nm;
-  markPReady();
-  /* the first read can land before the session token is attached: re-check once and repair the view */
-  setTimeout(async () => {
-    try {
-      const { data } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
-      const rows = data && data.lessons ? Object.keys(data.lessons).length : 0;
-      if (rows && (!P.lessons || Object.keys(P.lessons).length === 0)) { mergeP(data); route(); }
-    } catch (e) {}
-  }, 1500);
+  await flush();
 }
 const fieldOf = (fid) => FIELDS.find((x) => x.id === fid);
 const fieldLessons = (f) => f.langs.reduce((s, l) => s + (LANGS[l[0]] ? LANGS[l[0]].lessons.length : 0), 0);
@@ -171,7 +149,7 @@ function nav() {
   const av = avatar();
   return `<div class="nav"><div class="nav-start"><button class="nxb-btn" id="nxBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nxMenu" aria-haspopup="dialog"><span></span><span></span><span></span></button><a class="logo" href="#/"><i></i>Nexora</a></div>
     ${isAuthed()
-      ? `<a class="pill me" href="#/profile">${av ? `<img src="${esc(av)}" alt="">` : `<span class="ini">${esc((P.name || "?").trim().charAt(0))}</span>`}<span>${esc(P.name)}${f ? (pReady ? ` · <b>${d}</b>/${t}` : " · …") : ""}</span></a>`
+      ? `<a class="pill me" href="#/profile">${av ? `<img src="${esc(av)}" alt="">` : `<span class="ini">${esc((P.name || "?").trim().charAt(0))}</span>`}<span>${esc(P.name)}${f ? ` · <b>${d}</b>/${t}` : ""}</span></a>`
       : `<a class="pill me guest" href="#/signin" style="color:var(--accentText);border-color:rgba(124,245,198,.45);font-weight:800">سجّل دخولك</a>`}</div>`;
 }
 /* test account: same names and password as test.html, accepted from the sign-in modal too */
@@ -702,9 +680,9 @@ function renderProfile() {
     <div class="av-ctl" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 18px"><label class="btn" for="avFile" style="cursor:pointer">${hasCustomAv() ? "تغيير الصورة" : "رفع صورة"}</label><input id="avFile" type="file" accept="image/*" hidden>${hasCustomAv() ? `<button class="btn" id="avDel" type="button">إزالة الصورة</button>` : ""}<span class="muted" id="avMsg" style="font-size:13px">اختياري. لو ما رفعتش، بيظهر أول حرف من اسمك.</span></div>
     ${f ? `<div class="card" style="--ac:${f.c}"><div class="row"><div><span class="k">مجالك الحالي</span><h2 style="margin:2px 0 0">${f.name}</h2></div>
         <button class="btn" id="chgf">تغيير المجال</button></div>
-      <div class="bar" style="margin:14px 0 6px"><i style="width:${pReady ? Math.round(fieldDone(f) / fieldLessons(f) * 100) : 0}%"></i></div>
-      <p class="muted">${pReady ? `خلّصت ${fieldDone(f)} من ${fieldLessons(f)} درس · ${fieldExams(f)} من ${f.langs.length} امتحانات شاملة` : "بنجيب تقدمك…"}</p>
-      <div class="steps" style="margin-top:14px">${f.langs.map(([lid]) => `<a class="rm" href="#/l/${f.id}/${lid}" style="--ac:${f.c};opacity:1;animation:none;padding:12px 16px"><span class="info"><span class="lname" style="font-size:16px">${esc(LANGS[lid].name)}</span></span><span class="go">${pReady ? `${langDone(lid)}/${LANGS[lid].lessons.length}${P.exams[vk(lid)] && P.exams[vk(lid)].passed ? " ✓" : ""}` : "…"}</span></a>`).join("")}</div></div>`
+      <div class="bar" style="margin:14px 0 6px"><i style="width:${Math.round(fieldDone(f) / fieldLessons(f) * 100)}%"></i></div>
+      <p class="muted">خلّصت ${fieldDone(f)} من ${fieldLessons(f)} درس · ${fieldExams(f)} من ${f.langs.length} امتحانات شاملة</p>
+      <div class="steps" style="margin-top:14px">${f.langs.map(([lid]) => `<a class="rm" href="#/l/${f.id}/${lid}" style="--ac:${f.c};opacity:1;animation:none;padding:12px 16px"><span class="info"><span class="lname" style="font-size:16px">${esc(LANGS[lid].name)}</span></span><span class="go">${langDone(lid)}/${LANGS[lid].lessons.length}${P.exams[vk(lid)] && P.exams[vk(lid)].passed ? " ✓" : ""}</span></a>`).join("")}</div></div>`
       : `<div class="card"><p>لسه ما اخترتش مجال.</p><a class="cta" href="#/">اختار مجالك ←</a></div>`}
     ${P.history.length ? `<h2 style="margin-top:28px">مجالات سابقة</h2>${P.history.slice().reverse().map((h) => `<div class="card hist"><b>${esc(h.name)}</b><span class="muted">خلّصت ${h.done} من ${h.total} درس · ${h.exams} امتحانات</span></div>`).join("")}` : ""}
     <section class="study-card"><h2>الدولة ولغة الواجهة</h2><div id="nxCountryProfile"></div><p class="muted">شرح الدروس بيظهر بلهجة بلدك العربية. اللغات التانية بتظهر في زرار اللغة أول ما تكتمل.</p></section>
