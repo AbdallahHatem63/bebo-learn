@@ -90,12 +90,20 @@ async function flush() {
 async function loadP() {
   const meta = user.user_metadata || {};
   const nm = meta.full_name || meta.name || meta.user_name || (user.email || "").split("@")[0] || "صاحبي";
-  try {
-    const { data } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
-    if (data) { mergeP(data); if (!P.name) P.name = nm; markPReady(); return; }
-  } catch (e) {}
+  for (let i = 0; i < 3; i++) {
+    try {
+      const { data, error } = await sb.from("progress").select("*").eq("user_id", user.id).maybeSingle();
+      if (!error) {
+        if (data) { mergeP(data); if (!P.name) P.name = nm; markPReady(); return; }
+        P.name = P.name || nm;
+        await flush();
+        markPReady();
+        return;
+      }
+    } catch (e) {}
+    await new Promise((r) => setTimeout(r, 700));
+  }
   P.name = P.name || nm;
-  await flush();
   markPReady();
 }
 const fieldOf = (fid) => FIELDS.find((x) => x.id === fid);
